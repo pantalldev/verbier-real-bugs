@@ -1,0 +1,182 @@
+[
+ {
+  "key": "outline-1954",
+  "repo": "outline/outline",
+  "change": 1954,
+  "kind": "bug",
+  "commit": "1b972070d7ca5562eb92ef85224b4c1ce9964cd2",
+  "merged": "2021-03-19T04:56:24Z",
+  "title": "feat: Enforce single team when self-hosted",
+  "says": "Behavior is as follows:\r\n\r\n- On first install signup is open (apart from `ALLOWED_DOMAINS` restriction)\r\n- After first team is registered no other teams can be created\r\n- If attempting to signin with another google hd that's within `ALLOWED_DOMAINS` it will be assigned to the existing team, otherwise an error will be returned\r\n- The addition of  will enable adding multiple authentication methods in the future."
+ },
+ {
+  "key": "uptime-kuma-3119",
+  "repo": "louislam/uptime-kuma",
+  "change": 3119,
+  "kind": "bug",
+  "commit": "42b5d30a331aab31b34d4bba0288956ef64bcebf",
+  "merged": "2023-08-02T07:40:19Z",
+  "title": "feat: Implement oauth2 monitors",
+  "says": "⚠️⚠️⚠️ Since we do not accept all types of pull requests and do not want to waste your time. Please be sure that you have read pull request rules:\r\n\r\n\r\nTick the checkbox if you understand [x]: \r\n- [x] I have read and understand the pull request rules.\r\n\r\n# Description\r\nIn times of increasing security threats, securing sensitive data is becoming more and more important. Long-lived credentials pose an increasing risk. The Oauth2 standard tries to solve this and other threats by creating short-lived tokens that are only authorized to access specific parts (scopes) of the services. The list of Oauth2 providers is ever-growing (Azure AD, AWS Cognito, Google Auth, Facebook, GitHub...). Companies and individuals use these authentication techniques to provide a central user management level while also providing a low entry barrier for new users without sacrificing security. \r\n\r\nTesting tool need to keep up with this development and support these authentication methods. For machine to machine communication the Oauth2 Spec suggest the *Client-Credential* Flow (explained here)\r\n\r\nWith this PR I want to implement the Oauth2 client-credential flow to support these new authentication methods. I already provided a example implementation since one of my clients needed it. It also implements the feature requested in  and .\r\n\r\nSo far it was tested with:\r\n * Azure AD by @hegerdes\r\n * Keycloak by @kzkvv \r\n\r\nThe library is used (openid-client) is one of the recommended libs by the official oauth2 site and is created/maintained by one of the contributes of the oauth2 spec.\r\n\r\n , #2280\r\n\r\n**Update:**\r\nSince the OAuth2 spec is so broad, I made the provided implementation more specific to allow for future changes without having to break old setups.  I also added the missing error handling.\r\n\r\nThe following setup is implemented with this PR:\r\n * Oauth2 Client Credential Grant\r\n   * with Authentication method: `client_secret_basic`\r\n   * with Authentication method: `client_secret_post`\r\n\r\nNot implemented are `client_secret_jwt` and `private_key_jwt` since both methods require continuous crafting and signing new JWTs that are based on user provided input and time. Providing a user interface supporting this is quiet hard, therefore hardly any other application support this out of the box, not even Postman. The usage of these not implemented authentication method is also quiet low so the effort needed to support these is not justified at the time of writing. More about these methods can be read heare.\r\n\r\nThe following providers don't support the client credential grant (yet):\r\n * Google Auth (currently use service accounts)\r\n * GitHub\r\nI added some docs below on how to set up the Azure AD provider.\r\n\r\n## Type of change\r\n\r\nPlease delete any options that are not relevant.\r\n- User interface (UI)\r\n- New feature (non-breaking change which adds functionality)\r\n\r\n## Checklist\r\n\r\n- [x] My code follows the style guidelines of this project\r\n- [x] I ran ESLint and other linters for modified files\r\n- [x] I have performed a self-review of my own code and tested it\r\n- [x] I have commented my code, particularly in hard-to-understand areas\r\n  (including JSDoc for methods)\r\n- [x] My changes generate no new warnings\r\n- [ ] My code needed automated testing. I have added them (this is optional task)\r\n\r\n## Screenshots (if any)\r\nUI Demo:"
+ },
+ {
+  "key": "directus-25245",
+  "repo": "directus/directus",
+  "change": 25245,
+  "kind": "bug",
+  "commit": "62c713874746caf1c177afc0ca0d4b8ad22a6938",
+  "merged": "2025-05-27T19:14:14Z",
+  "title": "Ability to toggle variable input for filters",
+  "says": "## Scope\n\nWhat's changed:\n\n- Added a “Toggle Variable Input” button to the `_in` and `_nin` filters.\n- The toggle button is only enabled if the parent form’s `rawEditorEnabled` property is enabled.\n- Added the `rawEditorEnabled` prop to the `<form-field-interface>` component and drilled it down to `<system-filter>` > `<nodes>` > `<input-group>` as `variableInputEnabled` to determine if the “Variable Input” can be enabled.\n- Added an I18n message for the toggle button\n\n## Potential Risks / Drawbacks\n\nThere could be other occurrences, where the toggle button is not expected.\n\n## Review Notes / Questions\n\n- We could also enable the variable input also for the `'_between', '_nbetween'` operators\n- With a bit of refactoring, we could also enable the variable input for all operators.\n\n---"
+ },
+ {
+  "key": "strapi-22139",
+  "repo": "strapi/strapi",
+  "change": 22139,
+  "kind": "bug",
+  "commit": "fc7563b7ccc14b64bfa355528530a76daf5bd2c0",
+  "merged": "2024-11-13T11:19:37Z",
+  "title": "fix: Enumeration add \"Choose here\" as empty value",
+  "says": "### What does it do?\r\n\r\nIt adds again in the Enumeration field the \"Choose here\" as the empty option, to reflect the behavior we had in v4 \r\n\r\n### Why is it needed?\r\n\r\nBecause otherwise there is no possibility to set to empty an enumeration field when filled. In the case the field is required the \"Choose here\" option is not selectable like it was in v4\r\n\r\n### How to test it?\r\n\r\n- Create an enum on Strapi v5 \r\n-  set the field as not required\r\n- then create a new instance of the enum field and try to select an option\r\n- Save\r\n- then edit the entry and choose the \"Choose here\" option to save the empty value and save\r\n\r\ntest the required field case\r\n- go to a collection and add an enum field required\r\n- then create a new instance of the Collection and try to save the enum empty\r\n- then try to publish the entry (an error message needs to show up for the enumeration field)\r\n- then select an option in the enumeration and save the instance\r\n- try to select the \"Choose here\" option (you can't do it)\r\n\r\n### Related issue(s)/PR(s)"
+ },
+ {
+  "key": "payload-16819",
+  "repo": "payloadcms/payload",
+  "change": 16819,
+  "kind": "bug",
+  "commit": "0be11b62a94302b84ce8ea96b4c201f5309b601f",
+  "merged": "2026-06-02T13:32:44Z",
+  "title": "perf(ui): skip rendering custom components hidden by admin.condition",
+  "says": "Identical to  back-ported for 3.x."
+ },
+ {
+  "key": "actual-8017",
+  "repo": "actualbudget/actual",
+  "change": 8017,
+  "kind": "bug",
+  "commit": "23ad162fb7b22e9618180c7ae61aaac33c5c03d6",
+  "merged": "2026-06-04T21:40:29Z",
+  "title": "[AI] Persist bank sync status in the accounts table",
+  "says": "## Description\r\n\r\n\r\n\r\nPersisting bank sync status. So if you fail syncing, reload the page - the account will remain \"red\".\r\n\r\n## Related issue(s)\r\n\r\n\r\n\r\nExtracted from \r\n\r\n## Testing\r\n\r\n\r\n\r\nN/A - unit tests added\r\n\r\n## Checklist\r\n\r\n- [x] Release notes added (see link above)\r\n- [x] No obvious regressions in affected areas\r\n- [x] Self-review has been performed - I understand what each change in the code does and why it is needed\r\n\r\n\r\n\r\n\r\n---\r\n_Generated by Claude Code_\r\n\r\n\n### Bundle Stats\n\nBundle | Files count | Total bundle size | % Changed\n------ | ----------- | ----------------- | ---------\ndesktop-client | 37 | 14.05 MB → 14.05 MB (-611 B) | -0.00%\nloot-core | 1 | 5.28 MB → 5.28 MB (+1.11 kB) | +0.02%\napi | 2 | 3.86 MB → 3.86 MB (+1.09 kB) | +0.03%\ncli | 1 | 7.97 MB | 0%\ncrdt | 1 | 11.12 kB | 0%\n\n<details>\n<summary>View detailed bundle stats</summary>\n\n#### desktop-client\n\n**Total**\nFiles count | Total bundle size | % Changed\n----------- | ----------------- | ---------\n37 | 14.05 MB → 14.05 MB (-611 B) | -0.00%\n\n<details>\n<summary>Changeset</summary>\n\nFile | Δ | Size\n---- | - | ----\n`src/accounts/syncStatus.ts` | 🆕 +230 B | 0 B → 230 B\n`src/components/accounts/Account.tsx` | 📉 -156 B (-0.35%) | 44.09 kB → 43.94 kB\n`src/components/accounts/Header.tsx` | 📉 -109 B (-0.38%) | 28 kB → 27.89 kB\n`src/components/mobile/accounts/AccountsPage.tsx` | 📉 -202 B (-0.97%) | 20.42 kB → 20.23 kB\n`src/components/mobile/accounts/AccountPage.tsx` | 📉 -107 B (-1.15%) | 9.07 kB → 8.96 kB\n`src/components/sidebar/Accounts.tsx` | 📉 -267 B (-2.97%) | 8.77 kB → 8.51 kB\n</details>\n\n<details>\n<summary>View detailed bundle breakdown</summary>\n<div>\n\n**Added**\nNo assets were added\n\n**Removed**\nNo assets were removed\n\n**Bigger**\nNo assets were bigger\n\n**Smaller**\nAsset | File Size | % Changed\n----- | --------- | ---------\nstatic/js/narrow.js | 364.5 kB → 364.2 kB (-309 B) | -0.08%\nstatic/js/wide.js | 299.14 kB → 298.88 kB (-265 B) | -0.09%\nstatic/js/ManageRules.js | 46.64 kB → 46.6 kB (-35 B) | -0.07%\nstatic/js/index.js | 1.56 MB → 1.56 MB (-2 B) | -0.00%\n\n**Unchanged**\nAsset | File Size | % Changed\n----- | --------- | ---------\nstatic/js/BackgroundImage.js | 121.09 kB | 0%\nstatic/js/FormulaEditor.js | 962.55 kB | 0%\nstatic/js/PayeeRuleCountLabel.js | 7.33 kB | 0%\nstatic/js/ReportRouter.js | 1.26 MB | 0%\nstatic/js/ScheduleEditForm.js | 146.44 kB | 0%\nstatic/js/SchedulesTable.js | 202.7 kB | 0%\nstatic/js/TransactionEdit.js | 90.63 kB | 0%\nstatic/js/TransactionList.js | 85.81 kB | 0%\nstatic/js/Value.js | 5.08 MB | 0%\nstatic/js/_baseIsEqual.js | 98.38 kB | 0%\nstatic/js/ca.js | 186.63 kB | 0%\nstatic/js/client.js | 451.37 kB | 0%\nstatic/js/da.js | 101.02 kB | 0%\nstatic/js/de.js | 170.87 kB | 0%\nstatic/js/en-GB.js | 9.25 kB | 0%\nstatic/js/en.js | 199.45 kB | 0%\nstatic/js/es.js | 178.57 kB | 0%\nstatic/js/extends.js | 508.06 kB | 0%\nstatic/js/fr.js | 178.44 kB | 0%\nstatic/js/indexeddb-main-thread-worker-e59fee74.js | 13.46 kB | 0%\nstatic/js/it.js | 164.87 kB | 0%\nstatic/js/nb-NO.js | 147.94 kB | 0%\nstatic/js/nl.js | 107 kB | 0%\nstatic/js/pt-BR.js | 188.32 kB | 0%\nstatic/js/resize-observer.js | 18.06 kB | 0%\nstatic/js/th.js | 174.31 kB | 0%\nstatic/js/theme.js | 31.88 kB | 0%\nstatic/js/toString.js | 705.14 kB | 0%\nstatic/js/uk.js | 209.01 kB | 0%\nstatic/js/useFormatList.js | 2.52 kB | 0%\nstatic/js/useTransactionBatchActions.js | 9.71 kB | 0%\nstatic/js/workbox-window.prod.es5.js | 7.33 kB | 0%\nstatic/js/zh-Hans.js | 117.01 kB | 0%\n</div>\n</details>\n\n---\n\n#### loot-core\n\n**Total**\nFiles count | Total bundle size | % Changed\n----------- | ----------------- | ---------\n1 | 5.28 MB → 5.28 MB (+1.11 kB) | +0.02%\n\n<details>\n<summary>Changeset</summary>\n\nFile | Δ | Size\n---- | - | ----\n`home/runner/work/actual/actual/packages/loot-core/src/server/accounts/app.ts` | 📈 +1.08 kB (+4.01%) | 26.88 kB → 27.96 kB\n`home/runner/work/actual/actual/packages/loot-core/src/server/aql/schema/index.ts` | 📈 +34 B (+0.34%) | 9.81 kB → 9.85 kB\n</details>\n\n<details>\n<summary>View detailed b"
+ },
+ {
+  "key": "immich-27139",
+  "repo": "immich-app/immich",
+  "change": 27139,
+  "kind": "bug",
+  "commit": "b98a227bbd9a7c85c5ce6ed00f881f5f8569c8d6",
+  "merged": "2026-03-23T15:02:09Z",
+  "title": "fix(web): update upload summary when removing items (#27035)",
+  "says": "## Description\r\n\r\nThis PR fixes a bug where the upload summary counters (successful uploads, duplicates, errors) do not update when users remove items from the upload progress list.\r\n\r\n**The problem:**\r\nWhen uploading files via the web interface, users see a summary showing counts like \"5 successful, 2 duplicates, 1 error\". If a user clicks the X button to remove an item from the list (for example, removing a duplicate), the item disappears from the list but the summary counter stays the same. This makes it confusing to track what's actually in the upload queue.\r\n\r\n**Root cause:**\r\nThe `removeItem()` function in `web/src/lib/stores/upload.ts` was only removing the asset from the display list without decrementing the corresponding counter in the stats object.\r\n\r\n**The solution:**\r\nUpdated `removeItem()` to check the state of the asset being removed (DONE, DUPLICATED, or ERROR) and decrement the appropriate counter before removing it from the list. This mirrors the pattern used by the existing `track()` function which increments these counters.\r\n\r\n  \r\n\r\n## How Has This Been Tested?\r\n\r\n- OS: Ubuntu 25.04\r\n- Immich version: v2.5.6\r\n- Development setup: `make dev` (\r\n- Browser: Firefox 148.0\r\n\r\n**Steps to reproduce and verify the fix:**\r\n\r\n1. Started local dev environment with `make dev`\r\n2. Opened the web interface at \r\n3. Uploaded 2 photos successfully -> Summary showed \"2 successful, 0 duplicates, 0 errors\"\r\n4. Re-uploaded the same 2 photos -> Summary showed \"0 successful, 2 duplicates, 0 errors\"\r\n5. Clicked the X button to remove one duplicate from the list\r\n6. **Before fix:** Counter stayed at \"2 duplicates\" (bug)\r\n7. **After fix:** Counter correctly updated to \"1 duplicate\"\r\n\r\nThe fix was also verified by command `pnpm run format` -> \"All matched files use Prettier code style!\"\r\n\r\n<details><summary><h2>Screenshots (if appropriate)</h2></summary>\r\n\r\nNo screenshots needed - the bug and fix are behavioral (counter updates).\r\n\r\n</details>\r\n\r\n## Checklist:\r\n\r\n- [x] I have carefully read CONTRIBUTING.md\r\n- [x] I have performed a self-review of my own code\r\n- [ ] I have made corresponding changes to the documentation if applicable\r\n- [x] I have no unrelated changes in the PR.\r\n- [x] I have confirmed that any new dependencies are strictly necessary.\r\n- [ ] I have written tests for new code (if applicable)\r\n- [x] I have followed naming conventions/patterns in the surrounding code\r\n- [ ] All code in `src/services/` uses repositories implementations for database calls, filesystem operations, etc.\r\n- [ ] All code in `src/repositories/` is pretty basic/simple and does not have any immich specific logic (that belongs in `src/services/`)\r\n\r\n## Please describe to which degree, if any, an LLM was used in creating this pull request.\r\n\r\nNot used"
+ },
+ {
+  "key": "hoppscotch-5800",
+  "repo": "hoppscotch/hoppscotch",
+  "change": 5800,
+  "kind": "bug",
+  "commit": "0c9bd999c9a68d7678b65ef473f247e7d6714db0",
+  "merged": "2026-01-27T04:43:40Z",
+  "title": "fix: prevent memory leaks in experimental scripting sandbox",
+  "says": "Closes FE-1116\r\n\r\nMemory usage with the experimental scripting sandbox spirals out of control during collection runs. Profiling revealed ~30GB allocations for just 5 requests, which eventually caused the tab to crash. This PR addresses the root causes.\r\n\r\n### What's changed\r\n\r\n- **Cached WASM cage**: Reuse a single `FaradayCage` instance via `acquireCage()` to avoid repeated WASM module allocations. Tests use fresh cages to avoid QuickJS GC corruption.\r\n- **InspectionService reactive cleanup**: Uses `effectScope` to properly dispose computed refs, debounced watchers, and inner watchers on re-initialisation. The previous nested-watcher structure created new watchers on every tab switch without cleanup, causing watcher and timer accumulation.\r\n- **Environment inspector optimization**: Switched from `Array.includes()` (O(n)) to `Set.has()` (O(1)) for variable existence checks — noticeable when you have 100+ environment variables.\r\n- **Monaco editor model disposal**: Added `editorModel.dispose()` on unmount to clean up script editor instances.\r\n\r\n### Notes to reviewers\r\n\r\nUse this sample collection for profiling, which has 5 identical requests with a relatively heavy pre-request script.\r\n\r\nProfiling showed a memory drop from ~30GB to ~4GB for the above collection run (86% reduction). The tab no longer crashes."
+ },
+ {
+  "key": "karakeep-2442",
+  "repo": "karakeep-app/karakeep",
+  "change": 2442,
+  "kind": "bug",
+  "commit": "3fcccb858ee3ef22fe9ce479af4ce458ac9a0fe1",
+  "merged": "2026-02-01T22:57:11Z",
+  "title": "Add LLM-based OCR as alternative to Tesseract",
+  "says": "## Summary\nThis PR adds support for LLM-based optical character recognition (OCR) as an alternative to the default Tesseract-based approach. Users can now enable LLM OCR via the `OCR_USE_LLM` configuration flag to leverage their configured inference provider (OpenAI or Ollama) for text extraction from images.\n\n## Key Changes\n- **New LLM OCR function**: Added `readImageTextWithLLM()` to extract text from images using the inference client with a specialized OCR prompt\n- **Configuration option**: Added `OCR_USE_LLM` environment variable (defaults to `false`) to toggle between Tesseract and LLM-based OCR\n- **Conditional OCR logic**: Updated `extractAndSaveImageText()` to route to either LLM or Tesseract OCR based on configuration, with automatic fallback to Tesseract if no inference provider is configured\n- **OCR prompt**: Added `buildOCRPrompt()` function that provides detailed instructions for LLM-based text extraction with rules for structure preservation and handling edge cases\n- **Content type tracking**: Modified asset reading to capture and pass `contentType` metadata to the OCR function for proper image format handling\n- **Documentation**: Updated environment variables documentation to explain the new LLM OCR option and its requirements\n\n## Implementation Details\n- LLM OCR gracefully falls back to Tesseract if the inference client is not configured, ensuring robustness\n- The OCR prompt is carefully crafted to maximize text extraction quality while preserving formatting and handling unclear text\n- The feature is backward compatible—existing deployments continue using Tesseract unless explicitly enabled\n- Logging distinguishes between LLM and Tesseract OCR attempts for better observability"
+ },
+ {
+  "key": "outline-1969",
+  "repo": "outline/outline",
+  "change": 1969,
+  "kind": "ordinary",
+  "commit": "ad8c08497c6d477dad878fefdf4d73ca375556ca",
+  "merged": "2021-03-19T15:01:51Z",
+  "title": "fix: Moving document in private collection returns incorrect policies",
+  "says": "This fixes an issue where the policies returned from a move operation were overly restrictive, resulting in no further moves being allowed (infact all editing actions were disallowed) until app is reloaded after moving a doc in a private collection.\r\n\r\nGlad this was caught before this months release."
+ },
+ {
+  "key": "uptime-kuma-3451",
+  "repo": "louislam/uptime-kuma",
+  "change": 3451,
+  "kind": "ordinary",
+  "commit": "f4967615c0f3c263837a21b99dc9e81131e92d71",
+  "merged": "2023-08-03T13:07:01Z",
+  "title": "UPTM-14 - Dashboard Display on vertical 4K screen",
+  "says": "Here is the GitStart Ticket for this pull request: UPTM-13\r\n\r\n- Please mark your PR as \"ready for review\" when you have completed all requirements.\r\n- Please ensure that your PR is reviewed by at least 2 people after you have completed it.\r\n- Comments for review or requested changes from the upstream client will be notified to you by email and will also show on the ticket page.\r\n- After the PR is merged on the upstream, please merge this PR.\r\n- If there exist merge conflicts on your current PR and you have to close the PR instead of merging it, please go to the ticket page to manually finish the task that is related to this PR.\r\n\r\n### Loom video\r\n\r\nHappy hacking! 🎉\r\n\r\n---\r\nThis code was written and reviewed by GitStart Community. Growing great engineers, one PR at a time."
+ },
+ {
+  "key": "directus-25241",
+  "repo": "directus/directus",
+  "change": 25241,
+  "kind": "ordinary",
+  "commit": "83e8912d2f4bf472ade47bb8007426ea8a28e47d",
+  "merged": "2025-05-27T19:19:20Z",
+  "title": "Fix relation creation to files and add filter to files interfaces",
+  "says": "## Scope\r\n\r\nWhat's changed:\r\n\r\n- File, Files and Image interface now have filter options\r\n- When selecting `directus_files` in a m2o or m2m relation, only file based interfaces will be selectable\r\n\r\n## Potential Risks / Drawbacks\r\n\r\n- None I can think of right now\r\n\r\n## Review Notes / Questions\r\n\r\n- Had to revert a small change in  which made the related collection field disabled if the relation was of `files` type.\r\n\r\n---\r\n\r\nCloses ENG-1254"
+ },
+ {
+  "key": "strapi-21991",
+  "repo": "strapi/strapi",
+  "change": 21991,
+  "kind": "ordinary",
+  "commit": "c4c2822dff06df90e5ecb47c91d37af4ed2e08de",
+  "merged": "2024-11-14T09:29:19Z",
+  "title": "fix: reset createdAt field when duplicating entry",
+  "says": "### What does it do?\r\n\r\nResets the `createdAt` field when duplicating entries instead of duplicating the existing value.\r\n\r\n### Why is it needed?\r\n\r\nAccording to , this is important to sort on the createdAt field for duplicated entries, and also to keep it consistent with v4.\r\n\r\n### How to test it?\r\n\r\n1. Duplicate an entry\r\n2. Compare the `createdAt` value, it shouldn't be the same as the original value\r\n\r\n\r\n```js\r\n{\r\n    \"results\": [\r\n        // current state\r\n        {\r\n            \"id\": 4,\r\n            \"documentId\": \"e7c3l7w9o791ovxwovds8ugs\",\r\n            \"name\": \"A\",\r\n            \"createdAt\": \"2024-10-25T21:44:19.832Z\",\r\n            \"updatedAt\": \"2024-10-25T21:26:09.221Z\",\r\n            \"publishedAt\": \"2024-10-25T21:26:09.220Z\",\r\n        },\r\n        {\r\n            \"id\": 5,\r\n            \"documentId\": \"wxntm8myw7pbe58p338tifwx\",\r\n            \"name\": \"A\",\r\n            \"createdAt\": \"2024-10-25T21:44:19.832Z\",\r\n            \"updatedAt\": \"2024-10-25T21:26:09.221Z\",\r\n            \"publishedAt\": \"2024-10-25T21:26:09.220Z\",\r\n        },\r\n        // with this change\r\n        {\r\n            \"id\": 6,\r\n            \"documentId\": \"yf5bs4cl79t9z9j5ra4fhs2t\",\r\n            \"name\": \"A\",\r\n            \"createdAt\": \"2024-10-25T21:53:57.213Z\",\r\n            \"updatedAt\": \"2024-10-25T21:26:09.221Z\",\r\n            \"publishedAt\": \"2024-10-25T21:26:09.220Z\",\r\n        },\r\n    ],\r\n}\r\n```\r\n\r\n\r\n### Related issue(s)/PR(s)\r\n\r\nCloses"
+ },
+ {
+  "key": "payload-16923",
+  "repo": "payloadcms/payload",
+  "change": 16923,
+  "kind": "ordinary",
+  "commit": "ccbdcc2f619ab995fa3d0ed1db37b856c0cd0cd3",
+  "merged": "2026-06-08T19:37:18Z",
+  "title": "fix(plugin-import-export): fix CSV import of arrays and richText nested inside blocks",
+  "says": "Backport of"
+ },
+ {
+  "key": "actual-8079",
+  "repo": "actualbudget/actual",
+  "change": 8079,
+  "kind": "ordinary",
+  "commit": "695bd64638f10be5d158ae1d2fd7fda9a334726a",
+  "merged": "2026-06-05T00:07:18Z",
+  "title": "Make payee & categories searching to be case-insentive",
+  "says": "## Description\r\n\r\nThe fzf library introduced in  defaults to casing: \"smart-case\", which makes the search case-sensitive as soon as any uppercase letter appears in the input. While this is a useful behavior in some contexts, it causes a frustrating experience in the transaction autocomplete — particularly on mobile, where keyboards automatically capitalize the first letter of each word.\r\nThis means that if a user has payees stored in lowercase, like me (e.g. amazon, netflix) and starts typing naturally on their phone, the capitalized input (search:\"Amazon\"/\"Netflix\") will return no results at all. The same applies to anyone who types without paying attention to casing, which is the expected behavior for an autocomplete field.\r\nThis PR fixes the issue by setting casing: 'case-insensitive' on the `Fzf` instances in `PayeeAutocomplete` and `CategoryAutocomplete`, so search results are always returned regardless of how the user capitalizes their input. no other update made\r\n\r\n## Related issue(s)\r\n\r\n \r\nRelates to \r\n\r\n## Testing\r\n\r\nOpen any account\r\nAdd or edit a transaction and focus the Payee field\r\nType a payee name using uppercase letters (e.g. Amazon for a stored payee amazon, or REST for Restaurants)\r\nVerify that results now appear regardless of casing\r\nRepeat with the Category field\r\nVerify that fuzzy matching still works as expected (e.g. hdep still surfaces Home Depot)\r\n\r\n## Checklist\r\n\r\n- [x] Release notes added (see link above)\r\n- [x] No obvious regressions in affected areas\r\n- [x] Self-review has been performed - I understand what each change in the code does and why it is needed\n\n<hr />\n\n### Bundle Stats\n\nBundle | Files count | Total bundle size | % Changed\n------ | ----------- | ----------------- | ---------\ndesktop-client | 37 | 14.05 MB → 14.05 MB (+92 B) | +0.00%\nloot-core | 1 | 5.28 MB | 0%\napi | 2 | 3.86 MB | 0%\ncli | 1 | 7.97 MB | 0%\ncrdt | 1 | 11.12 kB | 0%\n\n<details>\n<summary>View detailed bundle stats</summary>\n\n#### desktop-client\n\n**Total**\nFiles count | Total bundle size | % Changed\n----------- | ----------------- | ---------\n37 | 14.05 MB → 14.05 MB (+92 B) | +0.00%\n\n<details>\n<summary>Changeset</summary>\n\nFile | Δ | Size\n---- | - | ----\n`src/components/autocomplete/PayeeAutocomplete.tsx` | 📈 +62 B (+0.26%) | 22.93 kB → 22.99 kB\n`src/components/autocomplete/CategoryAutocomplete.tsx` | 📈 +30 B (+0.19%) | 15.49 kB → 15.52 kB\n</details>\n\n<details>\n<summary>View detailed bundle breakdown</summary>\n<div>\n\n**Added**\nNo assets were added\n\n**Removed**\nNo assets were removed\n\n**Bigger**\nAsset | File Size | % Changed\n----- | --------- | ---------\nstatic/js/Value.js | 5.08 MB → 5.08 MB (+92 B) | +0.00%\n\n**Smaller**\nNo assets were smaller\n\n**Unchanged**\nAsset | File Size | % Changed\n----- | --------- | ---------\nstatic/js/index.js | 1.56 MB | 0%\nstatic/js/BackgroundImage.js | 121.09 kB | 0%\nstatic/js/FormulaEditor.js | 962.55 kB | 0%\nstatic/js/ManageRules.js | 46.6 kB | 0%\nstatic/js/PayeeRuleCountLabel.js | 7.33 kB | 0%\nstatic/js/ReportRouter.js | 1.26 MB | 0%\nstatic/js/ScheduleEditForm.js | 146.44 kB | 0%\nstatic/js/SchedulesTable.js | 202.7 kB | 0%\nstatic/js/TransactionEdit.js | 90.63 kB | 0%\nstatic/js/TransactionList.js | 85.81 kB | 0%\nstatic/js/_baseIsEqual.js | 98.38 kB | 0%\nstatic/js/ca.js | 186.63 kB | 0%\nstatic/js/client.js | 451.37 kB | 0%\nstatic/js/da.js | 101.02 kB | 0%\nstatic/js/de.js | 170.87 kB | 0%\nstatic/js/en-GB.js | 9.25 kB | 0%\nstatic/js/en.js | 199.45 kB | 0%\nstatic/js/es.js | 178.57 kB | 0%\nstatic/js/extends.js | 508.06 kB | 0%\nstatic/js/fr.js | 178.44 kB | 0%\nstatic/js/indexeddb-main-thread-worker-e59fee74.js | 13.46 kB | 0%\nstatic/js/it.js | 164.87 kB | 0%\nstatic/js/narrow.js | 364.2 kB | 0%\nstatic/js/nb-NO.js | 147.94 kB | 0%\nstatic/js/nl.js | 107 kB | 0%\nstatic/js/pt-BR.js | 188.32 kB | 0%\nstatic/js/resize-observer.js | 18.06 kB | 0%\nstatic/js/th.js | 174.31 kB | 0%\nstatic/js/theme.js | 31.88 kB | 0%\nstatic/js/toString.js | 705.14 kB | 0%\nstatic/js/uk.js | 209.01 kB | 0%\nstatic/js/useFormatList"
+ },
+ {
+  "key": "immich-26980",
+  "repo": "immich-app/immich",
+  "change": 26980,
+  "kind": "ordinary",
+  "commit": "958f270f0de5b6965159657a68cf5e25694e5696",
+  "merged": "2026-03-26T18:11:05Z",
+  "title": "fix(web): keep map view open after closing asset viewer",
+  "says": "## Description\r\n\r\nThis PR fixes the issue where the album map modal would close when a user navigated back from viewing an asset.\r\n\r\n**The Bugged Flow:**\r\nAlbum -> Map Viewer -> Open a Photo -> Back Arrow -> Album\r\n**The Correct Flow:**\r\nAlbum -> Map Viewer -> Open a Photo -> Back Arrow -> Map Viewer \r\n\r\nThis problem was solved by adding a state variable that controls whether the map should be open or not, activating the openMap function when necessary.\r\nThe asset viewer was being opened in this flow in a way that did not update the URL, which interrupted the navigation history and caused the \"go back\" action to fail during this flow. By changing it to use the pattern used in other files in the project, the problem was completely solved.\r\n\r\n  (issue)\r\n\r\n## How Has This Been Tested?\r\n\r\n- [X] Manually tested the UI flow\r\n- [X] Added a E2E test that verifies this flow \r\n\r\n<details><summary><h2>Screenshots (if appropriate)</h2></summary>\r\nN/A\r\n</details>\r\n\r\n## Checklist:\r\n\r\n- [X] I have carefully read CONTRIBUTING.md\r\n- [X] I have performed a self-review of my own code\r\n- [ ] I have made corresponding changes to the documentation if applicable\r\n- [X] I have no unrelated changes in the PR.\r\n- [ ] I have confirmed that any new dependencies are strictly necessary.\r\n- [X] I have written tests for new code (if applicable)\r\n- [X] I have followed naming conventions/patterns in the surrounding code\r\n- [ ] All code in `src/services/` uses repositories implementations for database calls, filesystem operations, etc.\r\n- [ ] All code in `src/repositories/` is pretty basic/simple and does not have any immich specific logic (that belongs in `src/services/`)\r\n\r\n## Please describe to which degree, if any, an LLM was used in creating this pull request.\r\n\r\nRevising spelling errors in my PR text.\r\nReviewing my code logic."
+ },
+ {
+  "key": "hoppscotch-5782",
+  "repo": "hoppscotch/hoppscotch",
+  "change": 5782,
+  "kind": "ordinary",
+  "commit": "2ad2f46e6a9f43842d59978b942f047747d47de3",
+  "merged": "2026-02-16T11:25:48Z",
+  "title": "feat(common): URL encode/decode context menu actions",
+  "says": "### 🚀 What does this PR do?\r\n\r\nThis PR adds support for executing **URL Encode** and **URL Decode** operations on **selected text**, similar to Postman’s behavior.\r\n\r\n### ✨ Changes\r\n- Applies `urlencode` / `urldecode` only to the selected portion of text\r\n- Improves developer experience when working with encoded URLs\r\n- Keeps existing behavior unchanged when no text is selected\r\n\r\n### 🧩 Related Issue\r\n \r\n\r\n### 📝 Notes\r\n- Behavior is aligned with Postman for familiarity\r\n- No breaking changes introduced\r\n\r\nPlease let me know if any adjustments or edge cases should be handled differently 🙌"
+ },
+ {
+  "key": "karakeep-2449",
+  "repo": "karakeep-app/karakeep",
+  "change": 2449,
+  "kind": "ordinary",
+  "commit": "e8e48a4144d2461666fa08b535c4de37d5db1b2f",
+  "merged": "2026-02-04T12:14:37Z",
+  "title": "fix: backfill old sessions and do queue backpressure",
+  "says": "note: the migration has been deployed anywhere, so it should be safe to update it inline."
+ }
+]

@@ -1,0 +1,7 @@
+{
+ "private": true,
+ "dependencies": {
+  "express-session": "1.15.6",
+  "express": "4.16.4"
+ }
+}

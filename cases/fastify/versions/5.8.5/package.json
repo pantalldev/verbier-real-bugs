@@ -1,0 +1,6 @@
+{
+ "private": true,
+ "dependencies": {
+  "fastify": "5.8.5"
+ }
+}

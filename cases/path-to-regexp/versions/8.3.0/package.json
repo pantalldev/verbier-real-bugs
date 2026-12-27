@@ -1,0 +1,10 @@
+{
+ "private": true,
+ "dependencies": {
+  "express": "5.2.1",
+  "path-to-regexp": "8.3.0"
+ },
+ "overrides": {
+  "path-to-regexp": "$path-to-regexp"
+ }
+}

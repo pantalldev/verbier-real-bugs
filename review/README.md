@@ -49,6 +49,16 @@ Reviews took between 9 and 69 seconds. Each full answer is in `results/first-run
 9. For ordinary changes, a serious finding is a *false alarm* unless the problem can be confirmed in the code. Each one is listed with the reason.
 10. The first run counts. Every answer is saved unedited.
 
+## The second set
+
+After the first run, the review was changed to read each change twice, looking for different things, and then to doubt its own findings ([commit `6b17eb5`](https://github.com/pantalldev/verbier/blob/6b17eb5/server/review.ts)). Running it again on the same bugs would prove little, because their misses are what it was changed for. So it gets new ones.
+
+These rules were published after the new instructions were fixed, and before any of the new bugs were looked for. They are the ones above, except:
+
+- The apps, in order: `RocketChat/Rocket.Chat`, `FlowiseAI/Flowise`, `langfuse/langfuse`, `ToolJet/ToolJet`, `triggerdotdev/trigger.dev`, `lobehub/lobe-chat`, `excalidraw/excalidraw`, `jellyfin/jellyfin-web`, `Kong/insomnia`, `usebruno/bruno`, `laurent22/joplin`, `TriliumNext/Trilium`, `PostHog/posthog`, `grafana/grafana`, `novuhq/novu`, `logto-io/logto`, `misskey-dev/misskey`, `danny-avila/LibreChat`, `homarr-labs/homarr`, `gristlabs/grist-core`.
+- Both versions of the review read every change once: the first version (`9e0d3d0`) and the new one.
+- The first run of each counts.
+
 ## What this can't show
 
 Claude may have seen some of these projects, and even the fixes, while it was trained. Newest first makes that less likely, and doesn't rule it out. Ten bugs are also few: the true rate could be quite different from the one measured.

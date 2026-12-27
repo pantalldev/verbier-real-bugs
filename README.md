@@ -2,7 +2,7 @@
 
 Ten bugs that shipped in real releases of Node web libraries, and whether [Verbier](https://github.com/pantalldev/verbier) finds each one before release. [The rules](#rules) were published before any of the bugs were looked for, and the requests before anything was run.
 
-**Result: ordinary requests caught 5 of 10. Adding requests Claude wrote for each change caught 6 of 10.** Comparing each older release with itself gave no false differences.
+**Result of the first run: ordinary requests caught 5 of 10. Adding requests Claude wrote for each change caught 6 of 10.** Comparing each older release with itself gave no false differences. This is the score. Verbier was fixed afterwards, and [a repeat](#after-the-fixes) shows what that changed.
 
 | Release | What broke | Ordinary | With "Test it harder" | Blocked, or shown to a person |
 |---|---|---|---|---|
@@ -19,6 +19,8 @@ Ten bugs that shipped in real releases of Node web libraries, and whether [Verbi
 
 ## Why four were missed
 
+This describes Verbier as it was in the first run.
+
 - **fastify.** Claude's requests hit the exact address that triggers it, and Verbier blocked the release because a 404 became a 414. The complaint is about the headers and error handling that were skipped, and the report doesn't show those.
 - **h3.** Verbier noticed that the right page had changed, then showed a difference with nothing in it. It doesn't say what changed when one successful status (201) turns into another (200). That is a fault in Verbier.
 - **express-session.** Verbier doesn't keep cookies between requests, so every visit looked like a first visit. Claude did write second visits, with a placeholder where the cookie should go.
@@ -26,12 +28,27 @@ Ten bugs that shipped in real releases of Node web libraries, and whether [Verbi
 
 So three of the four are things Verbier doesn't look at, and no set of requests would have helped. "Test it harder" added one bug in ten.
 
+## After the fixes
+
+Verbier now keeps cookies, compares headers and says when one successful status turns into another. The same ten were run again with the same requests, unedited. **This checks the fixes and is not a new score**, because they were written knowing these bugs. A new score needs new bugs.
+
+| Missed the first time | Ordinary | With "Test it harder" | What it shows now |
+|---|---|---|---|
+| express-session | **Caught** | **Caught** | Second visits fail with a server error. Blocked. |
+| h3 | **Caught** | **Caught** | Status 201 becomes 200, and the header is missing. Shown. |
+| fastify-cors | **Caught** | **Caught** | The `Vary` header is missing. Shown. |
+| fastify | Missed | **Caught** | The app's own header is missing on the refused requests. Blocked, for the 414. |
+
+The other six came out as before: qs is still missed by ordinary requests. Comparing each older release with itself still gave no differences.
+
+There were two repeats. [The first](https://github.com/pantalldev/verbier-real-bugs/actions/runs/52140953387) already showed all four, but listed every header separately and reported JSON that merely named its encoding. Both were tidied up before [the second](https://github.com/pantalldev/verbier-real-bugs/actions/runs/52141299987), which is saved in `results/after-fixes/`.
+
 ## What to keep in mind
 
 - Six out of ten is not a promise. See [what this can't show](#what-this-cant-show).
 - The apps are small and return the affected value in their replies. In a large app the same bug could be buried, or not show at all.
 - The setups contain the feature that broke. One route in the express app replies twice, as in the report.
-- Four of the six catches were only shown to a person, not blocked. Someone still has to recognise the difference as wrong.
+- In the first run, four of the six catches were only shown to a person, not blocked. Someone still has to recognise the difference as wrong.
 - Reports can be noisy. The express crash was listed as 25 separate differences in the aimed run, and qs as 19.
 - The qs maintainer meant that change. It is counted because it fits the rules.
 

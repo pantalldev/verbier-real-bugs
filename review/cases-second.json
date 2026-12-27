@@ -1,0 +1,202 @@
+[
+ {
+  "key": "Rocket.Chat-41701",
+  "repo": "RocketChat/Rocket.Chat",
+  "change": 41701,
+  "kind": "bug",
+  "commit": "d24d8e4a58ae65cc7362ffdb83596657a9aa352b",
+  "merged": "2026-12-04T21:10:58Z",
+  "title": "feat: Reaction notifications",
+  "says": "Notifies a message author when someone reacts to their message. Ported to current `develop` and merge-ready.\n\nIncorporates the work by @DivyanshuVortex in  (co-authored). That branch was ~466 commits behind and on an old file layout, so this is a clean reimplementation of the same feature on current develop, keeping the design decisions from the discussion there.\n\n \n\n## Behavior\n- `afterSetReaction` hook notifies the message author when **another** user reacts (self-reactions skipped).\n- Reuses the existing desktop/in-app pipeline (`notifyDesktopUser`), gated by `shouldNotifyDesktop` + the recipient's room subscription \u2192 honors desktop pref, mute, busy/offline presence.\n- Body: `{name} reacted with {emoji} to your message: {excerpt}`; shortcode rendered as unicode via `shortnameToUnicode`.\n- No unread-count changes \u2014 reaction alerts don't inflate unread state.\n\n## Toggle (layered)\n- **Global admin switch** `Reaction_Notifications_Enabled` (General \u2192 Notifications, default **on**) \u2014 master kill switch; adds/removes the callback at runtime via `settings.watch`.\n- **Per-user opt-out** `receiveReactionNotifications` (default on) \u2014 Account \u2192 Preferences \u2192 Notifications.\n\n## Files\nServer hook + settings (global + per-user default), per-user preference plumbing (account prefs UI, `useAccountPreferencesValues`, `saveUserPreferences` whitelist, `users.setPreferences` ajv schema), i18n, and a unit spec (5 cases: self-react, opt-out, no subscription, desktop gated, happy path).\n\n## Verification\n- Unit spec passes (5/5).\n- ESLint clean on touched files (0 errors).\n- `rest-typings` typechecks clean.\n- Full meteor tsc / e2e not run locally \u2014 relying on CI."
+ },
+ {
+  "key": "trigger.dev-4551",
+  "repo": "triggerdotdev/trigger.dev",
+  "change": 4551,
+  "kind": "bug",
+  "commit": "bd8ce4a50f73aac1dbb8d6786d3a689f2843f958",
+  "merged": "2026-08-10T12:44:12Z",
+  "title": "feat(deployments): split project dependencies and code into separate layers",
+  "says": "Deploy images previously shipped node_modules and the bundled task code in a single layer, so every deploy re-pushed and re-pulled the full dependency tree even when nothing in it changed. The generated Containerfile now copies `/app/node_modules` as its own layer and the app files separately. With unchanged dependencies the dependency layer is identical across deploys, so registries and workers already have it and only the code layer moves."
+ },
+ {
+  "key": "excalidraw-8763",
+  "repo": "excalidraw/excalidraw",
+  "change": 8763,
+  "kind": "bug",
+  "commit": "ab8b3537b386403f7a09288eb5925ce1aae5f21d",
+  "merged": "2024-11-21T14:19:00Z",
+  "title": "fix: Optimize frameToHighlight state change and snapLines state change",
+  "says": "Also solves issue reported with too many state changes in one render."
+ },
+ {
+  "key": "jellyfin-web-7917",
+  "repo": "jellyfin/jellyfin-web",
+  "change": 7917,
+  "kind": "bug",
+  "commit": "81080f06dd6d6cf8c244e783187f79a3c7984bbf",
+  "merged": "2026-05-16T02:14:30Z",
+  "title": "Fix keyboard in old browsers",
+  "says": "### Changes\r\n\r\n- Fix the check for the presence of the `KeyboardEvent.key|code` property.\r\n- Fix the `KeyboardEvent.code` fallback.\r\n- Add `KeyboardEvent.key` and `KeyboardEvent.code` polyfills.\r\n\r\nTechnically, the issue is fixed by 1st and 2nd commits.\r\n\r\nWe could use the `keyboardevent-key-polyfill` module for the `key` property, but now we need the `code` property.\r\n\r\n### Issues\r\n\r\nRegressions \r\nThe check for the presence of the `KeyboardEvent.key` property is broken.\r\nRegressions \r\n`KeyboardEvent.code` is `undefined` in old browsers ( This caused navigation to stop working.\r\n\r\n### Code assistance\r\n\r\nNone.\r\n\r\n---\r\n\r\n* [x] I have read and followed the contributing guidelines.\r\n* [x] I have tested these changes.\r\n* [x] I have verified that this is not duplicating changes in an existing PR.\r\n* [ ] I have provided a *substantive* review of another web PR."
+ },
+ {
+  "key": "insomnia-2725",
+  "repo": "Kong/insomnia",
+  "change": 2725,
+  "kind": "bug",
+  "commit": "d4da3ad9d4d3231dd8a969e41822a3a3fbfc123f",
+  "merged": "2021-09-09T15:02:42Z",
+  "title": "Unescape xml links before opening it",
+  "says": ""
+ },
+ {
+  "key": "joplin-14599",
+  "repo": "laurent22/joplin",
+  "change": 14599,
+  "kind": "bug",
+  "commit": "638485376c701b256659771d3a74e341ea6a10ed",
+  "merged": "2026-03-21T12:14:37Z",
+  "title": "All:  : Prevent duplicate tags caused by Unicode normalization",
+  "says": "## AI Assistance Disclosure\n\nAI tools (Gemini 3 Flash) were used in the following parts of this contribution:\n\n- **Code reformatting** across the different packages\n- **Unit test generation** for Unicode normalization coverage\n- **Research and debugging** for the intermittent CI failures in the mobile test suite\n\nI have reviewed all AI-generated output carefully, verified its correctness, and I fully understand the code submitted. The overall approach, architecture decisions, and implementation logic are my own.\n\n---\n\n## Description\n\nResolves a long-standing issue where Joplin can create or surface duplicate tags due to differences in Unicode normalization (NFC vs NFD), casing, or surrounding whitespace.\n\nBased on reviewer feedback, this PR has been narrowed to a simpler approach that avoids database schema changes and avoids adding sync complexity.\n\n## Key Changes\n\n- **All (`lib`):**\n    - **Storage normalization**: Updated `Tag.save()` to store tag titles as `trim().normalize('NFC')`, so newly created or updated tags are written in a consistent format.\n    - **Deterministic lookup**: Refactored `Tag.loadByTitle()` to use a cheap two-step lookup instead of a full-table fallback scan:\n        1. query with the trimmed unnormalised input\n        2. if that does not match, query again with the trimmed NFC-normalised input\n       Both queries use `ORDER BY created_time ASC` so that when legacy duplicates exist, the app consistently resolves to the oldest matching tag.\n    - **Input handling**: Updated `Tag.setNoteTagsByTitles()` so titles are deduplicated by their normalised form, while still preserving the trimmed unnormalised input long enough for legacy matching before save.\n    - **Unit tests**: Added coverage in `Tag.test.ts` for Unicode normalization handling, case-insensitive matching for special characters, duplicate prevention, and legacy decomposed/composed title matching.\n- **Desktop / Mobile:**\n    - **Tag association UI deduplication**: Kept targeted UI changes in the desktop and mobile tag pickers so equivalent duplicate tags do not both appear in autocomplete suggestions.\n\n## Scope\n\nThis PR is focused on preventing new local duplicates caused by Unicode normalization differences and making tag resolution deterministic when equivalent legacy tags already exist.\n\nIt does not attempt to merge or rewrite synced items for the separate distributed race-condition case."
+ },
+ {
+  "key": "posthog-108482",
+  "repo": "PostHog/posthog",
+  "change": 108482,
+  "kind": "bug",
+  "commit": "1f2d2b50d571a33959e99ee6f452514fc8f28b9a",
+  "merged": "2026-09-29T21:14:53Z",
+  "title": "fix(data-warehouse): make the ETL scene reflect what the pipeline actually did",
+  "says": "## Problem\n\nChecked the ETL scene against a real project with ~12,000 syncing tables. Five things were wrong, four of them making the page report the opposite of the truth.\n\n- **\"Rows synced by destination\" was empty on a project that has destination data.** The breakdown query has no `LIMIT`, so it returns 100 rows. With thousands of tables, thousands of `instance_id` values come back and no destination is among them, so every series was filtered out. Verified: two destinations with ~11.7k rows each over 7 days, neither in the 100 rows returned.\n- **\"Runs\" said \"No runs have failed recently\" while 16 tables sat in \"Needs attention\".** `completed_activity` answers for the whole warehouse and pages by time. Every one of the first 50 failed runs was a materialized view, and the scene drops those client-side, so the list rendered empty.\n- **\"Needs attention\" was 16 Slack tables that have never synced and never will on a schedule.** They are `sync_type: webhook` \u2014 pushed to by the vendor, never pulled by us. \"Last synced: Never\" and \"stopped syncing\" describe neither.\n- **\"Billing is unavailable\" appeared under the row count while it was still loading.** A null response read as \"not available\" rather than \"not answered yet\".\n- **The View buttons were visually noisy**, one bordered button per row down the whole table.\n\n## Changes\n\n- **The destination chart asks per destination.** One request each, filtered on `instanceId`, instead of one breakdown over every instance. Exact, bounded by the number of destinations, and immune to the row cap.\n- **The runs list asks for imports only.** `completed_activity` gains a `kind` parameter (`all` / `import` / `model`), so a caller no longer over-fetches and discards. The scene passes `kind=import`.\n- **Webhook tables no longer appear in \"Needs attention\".** The health endpoint now returns `sync_type`, and the scene drops webhook rows. The shared endpoint keeps returning them, so the Pipeline status scene is unchanged \u2014 whether to hide them there is that team's call.\n- **The billing note only appears once the answer is in.**\n- **View becomes a tertiary button**, so the column reads as an action on hover instead of a wall of borders.\n- **A line under the tiles says when they last updated**, and that they refresh every 30 seconds. Polling did work; nothing on the page said so.\n\n`failed_at`'s help text now says what it is \u2014 the last successful sync, null if there has never been one \u2014 rather than implying it is when the failure started.\n\n## How did you test this code?\n\nDiagnosed against the live project through the browser and HogQL, not by reading the code. That is how the 100-row cap surfaced: the breakdown query returns exactly 100 rows and neither destination id is in them, while querying those two ids directly returns 11,671 rows each.\n\nTests added, each naming a regression nothing caught:\n\n- The destination series is requested per destination by `instanceId`, with no `breakdownBy`. Pins the fix for the row cap.\n- Webhook rows are dropped from the health list.\n- The runs request carries `kind: 'import'`.\n- Backend: `kind` partitions the results and `all` equals `import` plus `model`; an unknown `kind` is a 400; the health payload carries `sync_type`.\n\nRendered both stories at 1280px and 560px with zero console errors.\n\nNot checked: the fixes are verified against fixtures and against read-only queries on the live project; nothing was re-run end to end there after the change. One unrelated case in the backend test file errors at teardown on this machine, from a local ClickHouse in read-only state. `typescript:check` was not run, at the author's request.\n\n## Release status\n\n- [ ] No feature flag controls this change \n- [x] This change is behind a feature flag and is not available to users \n- [ ] This change makes a previously flagged feature available to everyone \n\nThe scene is behind `WAREHOUSE_MULTI_DESTINATION`. The two API changes are additive and not flagged: `kind` defaults to `all`, so exis"
+ },
+ {
+  "key": "novu-13347",
+  "repo": "novuhq/novu",
+  "change": 13347,
+  "kind": "bug",
+  "commit": "2d580154c9731aa15907ab967e05ec3bdcd43f17",
+  "merged": "2026-11-18T08:28:53Z",
+  "title": "perf(worker): cut DB and network waits from channel step execution fixes NV-9484",
+  "says": "### What changed? Why was the change needed?\n\nA New Relic trace of an SMS step showed ~1.5s per job, with ~27% spent waiting on the outbound (Svix) webhook and the rest spread across avoidable Mongo reads. This PR removes the waits that don't need to be on the job's critical path. Applies to every channel step that goes through `SendMessageBase`, not just SMS.\n\n| # | Change | Trace span removed / reduced | Est. saving |\n|---|--------|------------------------------|-------------|\n| 1 | Outbound webhooks dispatched in the background; loaded `environment` passed to `SendWebhookMessage` | `SendWebhookMessage` (397ms) + `environments findOne` (43ms) | ~400ms |\n| 2 | Translations loaded only when the worker compiles the template (bridge output is already rendered) \u2014 SMS, email, push, chat; in-app already did this | `initiateTranslations`: `translationgroups` \u00d72 + `organizations findOne` | ~50ms, 3 queries |\n| 3 | `ExecuteBridgeJob`: stop the parent-job walk at the root job; read parent chain and control values in parallel | trailing `jobs findOne`; serial `controls` reads | ~35ms+ (grows with step depth) |\n\nAn earlier revision also cached integration selection in an in-memory LRU store. It was reverted in `6964166c7f` to keep the blast radius small; `SelectIntegration` is unchanged in this PR.\n\n```mermaid\nsequenceDiagram\n  participant W as Worker job\n  participant P as SMS provider\n  participant X as Svix\n  W->>P: send\n  W--)X: message.sent (background, env reused)\n  W-->>W: complete job (no wait on Svix)\n```\n\n### Sensitive spots\n\n- **Hot path**: no new database or cache reads. All three changes only remove reads or waits.\n\n### Behavior notes for reviewers\n\n- **Webhooks**: no longer awaited. Failures are logged (they already were swallowed inside `SendWebhookMessage`). A webhook in flight during worker shutdown can be lost; a queue-backed dispatcher would close that gap. In-app `message.sent` \u2192 `message.delivered` stay ordered (sent sequentially in one background chain).\n\n### How was this verified?\n\n- New unit tests: SMS skips translations with bridge output, SMS doesn't await the webhook and reuses the environment, webhook failure doesn't fail the step, bridge parent walk stops at the root.\n- After the revert: `apps/worker` send-message and execute-bridge-job specs, 216 passing; `libs/application-generic` select-integration specs, 19 passing.\n- Novu Box end-to-end verification at `f5f2f53825` (before the revert, with the cache flag off): SMS/email/push/in-app delivery, primary vs conditioned vs identifier-override integration selection, failure cases (unknown identifier, missing phone), prior step state through the bridge, and per-locale translations all pass. Details:  Webhooks (no Svix on the box) are covered by unit tests only.\n\n\ud83e\udd16 Generated with Claude Code\n\n<h2><a href=\" media=\"(prefers-color-scheme: dark)\" srcset=\" media=\"(prefers-color-scheme: light)\" srcset=\" href=\" media=\"(prefers-color-scheme: dark)\" srcset=\" media=\"(prefers-color-scheme: light)\" srcset=\" Score: 5/5</h2>\n\n The PR appears safe to merge, with the existing non-blocking concern about slow webhook requests building up.\n\n<h2><a href=\" media=\"(prefers-color-scheme: dark)\" srcset=\" media=\"(prefers-color-scheme: light)\" srcset=\"\n\n1. &nbsp;**Webhook requests can pile up** <a href=\"\n\n<details><summary>Fix with agent prompt</summary>\n\n`````markdown\n### Issue 1\napps/worker/src/app/workflow/usecases/send-message/send-message.base.ts:240-246\n`dispatchWebhooksInBackground` starts a separate request chain for every call without a shared limit. If Svix slows down, jobs keep finishing and starting more webhook requests, so the worker's job limit no longer bounds this work. The loop only limits requests within one call.\n\nUse a shared, bounded dispatcher to keep slow webhook calls from building up in memory.\n\n---\n\nFor each issue above, determine whether it is valid and should be fixed. If so, fix it directly.\n`````\n\n</details>\n\n<h3>Summary</h3>\n\nThis PR reduces waits during ch"
+ },
+ {
+  "key": "logto-8488",
+  "repo": "logto-io/logto",
+  "change": 8488,
+  "kind": "bug",
+  "commit": "8679cbbf51c4ed54c13dd2d1c26e8c6661710873",
+  "merged": "2026-03-18T06:18:08Z",
+  "title": "feat(core): revoke grant by grantId",
+  "says": "## Summary\r\n\r\nImplement grant revocation by `grantId` Management API, including ownership validation and OIDC-session authorization cleanup.\r\n\r\n- Added `DELETE /users/:userId/grants/:grantId`.\r\n- Validates the target grant exists and belongs to `:userId`; otherwise returns `oidc.invalid_grant` (`404`).\r\n- If the grant has already expired, the endpoint returns success without failure (idempotent behavior).\r\n- Revocation uses OIDC model chain cleanup (`AccessToken`, `RefreshToken`, `AuthorizationCode`, `DeviceCode`, `BackchannelAuthenticationRequest`, and `Grant` destroy).\r\n- After revocation, removes the related authorization entry from the associated active session by `grantId`, then resets/persists session identifier (aligned with client-scoped end-session cleanup semantics).\r\n- Added dedicated error codes for clearer failure diagnostics:\r\n  - `oidc.failed_to_revoke_grant`\r\n  - `oidc.failed_to_cleanup_session_authorization`\r\n\r\n\r\n## Testing\r\n\r\nIntegration test added\r\n\r\n\r\n## Checklist\r\n\r\n\r\n- [ ] `.changeset`\r\n- [x] unit tests\r\n- [x] integration tests\r\n- [x] necessary TSDoc comments"
+ },
+ {
+  "key": "misskey-8534",
+  "repo": "misskey-dev/misskey",
+  "change": 8534,
+  "kind": "bug",
+  "commit": "edfded7fb7e55a83b21256469fd3a58dec1bfe20",
+  "merged": "2022-05-19T11:40:17Z",
+  "title": "fix(activitypub): add authorization checks",
+  "says": "# What\r\n- Fixed spelling of `formerType`.\r\n- Add missing authorization checks when performing ActivityPub actions, so the following are **rejected**:\r\n    - pure renote deletion if actor !== renoter\r\n        - \u2139\ufe0f This was already impossible before because the user ID is checked later in `deleteNote` and is not a security issue. But since this is checked last, it may still mess up renote counts etc. so it is better to check it earlier too.\r\n    - renotes where the renoter should not be able to see the original note\r\n    - reactions where the reacter should not be able to see the original note\r\n\r\n# Why"
+ },
+ {
+  "key": "Rocket.Chat-44213",
+  "repo": "RocketChat/Rocket.Chat",
+  "change": 44213,
+  "kind": "ordinary",
+  "commit": "0cfdc15901b96929e5150b0c6e287844eefc35ae",
+  "merged": "2026-12-07T14:26:38Z",
+  "title": "fix: getRoomByTypeAndName validates that the room type and name are strings",
+  "says": "## Proposed changes (including videos or screenshots)\n\n`getRoomByTypeAndName` only checked that `type` and `name` were truthy. It now also requires both to be strings and throws the existing `error-invalid-room` otherwise.\n\nOut of scope: any other change to the method's behavior or error codes.\n\n## Issue(s)"
+ },
+ {
+  "key": "trigger.dev-4554",
+  "repo": "triggerdotdev/trigger.dev",
+  "change": 4554,
+  "kind": "ordinary",
+  "commit": "4c58091973e40d565edf2adae89b91efe7a37f65",
+  "merged": "2026-08-10T12:54:16Z",
+  "title": "perf(database): index ProjectAlert.channelId so alert-channel deletes stop seq-scanning",
+  "says": "## Why this change\n\nDeleting a `ProjectAlertChannel` fires the FK cascade `DELETE FROM ONLY \"ProjectAlert\" WHERE $1 = \"channelId\"`. That cascade is scan-shaped: with no index on `channelId`, it reads the entire `ProjectAlert` table to find the few child rows belonging to the deleted channel. The parent `DELETE ProjectAlertChannel` does almost no work itself; its latency is dominated by this cascade. `ProjectAlert` is append-heavy and grows over time, so the scan cost only increases.\n\n## Diagnosis\n\n`ProjectAlert` had no index on `channelId` (only `pkey` + a `friendlyId` unique). The cascade therefore did a full sequential scan of the whole table. The sibling `ProjectAlertStorage` cascade on the same delete is index-backed and stays fast, which isolates the missing index as the cause.\n\n## Change\n\nAdd `@@index([channelId])` on `ProjectAlert`, created with `CREATE INDEX CONCURRENTLY IF NOT EXISTS` so `prisma migrate deploy` stays safe on a live table.\n\n## Benchmark (local, seeded)\n\nLocal Postgres seeded with 1,000,000 `ProjectAlert` rows across 50 channels (~20k rows per channel), `EXPLAIN (ANALYZE, BUFFERS)` on the cascade delete:\n\n| | before | after |\n|---|---|---|\n| plan | Seq Scan (1M rows) | Bitmap Index Scan |\n| direct child delete | 740 ms | 22 ms |\n| parent delete `ProjectAlert_channelId_fkey` trigger | 77.7 ms | 23.8 ms |\n\n## Expected impact\n\nThe cascade drops from a full-table sequential scan to a targeted index lookup. The win grows with the table: the more rows in `ProjectAlert`, the more a scan costs and the more the index saves, so the benefit is larger than the seeded numbers above.\n\n## Risks\n\n- One extra btree to maintain on every `ProjectAlert` insert; acceptable for a single-column index on a high-insert table, and it should be pre-created before the migration deploys (per the repo index rules).\n- No behavior change: no rows orphaned, no ordering or result-set change, read paths untouched.\n\n## Follow-up\n\n`ProjectAlert`'s other cascade FK columns (`projectId`, `environmentId`, `workerDeploymentId`) are also unindexed, but their parents are soft-deleted rather than physically removed, so those cascades do not currently fire. Lower priority unless a hard-delete path is introduced."
+ },
+ {
+  "key": "excalidraw-8846",
+  "repo": "excalidraw/excalidraw",
+  "change": 8846,
+  "kind": "ordinary",
+  "commit": "a758aaf8f658d083277465e2ba7e571e8ddc86d5",
+  "merged": "2024-11-26T16:42:25Z",
+  "title": "fix: update old blog links & add canonical url",
+  "says": ""
+ },
+ {
+  "key": "jellyfin-web-7923",
+  "repo": "jellyfin/jellyfin-web",
+  "change": 7923,
+  "kind": "ordinary",
+  "commit": "ba2ae91106699c6412f99b0fb95242420834e29a",
+  "merged": "2026-05-16T02:16:31Z",
+  "title": "Add warning to backup operation if scan is running",
+  "says": "According to a team member it's not recommended to run a backup while a scan is running.\r\n\r\n### Changes\r\nAdd a warning confirmation dialog if a scan is running to the backup creation process\r\n\r\n### Issues\r\nN/A\r\n\r\n### Code assistance\r\nNone\r\n\r\n---\r\n\r\n* [x] I have read and followed the contributing guidelines.\r\n* [x] I have tested these changes.\r\n* [x] I have verified that this is not duplicating changes in an existing PR.\r\n* [x] I have provided a *substantive* review of another web PR."
+ },
+ {
+  "key": "insomnia-3953",
+  "repo": "Kong/insomnia",
+  "change": 3953,
+  "kind": "ordinary",
+  "commit": "02c65a852dd2f3e82a44e1e8477755840baec419",
+  "merged": "2021-09-09T21:42:57Z",
+  "title": "implements sort order for projects",
+  "says": "This PR does two things:\r\n1. it sorts projects anywhere they are presented app wide such that the default project is always first, then local projects, then remote projects, and all are sorted by name within their group.\r\n1. ~it changes the position and copy of the projects dropdown divider.  It used to read `All Projects` and be under the default project, and now it reads `Projects` and is at the top.~\r\n\r\n| Before | After |\r\n| - | - |\r\n|  |  |\r\n|   |  |"
+ },
+ {
+  "key": "joplin-14780",
+  "repo": "laurent22/joplin",
+  "change": 14780,
+  "kind": "ordinary",
+  "commit": "a0effc9ff855448571a720f859c8a89fa66d1551",
+  "merged": "2026-03-23T12:12:34Z",
+  "title": "Desktop:  : Improve note list header icons and accessibility",
+  "says": "# AI Assistance Disclosure\r\n\r\n**Parts modified/generated using AI:**\r\n- Drafting the unit tests in `getColumnTitle.test.ts`.\r\n- Implementing the conditional rendering logic for FontAwesome icons in `NoteListHeaderItem.tsx`.\r\n- Wording improvements for this PR description.\r\n\r\n**How AI was used:**\r\nAI was used to suggest the structure for the unit tests and to help identify the correct UI component for rendering accessible FontAwesome icons in the Note List header.\r\n\r\n**Confirmation:**\r\n- I have reviewed the output carefully and verified the UI behavior manually.\r\n- I fully understand the generated code and the ARIA labeling logic.\r\n\r\n---\r\n\r\n### Problem\r\nIn the Detailed Note List view, the headers for the checkbox completion and to-do status columns currently use non-descriptive Unicode symbols (`\u25d0` and `\u2713`). This creates two issues:\r\n1. **Accessibility:** Screen readers (like Orca) announce the visual shape of the symbols (e.g., \"circle left half filled\") rather than their functional purpose.\r\n2. **Consistency:** Unicode symbols render inconsistently across different operating systems (Windows, macOS, Linux).\r\n\r\n### Solution\r\nUpdated the implementation to use professional icons with descriptive ARIA labels, as requested by the maintainers:\r\n\r\n- **Icons:** Replaced Unicode symbols with FontAwesome icons (`fa-adjust` for Progress and `fa-check` for To-do) in `NoteListHeaderItem.tsx`.\r\n- **Accessibility:** Added `aria-label` and `title` (tooltip) attributes to these icons using localized strings (\"Progress\" and \"To-do\"). This ensures screen readers provide clear context while keeping the UI clean and compact.\r\n- **Data Layer Cleanup:** Updated `getColumnTitle.ts` to return only localized text strings. This ensures that the right-click context menu (where space is less constrained) remains descriptive and easy to read.\r\n- **Cross-Platform Stability:** Using FontAwesome icons ensures a consistent visual experience across all platforms supported by Joplin.\r\n\r\n### Test Plan\r\n**Automated Tests:**\r\n- Updated `getColumnTitle.test.ts` to verify that the mapping utility correctly returns the localized strings (\"Progress\" and \"To-do\") for both the header and the context menu.\r\n\r\n**Manual Verification:**\r\n1. Switch to **Detailed Note List** view.\r\n2. Enable the **Progress** and **To-do** columns via header right-click.\r\n3. Verified the FontAwesome icons appear correctly in the header.\r\n4. Verified that hovering over the icons shows the descriptive tooltip.\r\n5. (Optional) Verified with a screen reader that the columns are announced as \"Progress\" and \"To-do\".\r\n\r\n### Video Demonstration"
+ },
+ {
+  "key": "posthog-100765",
+  "repo": "PostHog/posthog",
+  "change": 100765,
+  "kind": "ordinary",
+  "commit": "3f7e323ec5bde160b20a425f905df5d4b2b788f9",
+  "merged": "2026-09-29T23:07:46Z",
+  "title": "fix(endpoints): keep declared column names on materialized reads",
+  "says": "## Problem\n\n- An endpoint consumer with a typed client gets zero usable rows once the endpoint is materialized. Every row fails to parse.\n- A materialized read re-aggregates each aggregate column, and the re-aggregation expression became the response key. An endpoint declaring `impressions` answered with `sum(impressions)`.\n- Inline and materialized reads of the same endpoint returned different schemas, so materialization was not transparent to clients.\n\n| Read path | Key returned for `count() AS impressions` |\n| --- | --- |\n| Inline | `impressions` |\n| Materialized (before) | `sum(impressions)` |\n| Materialized (after) | `impressions` |\n\n## Origin\n\n- Scout: a custom scout\n- First signal: 2026-09-15\n- Inbox report: open\n- Task started by: a person, from the inbox\n\n## Changes\n\n- A materialized read now answers with the keys the endpoint declares. The re-aggregated call is aliased back to the declared column name.\n- `MaterializedColumn` carries that declared name. Both the table reference and the alias are built from the one value.\n- Re-aggregation applies only to HogQL endpoints with range variables, or with an all-aggregate SELECT and no GROUP BY. Insight endpoints read `*` and were never affected.\n- Nothing visual changes. This is a backend response-key fix.\n\n## How did you test this code?\n\n- `test_materialized_count_with_range_variables_reaggregates` now runs two cases, a bare `count()` and a declared `count() AS impressions`. It asserts the read SQL is `sum(<col>) AS <col>`, which is what sets the response key. The aliased case fails on master.\n- Checked against ClickHouse 26.6 that an aggregate aliased back to its source column name resolves, for both a quoted `` `count()` `` column and a plain `impressions` column.\n- Not checked: an end-to-end read against a real materialized table. The materialized-endpoint tests mock query execution, so the evidence here is the generated SQL and the ClickHouse check above.\n\n## Automatic notifications\n\n- [ ] Publish to changelog?\n\n## Docs update\n\nNone. This restores the response contract the endpoint already documents.\n\n## \ud83e\udd16 Agent context\n\n**Autonomy:** Fully autonomous\n\n**Agent:** PostHog Desktop, Claude Opus 5\n\n- No duplicate: a search over open PRs for endpoint and materialization keywords found none for this. #99401 touches endpoint materialization, but fixes subquery handling in WHERE.\n- CodeRabbit CLI: not on PATH in this sandbox, so this PR opens without a local pass.\n- Public artifact: the originating report described one organization's observation. None of it reaches the diff. The test query and the `impressions` column name are invented.\n- Skills invoked: `/writing-tests`, `/simplify`, `/reviewing-with-coderabbit`, `/writing-pr-descriptions`, `writing-simplified-technical-english`.\n- The `/simplify` pass ran as a direct reread rather than a fan-out, given a 30-line diff. It found one duplication, the same declared-name derivation in the materialization preview path, left alone rather than widening the fix.\n\n---\n*Created with PostHog Desktop from this inbox report.*"
+ },
+ {
+  "key": "novu-13352",
+  "repo": "novuhq/novu",
+  "change": 13352,
+  "kind": "ordinary",
+  "commit": "4f1314ff0b45311937450632bd72472ecee6e20f",
+  "merged": "2026-11-18T09:23:14Z",
+  "title": "feat(root): add Clerk submit_feedback tool to the Novu MCP server",
+  "says": "### What changed? Why was the change needed?\n\nAgents using the hosted Novu MCP server can now report missing, broken or confusing tools through Clerk's `submit_feedback` tool (Clerk docs). Reports show up in the Clerk Dashboard of the instance that owns `CLERK_SECRET_KEY`, which tells us where agents get stuck.\n\n- Adds the `@clerk/mcp-tools@^0.9.0` dependency and uses its `submitFeedbackTool()` as is, instead of reimplementing it. Only the `@clerk/mcp-tools/feedback` subpath is imported; it needs nothing but `fetch` and zod.\n- `src/server/feedback.ts` registers the tool from `NovuMCP.registerAllTools`, and only when `CLERK_SECRET_KEY` is set. Local dev and self-hosted deployments don't list it.\n- The tool lives in `src/server`, not `src/tools`, so the in-process Copilot build (`@novu/mcp-server/tools`) doesn't get it.\n- `CLERK_SECRET_KEY` is added to `worker-configuration.d.ts` and `.dev.vars.example`.\n- Docs: tool tables in the README and `docs/platform/build-with-ai/mcp.mdx`, the \"every tool except \u2026\" `environmentId` sentences, and a note that agents may send reports without asking the user, as Clerk asks servers to disclose.\n\n```mermaid\nsequenceDiagram\n  participant Agent\n  participant MCP as Novu MCP (Worker)\n  participant Clerk as Clerk Backend API\n  Agent->>MCP: tools/call submit_feedback {kind, task, description, impact, ...}\n  MCP->>Clerk: POST /v1/feedback (Bearer CLERK_SECRET_KEY)\n  Clerk-->>MCP: { id, created_at }\n  MCP-->>Agent: { feedback_id, received: true }\n```\n\n### How was this verified?\n\n- New `test/feedback.spec.ts` covers three cases: the tool isn't registered without a key; a report is posted to ` with the bearer key, the server name and the bare tool name (`mcp__novu__create_workflow` becomes `create_workflow`); and a 429 returns an `isError` result that tells the agent not to retry.\n- `connectAllTools` registers the tool, so the smoke snapshot and the schema budget and annotation guards cover it. `tools/list` is 90.7 KB against the 100 KB budget; `submit_feedback` adds 2.4 KB.\n- `npx vitest run --dir test`, `tsc --noEmit`, `biome check` and `pnpm build` all pass.\n- `wrangler deploy --dry-run --env us` bundles cleanly, and none of the package's optional framework or store peers end up in the bundle.\n- No real report has been sent to Clerk yet.\n\n<details>\n<summary><strong>Expand for optional sections</strong></summary>\n\n### Special notes for your reviewer\n\n- **Deploy step:** the tool stays hidden until the secret is set per environment: `wrangler secret put CLERK_SECRET_KEY --env us|eu|staging`. Use the key of the Clerk instance that should store the reports.\n- **Secrets:** the key is a Worker secret. It's sent only to Clerk's API as a bearer header and never reaches logs or tool output. On failure, Clerk's helper logs only the status code or error name.\n- **Identity:** reports carry no user or client ID. Clerk only adds them when requests are authenticated through its own `verifyClerkToken`, and we authenticate differently.\n- **Rate limit:** each Clerk instance accepts up to 100 reports per hour, shared by every server using the same key. The tool only takes calls from authenticated sessions, because the Worker rejects requests that have no token.\n- **Not touched:** tenant isolation, endpoints, the hot path, edition gating, `enterprise/`.\n- **No Linear ticket yet:** creating one was blocked in this session, so the title has no `fixes NV-` suffix. Add it when you link a ticket.\n\n</details>\n\n\ud83e\udd16 Generated with Claude Code\n\n<h2><ruby><rp>Confidence Score: 3/5 \u00b7 Check the caller's current Novu credential before merging; revoked sessions can still submit feedback.</rp></ruby><a href=\" media=\"(prefers-color-scheme: dark)\" srcset=\" media=\"(prefers-color-scheme: light)\" srcset=\" href=\" media=\"(prefers-color-scheme: dark)\" srcset=\" media=\"(prefers-color-scheme: light)\" srcset=\" Score: 3/5</h2>\n\nCheck the caller's current Novu credential before merging; revoked sessions can still submit feedback.\n\n<h2><ruby><rp>Findin"
+ },
+ {
+  "key": "logto-8500",
+  "repo": "logto-io/logto",
+  "change": 8500,
+  "kind": "ordinary",
+  "commit": "a307cc88d8e8c1c43e14e4b60076713529b9b1f3",
+  "merged": "2026-03-18T06:38:34Z",
+  "title": "feat(console): user granted third-party apps management",
+  "says": "## Summary\r\n\r\nAdded a new Third-party apps management section to the `User Details` page in Console, under `Sessions`, to let admins view and revoke a user\u2019s third-party app authorizations.\r\n\r\n- New `FormCard`: Third-party apps. Shows all user-granted third-party apps. \r\n- Data fetching: Fetch grants data from `GET /users/:userId/grants` (third-party scope).\r\n- Grant list display grouped by application, with columns:\r\n     - App name (via ApplicationName)\r\n     - App ID\r\n     - Access created at (earliest grant `iat`, localized datetime)\r\n - Remove all authorized grants of the app by clicking on the remove button. \r\n    - On confirm, revokes all grants associated with the selected app via `DELETE /users/:userId/grants/:grantId`.\r\n    -  Revalidates SWR data after deletion to always reflect the latest server state.\r\n\r\n\r\n## Testing\r\n\r\nTest locally\r\n\r\n\r\n\r\n## Checklist\r\n\r\n\r\n- [ ] `.changeset`\r\n- [ ] unit tests\r\n- [ ] integration tests\r\n- [ ] necessary TSDoc comments"
+ },
+ {
+  "key": "misskey-8634",
+  "repo": "misskey-dev/misskey",
+  "change": 8634,
+  "kind": "ordinary",
+  "commit": "be1d02a7f8acc751c88894e0c9d4ed0bc4080b85",
+  "merged": "2022-05-19T11:41:47Z",
+  "title": "enhance: page image component with alt text",
+  "says": "# What\r\n- refactor page image component to composition API\r\n- image uses the existing image component to display the image, so blurhash and alt text work\r\n\r\n# Why\r\nsucceeds"
+ }
+]

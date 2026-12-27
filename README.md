@@ -1,6 +1,41 @@
 # Would Verbier have caught it?
 
-Ten bugs that shipped in real releases of Node web libraries, and whether [Verbier](https://github.com/pantalldev/verbier) finds each one before release. The rules below were published before any of the bugs were looked for. Results will follow here, whatever they are.
+Ten bugs that shipped in real releases of Node web libraries, and whether [Verbier](https://github.com/pantalldev/verbier) finds each one before release. [The rules](#rules) were published before any of the bugs were looked for, and the requests before anything was run.
+
+**Result: ordinary requests caught 5 of 10. Adding requests Claude wrote for each change caught 6 of 10.** Comparing each older release with itself gave no false differences.
+
+| Release | What broke | Ordinary | With "Test it harder" | Blocked, or shown to a person |
+|---|---|---|---|---|
+| [express 5.0.0](https://github.com/expressjs/express/issues/7560) | One request crashes the whole server | **Caught** | **Caught** | Blocked |
+| [hono 4.3.0](https://github.com/honojs/hono/issues/5694) | Page layout values gain a stray "px" | **Caught** | **Caught** | Shown |
+| [fastify-static 10.1.8](https://github.com/fastify/fastify-static/issues/625) | A page comes back empty | **Caught** | **Caught** | Shown |
+| [koa router 15.0.0](https://github.com/koajs/router/issues/211) | Code for one section runs on another | **Caught** | **Caught** | Shown |
+| [path-to-regexp 8.4.0](https://github.com/pillarjs/path-to-regexp/issues/430) | The app sees half of the address | **Caught** | **Caught** | Shown |
+| [qs 6.15.2](https://github.com/ljharb/qs/issues/558) | A mistyped filter is read differently, so results are empty | Missed | **Caught** | Blocked |
+| [fastify 5.9.0](https://github.com/fastify/fastify/issues/7231) | Long addresses skip the app's own headers and error handling | Missed | Missed, close | Blocked |
+| [h3 2.0.1-rc.25](https://github.com/h3js/h3/issues/1510) | Status and headers set in a stream are lost | Missed, close | Missed, close | Blocked, for something else |
+| [express-session 1.16.0](https://github.com/expressjs/session/issues/648) | A visitor's second visit fails | Missed | Missed | |
+| [fastify-cors 9.0.0](https://github.com/fastify/fastify-cors/issues/291) | A caching header is missing | Missed | Missed | |
+
+## Why four were missed
+
+- **fastify.** Claude's requests hit the exact address that triggers it, and Verbier blocked the release because a 404 became a 414. The complaint is about the headers and error handling that were skipped, and the report doesn't show those.
+- **h3.** Verbier noticed that the right page had changed, then showed a difference with nothing in it. It doesn't say what changed when one successful status (201) turns into another (200). That is a fault in Verbier.
+- **express-session.** Verbier doesn't keep cookies between requests, so every visit looked like a first visit. Claude did write second visits, with a placeholder where the cookie should go.
+- **fastify-cors.** Verbier compares the status and content of a reply, and not its headers, so it could not have seen this.
+
+So three of the four are things Verbier doesn't look at, and no set of requests would have helped. "Test it harder" added one bug in ten.
+
+## What to keep in mind
+
+- Six out of ten is not a promise. See [what this can't show](#what-this-cant-show).
+- The apps are small and return the affected value in their replies. In a large app the same bug could be buried, or not show at all.
+- The setups contain the feature that broke. One route in the express app replies twice, as in the report.
+- Four of the six catches were only shown to a person, not blocked. Someone still has to recognise the difference as wrong.
+- Reports can be noisy. The express crash was listed as 25 separate differences in the aimed run, and qs as 19.
+- The qs maintainer meant that change. It is counted because it fits the rules.
+
+[The first run](https://github.com/pantalldev/verbier-real-bugs/actions/runs/52139757849) has the full log, `results/first-run/` has everything Verbier reported, and [choosing.md](choosing.md) says why each project was taken or skipped.
 
 ## Rules
 

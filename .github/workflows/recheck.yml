@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
-        with: { repository: pantalldev/verbier, ref: 7cf004f642a7bbb2db15fddcc499af5483cbc8dd, path: tools/verbier }
+        with: { repository: pantalldev/verbier, ref: a3064b61ab4bee99bc1b63c3acca2796807677ab, path: tools/verbier }
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - name: Build both versions

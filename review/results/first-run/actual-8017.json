@@ -1,0 +1,40 @@
+{
+ "key": "actual-8017",
+ "kind": "bug",
+ "seconds": 50,
+ "findings": [
+  {
+   "key": "review:3c6fb74a68542cfe",
+   "area": "reliability",
+   "serious": true,
+   "title": "Bank sync hangs forever and freezes all other edits",
+   "harm": "Any bank sync started from the app (any provider, including SimpleFin batch sync) never finishes, and no new transactions are imported. Meanwhile every other change the user tries to save, like editing transactions, budgets or undo, waits behind the stuck sync until the app is reloaded.",
+   "fix": "Remove the `mutator()` wrapping from 'accounts-bank-sync' and 'simplefin-batch-sync'. `runMutator` is sequential, and `processBankSyncDownload` in sync.ts calls `runMutator` itself, so the nested call queues behind its own parent. If a mutator context is really needed, run the status updates in their own `runMutator` call instead.",
+   "file": "packages/loot-core/src/server/accounts/app.ts",
+   "line": 1620,
+   "code": "app.method('accounts-bank-sync', mutator(accountsBankSync));",
+   "proof": "read"
+  },
+  {
+   "key": "review:bc469dca5b79f737",
+   "area": "completeness",
+   "serious": false,
+   "title": "After reload, failed accounts show red but no fix-it prompt",
+   "harm": "After a reload the account is still red, as promised, but the warning button that explains the error and offers to re-login or unlink no longer appears. Users can see that something is wrong but can't see what it is or fix it from there.",
+   "fix": "Have AccountSyncCheck use the persisted `account.bank_sync_status` (e.g. show re-login when the status is 'reauth-required') instead of the in-memory `useFailedAccounts` map.",
+   "file": "packages/desktop-client/src/components/accounts/AccountSyncCheck.tsx",
+   "line": 133,
+   "code": "const error = failedAccounts.get(id);",
+   "proof": "read"
+  }
+ ],
+ "looked": {
+  "security": "Looked for new user input reaching queries, new permissions and secrets. The change only adds an internal status column and its handling, so nothing new is exposed.",
+  "privacy": "Checked whether the new status or error details are logged or sent anywhere new. Only a short status word is stored locally, with nothing new shared.",
+  "data": "Checked the migration, which only adds a column and is safe to roll back by ignoring it, and how sync results are written. Data is safe on its own, but the sync now hangs before any transactions are saved (see the reliability finding).",
+  "reliability": "Traced the bank sync handlers, which are now marked as one-at-a-time saving operations, into the code that saves synced transactions. That code also waits for the one-at-a-time queue, so the sync waits on itself forever.",
+  "speed": "The added work is one small database update per account per sync, so there is no growth problem.",
+  "completeness": "Checked every place that read the old in-memory failed list. The sidebar, header and mobile screens were switched over, but the header's warning button that explains the error and offers re-login still uses the old list."
+ },
+ "answer": "```json\n{\"looked\": {\"security\": \"Looked for new user input reaching queries, new permissions and secrets. The change only adds an internal status column and its handling, so nothing new is exposed.\", \"privacy\": \"Checked whether the new status or error details are logged or sent anywhere new. Only a short status word is stored locally, with nothing new shared.\", \"data\": \"Checked the migration, which only adds a column and is safe to roll back by ignoring it, and how sync results are written. Data is safe on its own, but the sync now hangs before any transactions are saved (see the reliability finding).\", \"reliability\": \"Traced the bank sync handlers, which are now marked as one-at-a-time saving operations, into the code that saves synced transactions. That code also waits for the one-at-a-time queue, so the sync waits on itself forever.\", \"speed\": \"The added work is one small database update per account per sync, so there is no growth problem.\", \"completeness\": \"Checked every place that read the old in-memory failed list. The sidebar, header and mobile screens were switched over, but the header's warning button that explains the error and offers re-login still uses the old list.\"},\n \"findings\": [\n  {\"area\": \"reliability\", \"serious\": true, \"title\": \"Bank sync hangs forever and freezes all other edits\", \"harm\": \"Any bank sync started from the app (any provider, including SimpleFin batch sync) never finishes, and no new transactions are imported. Meanwhile every other change the user tries to save, like editing transactions, budgets or undo, waits behind the stuck sync until the app is reloaded.\", \"fix\": \"Remove the `mutator()` wrapping from 'accounts-bank-sync' and 'simplefin-batch-sync'. `runMutator` is sequential, and `processBankSyncDownload` in sync.ts calls `runMutator` itself, so the nested call queues behind its own parent. If a mutator context is really needed, run the status updates in their own `runMutator` call instead.\", \"file\": \"packages/loot-core/src/server/accounts/app.ts\", \"code\": \"app.method('accounts-bank-sync', mutator(accountsBankSync));\"},\n  {\"area\": \"completeness\", \"serious\": false, \"title\": \"After reload, failed accounts show red but no fix-it prompt\", \"harm\": \"After a reload the account is still red, as promised, but the warning button that explains the error and offers to re-login or unlink no longer appears. Users can see that something is wrong but can't see what it is or fix it from there.\", \"fix\": \"Have AccountSyncCheck use the persisted `account.bank_sync_status` (e.g. show re-login when the status is 'reauth-required') instead of the in-memory `useFailedAccounts` map.\", \"file\": \"packages/desktop-client/src/components/accounts/AccountSyncCheck.tsx\", \"code\": \"  const error = failedAccounts.get(id);\"}\n ]}\n```"
+}

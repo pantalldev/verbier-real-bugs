@@ -1,0 +1,52 @@
+{
+ "key": "hoppscotch-5782",
+ "kind": "ordinary",
+ "seconds": 24,
+ "findings": [
+  {
+   "key": "review:340667bf0d7d65fd",
+   "area": "data",
+   "serious": false,
+   "title": "Encode/decode edits the request address instead of the selected field",
+   "harm": "The right-click menu also appears in headers, body, auth fields and the response view. Choosing encode or decode there either does nothing, or quietly rewrites the same text in the request address, so users can send a broken request without noticing.",
+   "fix": "Pass the source editor and selection range into the context menu action, replace text in that editor at that range, and hide these items for read-only or non-address editors.",
+   "file": "packages/hoppscotch-common/src/services/context-menu/menu/url.menu.ts",
+   "line": 99,
+   "code": "const endpoint = currentTab.document.request.endpoint",
+   "proof": "read"
+  },
+  {
+   "key": "review:68dfd36a3c97ae8b",
+   "area": "data",
+   "serious": false,
+   "title": "Wrong part of the address changed when text appears twice",
+   "harm": "If the selected text appears more than once in the address, the first copy is encoded or decoded rather than the one the user selected, which corrupts the request in a way that is hard to spot.",
+   "fix": "Use the editor's actual selection start/end offsets instead of indexOf on the endpoint string.",
+   "file": "packages/hoppscotch-common/src/services/context-menu/menu/url.menu.ts",
+   "line": 102,
+   "code": "const index = endpoint.indexOf(selectedText)",
+   "proof": "read"
+  },
+  {
+   "key": "review:ead6f35fab29adb2",
+   "area": "completeness",
+   "serious": false,
+   "title": "Encode option missing for ordinary values like query parameters",
+   "harm": "The new options only show up when the selection looks like a full web address. Selecting a plain value such as a search term with spaces or '&' offers no encode option, which is the main case the feature describes.",
+   "fix": "Register encode/decode as a separate menu that shows for any non-empty selection, not inside the isValidURL branch.",
+   "file": "packages/hoppscotch-common/src/services/context-menu/menu/url.menu.ts",
+   "line": 115,
+   "code": "if (isValidURL(text)) {",
+   "proof": "read"
+  }
+ ],
+ "looked": {
+  "security": "This only rewrites text on the user's own screen. Nothing new reaches a server, a file or a command, and no packages were added.",
+  "privacy": "Nothing new is logged or sent anywhere. The only log line is a local console warning when decoding fails.",
+  "data": "The new actions always edit the request's address, even when the text was selected in a header, the body, an auth field or the response, so the wrong field can be silently changed.",
+  "reliability": "Decoding errors are caught. The replacement finds the text by searching the address and changes the first match, not necessarily the one the user selected.",
+  "speed": "The decode loop stops after 10 rounds and runs only on the selected text, so there is no growth with data size.",
+  "completeness": "The menu only shows when the selection looks like a whole web address, so encoding an ordinary query value is mostly not possible. It also does nothing in fields other than the request address."
+ },
+ "answer": "```json\n{\"looked\": {\"security\": \"This only rewrites text on the user's own screen. Nothing new reaches a server, a file or a command, and no packages were added.\", \"privacy\": \"Nothing new is logged or sent anywhere. The only log line is a local console warning when decoding fails.\", \"data\": \"The new actions always edit the request's address, even when the text was selected in a header, the body, an auth field or the response, so the wrong field can be silently changed.\", \"reliability\": \"Decoding errors are caught. The replacement finds the text by searching the address and changes the first match, not necessarily the one the user selected.\", \"speed\": \"The decode loop stops after 10 rounds and runs only on the selected text, so there is no growth with data size.\", \"completeness\": \"The menu only shows when the selection looks like a whole web address, so encoding an ordinary query value is mostly not possible. It also does nothing in fields other than the request address.\"},\n \"findings\": [\n  {\"area\": \"data\", \"serious\": false, \"title\": \"Encode/decode edits the request address instead of the selected field\", \"harm\": \"The right-click menu also appears in headers, body, auth fields and the response view. Choosing encode or decode there either does nothing, or quietly rewrites the same text in the request address, so users can send a broken request without noticing.\", \"fix\": \"Pass the source editor and selection range into the context menu action, replace text in that editor at that range, and hide these items for read-only or non-address editors.\", \"file\": \"packages/hoppscotch-common/src/services/context-menu/menu/url.menu.ts\", \"code\": \"    const endpoint = currentTab.document.request.endpoint\"},\n  {\"area\": \"data\", \"serious\": false, \"title\": \"Wrong part of the address changed when text appears twice\", \"harm\": \"If the selected text appears more than once in the address, the first copy is encoded or decoded rather than the one the user selected, which corrupts the request in a way that is hard to spot.\", \"fix\": \"Use the editor's actual selection start/end offsets instead of indexOf on the endpoint string.\", \"file\": \"packages/hoppscotch-common/src/services/context-menu/menu/url.menu.ts\", \"code\": \"    const index = endpoint.indexOf(selectedText)\"},\n  {\"area\": \"completeness\", \"serious\": false, \"title\": \"Encode option missing for ordinary values like query parameters\", \"harm\": \"The new options only show up when the selection looks like a full web address. Selecting a plain value such as a search term with spaces or '&' offers no encode option, which is the main case the feature describes.\", \"fix\": \"Register encode/decode as a separate menu that shows for any non-empty selection, not inside the isValidURL branch.\", \"file\": \"packages/hoppscotch-common/src/services/context-menu/menu/url.menu.ts\", \"code\": \"    if (isValidURL(text)) {\"}\n ]}\n```"
+}

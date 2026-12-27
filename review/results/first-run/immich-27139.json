@@ -1,0 +1,28 @@
+{
+ "key": "immich-27139",
+ "kind": "bug",
+ "seconds": 23,
+ "findings": [
+  {
+   "key": "review:1a1b14a05f75d9bd",
+   "area": "completeness",
+   "serious": true,
+   "title": "Successful uploads counter always drops back to zero",
+   "harm": "Every successful upload is cleared from the list automatically one second after it finishes, and now that also lowers the 'uploaded' count and the total. While uploading, people see the success count stay near zero and the 'X of Y' progress total keep shrinking. When the panel closes, the 'upload successful' message no longer appears, so people can't tell if their photos were uploaded.",
+   "fix": "Only lower the counters when the user removes an item by hand (the dismiss and retry buttons), not on the automatic one-second cleanup in file-uploader.ts. For example, add a separate function or a flag to removeItem, and leave the success count and total alone for that automatic cleanup.",
+   "file": "web/src/lib/utils/file-uploader.ts",
+   "line": 233,
+   "code": "uploadAssetsStore.removeItem(deviceAssetId);",
+   "proof": "read"
+  }
+ ],
+ "looked": {
+  "security": "This change only affects counters inside the browser's upload panel. It adds no new input handling, requests or packages, so nothing here is a security risk.",
+  "privacy": "No new data is shown, logged or sent anywhere; it only changes local counters.",
+  "data": "Nothing saved on the server is touched; the uploads themselves are not affected.",
+  "reliability": "I traced every caller of the remove function. Successfully uploaded files are removed from the list automatically one second after they finish, so the new code now erases their success count and shrinks the total.",
+  "speed": "Each removal scans the in-memory upload list once, the same as before, so it adds no meaningful cost.",
+  "completeness": "Removing duplicates or errors by hand now updates the counts as described. But the same remove function runs automatically for every successful upload, which the author didn't account for, and the 'dismiss all' button still leaves the counts unchanged."
+ },
+ "answer": "```json\n{\"looked\": {\"security\": \"This change only affects counters inside the browser's upload panel. It adds no new input handling, requests or packages, so nothing here is a security risk.\", \"privacy\": \"No new data is shown, logged or sent anywhere; it only changes local counters.\", \"data\": \"Nothing saved on the server is touched; the uploads themselves are not affected.\", \"reliability\": \"I traced every caller of the remove function. Successfully uploaded files are removed from the list automatically one second after they finish, so the new code now erases their success count and shrinks the total.\", \"speed\": \"Each removal scans the in-memory upload list once, the same as before, so it adds no meaningful cost.\", \"completeness\": \"Removing duplicates or errors by hand now updates the counts as described. But the same remove function runs automatically for every successful upload, which the author didn't account for, and the 'dismiss all' button still leaves the counts unchanged.\"},\n \"findings\": [\n  {\"area\": \"completeness\", \"serious\": true, \"title\": \"Successful uploads counter always drops back to zero\", \"harm\": \"Every successful upload is cleared from the list automatically one second after it finishes, and now that also lowers the 'uploaded' count and the total. While uploading, people see the success count stay near zero and the 'X of Y' progress total keep shrinking. When the panel closes, the 'upload successful' message no longer appears, so people can't tell if their photos were uploaded.\", \"fix\": \"Only lower the counters when the user removes an item by hand (the dismiss and retry buttons), not on the automatic one-second cleanup in file-uploader.ts. For example, add a separate function or a flag to removeItem, and leave the success count and total alone for that automatic cleanup.\", \"file\": \"web/src/lib/utils/file-uploader.ts\", \"code\": \"        uploadAssetsStore.removeItem(deviceAssetId);\"}\n ]}\n```"
+}

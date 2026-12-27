@@ -1,0 +1,28 @@
+{
+ "key": "strapi-22139",
+ "kind": "bug",
+ "seconds": 57,
+ "findings": [
+  {
+   "key": "review:81284e58f7829926",
+   "area": "reliability",
+   "serious": false,
+   "title": "Blank choice in profile settings saves a broken display mode",
+   "harm": "An admin who picks 'Choose here' for Interface mode on their profile and saves gets a meaningless mode stored in their browser. The admin panel then keeps using a fallback look, or may display wrongly, until they choose a real mode again.",
+   "fix": "Only show the empty option where an empty value is valid (for example, content fields that aren't required). Otherwise mark the profile, list-settings and field-settings dropdowns as required, or guard setAppTheme against null.",
+   "file": "packages/core/admin/admin/src/components/FormInputs/Enumeration.tsx",
+   "line": 30,
+   "code": "<SingleSelectOption value=\"\" disabled={required} hidden={required}>",
+   "proof": "read"
+  }
+ ],
+ "looked": {
+  "security": "This only changes a dropdown on the admin screens. It adds no new endpoint, permission or package, and the server still checks enum values, so I found nothing.",
+  "privacy": "No personal or business data is newly shown, logged or sent anywhere.",
+  "data": "Picking the blank option is turned into an empty value before saving, and both the screen and the server accept an empty value. Required fields hide the option, so content entries save correctly.",
+  "reliability": "This dropdown is shared by many admin forms that never pass 'required', so they now offer a blank choice too. Most of them reject it or ignore it harmlessly, but the profile page's 'interface mode' setting saves the blank as a broken theme value.",
+  "speed": "It adds one fixed option per dropdown, which costs nothing as data grows.",
+  "completeness": "For content entries it does what the author describes, but it also changes every other admin form that uses this dropdown without saying so."
+ },
+ "answer": "```json\n{\"looked\": {\"security\": \"This only changes a dropdown on the admin screens. It adds no new endpoint, permission or package, and the server still checks enum values, so I found nothing.\", \"privacy\": \"No personal or business data is newly shown, logged or sent anywhere.\", \"data\": \"Picking the blank option is turned into an empty value before saving, and both the screen and the server accept an empty value. Required fields hide the option, so content entries save correctly.\", \"reliability\": \"This dropdown is shared by many admin forms that never pass 'required', so they now offer a blank choice too. Most of them reject it or ignore it harmlessly, but the profile page's 'interface mode' setting saves the blank as a broken theme value.\", \"speed\": \"It adds one fixed option per dropdown, which costs nothing as data grows.\", \"completeness\": \"For content entries it does what the author describes, but it also changes every other admin form that uses this dropdown without saying so.\"},\n \"findings\": [{\"area\": \"reliability\", \"serious\": false, \"title\": \"Blank choice in profile settings saves a broken display mode\", \"harm\": \"An admin who picks 'Choose here' for Interface mode on their profile and saves gets a meaningless mode stored in their browser. The admin panel then keeps using a fallback look, or may display wrongly, until they choose a real mode again.\", \"fix\": \"Only show the empty option where an empty value is valid (for example, content fields that aren't required). Otherwise mark the profile, list-settings and field-settings dropdowns as required, or guard setAppTheme against null.\", \"file\": \"packages/core/admin/admin/src/components/FormInputs/Enumeration.tsx\", \"code\": \"          <SingleSelectOption value=\\\"\\\" disabled={required} hidden={required}>\"}]}\n```"
+}

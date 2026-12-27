@@ -2,7 +2,27 @@
 
 Verbier has Claude read every change before it is released. This measures how often that reading finds a bug that really shipped, and how often it raises an alarm over a change that was fine.
 
-**These rules were published before any of the bugs were looked for.** Results are added below once the first run is done.
+[The rules](#rules) were published before any of the bugs were looked for, and [the changes](choosing.md) before any review was run.
+
+**Result of the first run: it found 4 of 9 bugs, and came close on 2 more. On 9 ordinary changes it raised no serious false alarm.**
+
+| Change | What broke | Review | Rated |
+|---|---|---|---|
+| [Actual #8017](https://github.com/actualbudget/actual/pull/8017) | Bank sync never finishes | **Found** | Serious |
+| [Immich #27139](https://github.com/immich-app/immich/pull/27139) | Finished uploads lower the totals | **Found** | Serious |
+| [Directus #25245](https://github.com/directus/directus/pull/25245) | Empty filter values become text | **Found** | Serious |
+| [Uptime Kuma #3119](https://github.com/louislam/uptime-kuma/pull/3119) | The chosen OAuth2 method is ignored | **Found** | Minor |
+| [Hoppscotch #5800](https://github.com/hoppscotch/hoppscotch/pull/5800) | A script's error comes back after it is fixed | Close: the right code, but it feared scripts running at once | Minor |
+| [Strapi #22139](https://github.com/strapi/strapi/pull/22139) | Two placeholders shown at once | Close: the right code, but another fault with it | Minor |
+| [Karakeep #2442](https://github.com/karakeep-app/karakeep/pull/2442) | An image without text is reported as a failure | Missed | |
+| [Outline #1954](https://github.com/outline/outline/pull/1954) | With no allowed domains set, everyone new is refused | Missed | |
+| [Payload #16819](https://github.com/payloadcms/payload/pull/16819) | Fields inside a hidden group vanish | Missed: it found nothing | |
+
+A serious finding stops a release until a person decides, so three of the nine would have been stopped by the reading alone. The other finds are shown without stopping anything.
+
+**On the ordinary changes** there were 6 minor findings in 3 of the 9: three on Hoppscotch #5782, two on Uptime Kuma #3451 and one on Directus #25241. They haven't been checked against the running apps, so they are neither confirmed nor counted as false alarms. The other 6 changes got none.
+
+Reviews took between 9 and 69 seconds. Each full answer is in `results/first-run/`.
 
 ## Rules
 

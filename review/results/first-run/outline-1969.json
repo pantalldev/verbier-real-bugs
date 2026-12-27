@@ -1,0 +1,15 @@
+{
+ "key": "outline-1969",
+ "kind": "ordinary",
+ "seconds": 22,
+ "findings": [],
+ "looked": {
+  "security": "I checked whether the permissions sent back after a move could now grant more than the user really has. They are now worked out against the destination collection as loaded for that user, so they can't, and the permission checks before the move are unchanged.",
+  "privacy": "Nothing new is sent or logged. The move reply contains the same document and collection details as before, and the attached collection is only used to work out permissions.",
+  "data": "The change only adds a read of the destination collection inside the existing transaction and attaches it to the moved documents in memory. What gets saved and how it is rolled back are unchanged.",
+  "reliability": "For moves within the same collection the reply now has an empty permissions list. The app merges permissions it receives and keeps the ones it already has, so nothing gets lost. The change adds no new ways to fail.",
+  "speed": "The only extra work is one collection lookup per move, which doesn't grow with the amount of data or users.",
+  "completeness": "Moves to another collection, including child documents, now get permissions based on the new collection and the user's membership, which fixes the reported problem. Moving a template to another collection still works them out against its old collection, but that was already the case before this chan"
+ },
+ "answer": "{\"looked\": {\"security\": \"I checked whether the permissions sent back after a move could now grant more than the user really has. They are now worked out against the destination collection as loaded for that user, so they can't, and the permission checks before the move are unchanged.\", \"privacy\": \"Nothing new is sent or logged. The move reply contains the same document and collection details as before, and the attached collection is only used to work out permissions.\", \"data\": \"The change only adds a read of the destination collection inside the existing transaction and attaches it to the moved documents in memory. What gets saved and how it is rolled back are unchanged.\", \"reliability\": \"For moves within the same collection the reply now has an empty permissions list. The app merges permissions it receives and keeps the ones it already has, so nothing gets lost. The change adds no new ways to fail.\", \"speed\": \"The only extra work is one collection lookup per move, which doesn't grow with the amount of data or users.\", \"completeness\": \"Moves to another collection, including child documents, now get permissions based on the new collection and the user's membership, which fixes the reported problem. Moving a template to another collection still works them out against its old collection, but that was already the case before this change and isn't made worse.\"},\n \"findings\": []}"
+}

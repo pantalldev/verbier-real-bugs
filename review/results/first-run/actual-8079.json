@@ -1,0 +1,15 @@
+{
+ "key": "actual-8079",
+ "kind": "ordinary",
+ "seconds": 9,
+ "findings": [],
+ "looked": {
+  "security": "The change only adds a search option inside the payee and category pickers in the browser; no new input reaches a database, command, file or page, and no packages were added.",
+  "privacy": "Search runs on the user's own payees and categories in their own browser, and nothing new is shown, logged or sent anywhere.",
+  "data": "The change only affects which suggestions are listed while typing; nothing is saved, changed or deleted differently.",
+  "reliability": "'case-insensitive' is a valid setting in the search library already in use, so typed input cannot make it fail and no errors are hidden.",
+  "speed": "Matching ignores capital letters but still searches the same lists with the same 100-result cap, so the work stays the same.",
+  "completeness": "All three payee and category searches now ignore capital letters. Tag search uses the same library but is outside what the author describes, and the other pickers don't use this search."
+ },
+ "answer": "{\"looked\": {\"security\": \"The change only adds a search option inside the payee and category pickers in the browser; no new input reaches a database, command, file or page, and no packages were added.\", \"privacy\": \"Search runs on the user's own payees and categories in their own browser, and nothing new is shown, logged or sent anywhere.\", \"data\": \"The change only affects which suggestions are listed while typing; nothing is saved, changed or deleted differently.\", \"reliability\": \"'case-insensitive' is a valid setting in the search library already in use, so typed input cannot make it fail and no errors are hidden.\", \"speed\": \"Matching ignores capital letters but still searches the same lists with the same 100-result cap, so the work stays the same.\", \"completeness\": \"All three payee and category searches now ignore capital letters. Tag search uses the same library but is outside what the author describes, and the other pickers don't use this search.\"}, \"findings\": []}"
+}

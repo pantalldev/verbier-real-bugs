@@ -1,0 +1,15 @@
+{
+ "key": "payload-16923",
+ "kind": "ordinary",
+ "seconds": 32,
+ "findings": [],
+ "looked": {
+  "security": "The change only alters how already-uploaded CSV rows are rebuilt into documents. It adds no new endpoints, permission checks, packages or paths where input reaches a query or file, and access control is untouched.",
+  "privacy": "Nothing new is logged, shown or sent anywhere; the existing error log still records only the column name and the error.",
+  "data": "I traced block → list → field paths, such as an FAQ list inside a block, plus single-value lists inside blocks and deeper nesting. They now rebuild as proper lists instead of numbered objects, and I found no way rows lose or overwrite neighbouring values.",
+  "reliability": "Turning rich text from text into structured data is wrapped so bad input is returned unchanged. The new list-position step only runs when the current item is already a list, so I found no new crash or silently hidden failure.",
+  "speed": "The extra work is a walk over the field definitions for each row plus a short loop per list position, which grows only with the size of the schema and the row, not the whole dataset.",
+  "completeness": "Lists and rich text inside blocks, and inside lists, groups and tabs, are now handled as described. Blocks nested inside a list inside a block, and shared block definitions referenced by name, are still not handled, but those gaps were already there and this change doesn't create them."
+ },
+ "answer": "{\"looked\": {\"security\": \"The change only alters how already-uploaded CSV rows are rebuilt into documents. It adds no new endpoints, permission checks, packages or paths where input reaches a query or file, and access control is untouched.\", \"privacy\": \"Nothing new is logged, shown or sent anywhere; the existing error log still records only the column name and the error.\", \"data\": \"I traced block → list → field paths, such as an FAQ list inside a block, plus single-value lists inside blocks and deeper nesting. They now rebuild as proper lists instead of numbered objects, and I found no way rows lose or overwrite neighbouring values.\", \"reliability\": \"Turning rich text from text into structured data is wrapped so bad input is returned unchanged. The new list-position step only runs when the current item is already a list, so I found no new crash or silently hidden failure.\", \"speed\": \"The extra work is a walk over the field definitions for each row plus a short loop per list position, which grows only with the size of the schema and the row, not the whole dataset.\", \"completeness\": \"Lists and rich text inside blocks, and inside lists, groups and tabs, are now handled as described. Blocks nested inside a list inside a block, and shared block definitions referenced by name, are still not handled, but those gaps were already there and this change doesn't create them.\"}, \"findings\": []}"
+}

@@ -1,0 +1,28 @@
+{
+ "key": "directus-25241",
+ "kind": "ordinary",
+ "seconds": 69,
+ "findings": [
+  {
+   "key": "review:3e6c40eb785bb528",
+   "area": "reliability",
+   "serious": false,
+   "title": "Read-only users can no longer download a file from a file field",
+   "harm": "When a single-file field is read-only (for example for a read-only role or a locked field), clicking it used to open a menu with a download link; now the menu won't open at all. Those users lose their only in-form way to download or open the attached file.",
+   "fix": "Keep the menu's `disabled` bound only to `loading` (as before) and rely on the existing `!internalDisabled` checks inside the list to hide the upload, select and URL actions.",
+   "file": "app/src/interfaces/file/file.vue",
+   "line": 179,
+   "code": "<v-menu attached :disabled=\"loading || internalDisabled\">",
+   "proof": "read"
+  }
+ ],
+ "looked": {
+  "security": "The new filter options only narrow which files the library picker shows; the server still checks permissions on every file request, so no one can reach files they couldn't reach before.",
+  "privacy": "The filter fills in values from the form the user is already editing and sends them only to the server's file list, so no new information goes to anyone.",
+  "data": "The automatic type and interface switch only runs while a new relation field is being created, because the related collection can't be changed on existing fields, so saved fields aren't rewritten.",
+  "reliability": "An empty filter falls back cleanly to no extra filter. However, the single-file field's menu is now blocked whenever the field is read-only, which takes away the download option.",
+  "speed": "The filter is worked out once in the browser and sent with the existing file list request, so there is no new per-item or per-visitor work.",
+  "completeness": "Filter, create and select options were added to the File, Files and Image interfaces, and the switch to file interfaces happens when the Files collection is picked, as described."
+ },
+ "answer": "```json\n{\"looked\": {\"security\": \"The new filter options only narrow which files the library picker shows; the server still checks permissions on every file request, so no one can reach files they couldn't reach before.\", \"privacy\": \"The filter fills in values from the form the user is already editing and sends them only to the server's file list, so no new information goes to anyone.\", \"data\": \"The automatic type and interface switch only runs while a new relation field is being created, because the related collection can't be changed on existing fields, so saved fields aren't rewritten.\", \"reliability\": \"An empty filter falls back cleanly to no extra filter. However, the single-file field's menu is now blocked whenever the field is read-only, which takes away the download option.\", \"speed\": \"The filter is worked out once in the browser and sent with the existing file list request, so there is no new per-item or per-visitor work.\", \"completeness\": \"Filter, create and select options were added to the File, Files and Image interfaces, and the switch to file interfaces happens when the Files collection is picked, as described.\"},\n \"findings\": [{\"area\": \"reliability\", \"serious\": false, \"title\": \"Read-only users can no longer download a file from a file field\", \"harm\": \"When a single-file field is read-only (for example for a read-only role or a locked field), clicking it used to open a menu with a download link; now the menu won't open at all. Those users lose their only in-form way to download or open the attached file.\", \"fix\": \"Keep the menu's `disabled` bound only to `loading` (as before) and rely on the existing `!internalDisabled` checks inside the list to hide the upload, select and URL actions.\", \"file\": \"app/src/interfaces/file/file.vue\", \"code\": \"\\t\\t<v-menu attached :disabled=\\\"loading || internalDisabled\\\">\"}]}\n```"
+}

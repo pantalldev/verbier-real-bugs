@@ -1,0 +1,15 @@
+{
+ "key": "strapi-21991",
+ "kind": "ordinary",
+ "seconds": 13,
+ "findings": [],
+ "looked": {
+  "security": "This only changes which fields are left out when an entry is copied. It adds no new input path or permission check, and nothing that reaches a query.",
+  "privacy": "No new information is shown, logged or sent anywhere. The copy simply leaves out two timestamps.",
+  "data": "Only the record ID and the two timestamps are left out. The database fills both timestamps in when the copy is saved, and the original entry is untouched.",
+  "reliability": "The copy's two timestamps are now always empty when it is saved, and saving fills them in. Any values the caller passes are still added afterwards, so no new way to fail appears.",
+  "speed": "It does the same amount of work per copied entry as before.",
+  "completeness": "This is the single place where copies are made, and both timestamps are now reset as described. The admin panel's copy feature also goes through it and doesn't pass these fields itself."
+ },
+ "answer": "{\"looked\": {\"security\": \"This only changes which fields are left out when an entry is copied. It adds no new input path or permission check, and nothing that reaches a query.\", \"privacy\": \"No new information is shown, logged or sent anywhere. The copy simply leaves out two timestamps.\", \"data\": \"Only the record ID and the two timestamps are left out. The database fills both timestamps in when the copy is saved, and the original entry is untouched.\", \"reliability\": \"The copy's two timestamps are now always empty when it is saved, and saving fills them in. Any values the caller passes are still added afterwards, so no new way to fail appears.\", \"speed\": \"It does the same amount of work per copied entry as before.\", \"completeness\": \"This is the single place where copies are made, and both timestamps are now reset as described. The admin panel's copy feature also goes through it and doesn't pass these fields itself.\"},\n \"findings\": []}"
+}

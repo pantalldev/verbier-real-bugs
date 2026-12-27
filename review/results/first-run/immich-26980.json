@@ -1,0 +1,15 @@
+{
+ "key": "immich-26980",
+ "kind": "ordinary",
+ "seconds": 32,
+ "findings": [],
+ "looked": {
+  "security": "The change only alters how the web page opens a photo from the album map, using the same in-app navigation helper other pages use; no new data access, inputs or packages.",
+  "privacy": "No new information is shown, logged or sent; the photo opened is one already listed on the album map the person is viewing.",
+  "data": "Nothing is saved or changed on the server; the change only affects which screen is shown.",
+  "reliability": "Checked the timing between opening the photo and the map-reopen check: navigation finishes and the page-level code marks the viewer as open before the flag is set, so the map doesn't reopen too early; the shared-link album page goes through the same layout and works the same way.",
+  "speed": "Reopening the map reuses the markers already loaded, with no extra requests or work that grows with album size.",
+  "completeness": "Both places that show the album map (normal album page and shared album view) use this one component, so the fix covers both, and the browser back button also brings back the map as described."
+ },
+ "answer": "{\"looked\": {\"security\": \"The change only alters how the web page opens a photo from the album map, using the same in-app navigation helper other pages use; no new data access, inputs or packages.\", \"privacy\": \"No new information is shown, logged or sent; the photo opened is one already listed on the album map the person is viewing.\", \"data\": \"Nothing is saved or changed on the server; the change only affects which screen is shown.\", \"reliability\": \"Checked the timing between opening the photo and the map-reopen check: navigation finishes and the page-level code marks the viewer as open before the flag is set, so the map doesn't reopen too early; the shared-link album page goes through the same layout and works the same way.\", \"speed\": \"Reopening the map reuses the markers already loaded, with no extra requests or work that grows with album size.\", \"completeness\": \"Both places that show the album map (normal album page and shared album view) use this one component, so the fix covers both, and the browser back button also brings back the map as described.\"}, \"findings\": []}"
+}

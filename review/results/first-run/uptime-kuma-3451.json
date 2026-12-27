@@ -1,0 +1,40 @@
+{
+ "key": "uptime-kuma-3451",
+ "kind": "ordinary",
+ "seconds": 40,
+ "findings": [
+  {
+   "key": "review:d42b2a6e9a2f9e1f",
+   "area": "reliability",
+   "serious": false,
+   "title": "Event list keeps jumping between full screen and 25 rows",
+   "harm": "On the tall screens this change is for, the event list grows to fill the screen, then the next event or resize shrinks it back to 25 rows, then it grows again. Anyone watching a wall dashboard sees the list flicker and jump instead of staying full.",
+   "fix": "Work out the row count fresh each time from the original 25 plus the free space (don't add to the current count), and keep the current count when free space is zero or negative instead of resetting to 25.",
+   "file": "src/pages/DashboardHome.vue",
+   "line": 170,
+   "code": "this.perPage = this.initialPerPage;",
+   "proof": "read"
+  },
+  {
+   "key": "review:e1a1ab9f6454f3e7",
+   "area": "completeness",
+   "serious": false,
+   "title": "Extra rows overflow the screen because the header space is ignored",
+   "harm": "The added rows are worked out as if the event table started at the very top of the window, ignoring the header and navigation above it. On a vertical 4K screen the list runs past the bottom, so the newest-to-oldest list doesn't fit on screen as promised.",
+   "fix": "Measure the space left using the table's position on the page (window height minus the table's bottom edge), or actually use the height the main dashboard passes down and update it when the window is resized.",
+   "file": "src/pages/DashboardHome.vue",
+   "line": 164,
+   "code": "const availableHeight = window.innerHeight - tableContainerHeight;",
+   "proof": "read"
+  }
+ ],
+ "looked": {
+  "security": "This change only affects how many rows the dashboard's event table shows. It adds no new inputs, server calls, packages or permission checks, so I found nothing.",
+  "privacy": "The same events go to the same logged-in user as before, only more rows at a time, so nothing new is exposed.",
+  "data": "The change only touches page layout in the browser and never writes saved data, so nothing can be lost or overwritten.",
+  "reliability": "I followed the new row-count logic through window resizes and incoming events. Once the table fills the screen, the next update drops it back to 25 rows, then it grows again, so the list keeps jumping.",
+  "speed": "Each resize and each important event now measures the page once. That cost doesn't grow with the amount of data, so it isn't a real concern.",
+  "completeness": "The extra rows are estimated from the event table's own height and ignore the space above it, so they can spill past the screen. The height value passed down from the main dashboard is measured once and never used."
+ },
+ "answer": "{\"looked\": {\"security\": \"This change only affects how many rows the dashboard's event table shows. It adds no new inputs, server calls, packages or permission checks, so I found nothing.\", \"privacy\": \"The same events go to the same logged-in user as before, only more rows at a time, so nothing new is exposed.\", \"data\": \"The change only touches page layout in the browser and never writes saved data, so nothing can be lost or overwritten.\", \"reliability\": \"I followed the new row-count logic through window resizes and incoming events. Once the table fills the screen, the next update drops it back to 25 rows, then it grows again, so the list keeps jumping.\", \"speed\": \"Each resize and each important event now measures the page once. That cost doesn't grow with the amount of data, so it isn't a real concern.\", \"completeness\": \"The extra rows are estimated from the event table's own height and ignore the space above it, so they can spill past the screen. The height value passed down from the main dashboard is measured once and never used.\"}, \"findings\": [{\"area\": \"reliability\", \"serious\": false, \"title\": \"Event list keeps jumping between full screen and 25 rows\", \"harm\": \"On the tall screens this change is for, the event list grows to fill the screen, then the next event or resize shrinks it back to 25 rows, then it grows again. Anyone watching a wall dashboard sees the list flicker and jump instead of staying full.\", \"fix\": \"Work out the row count fresh each time from the original 25 plus the free space (don't add to the current count), and keep the current count when free space is zero or negative instead of resetting to 25.\", \"file\": \"src/pages/DashboardHome.vue\", \"code\": \"                this.perPage = this.initialPerPage;\"}, {\"area\": \"completeness\", \"serious\": false, \"title\": \"Extra rows overflow the screen because the header space is ignored\", \"harm\": \"The added rows are worked out as if the event table started at the very top of the window, ignoring the header and navigation above it. On a vertical 4K screen the list runs past the bottom, so the newest-to-oldest list doesn't fit on screen as promised.\", \"fix\": \"Measure the space left using the table's position on the page (window height minus the table's bottom edge), or actually use the height the main dashboard passes down and update it when the window is resized.\", \"file\": \"src/pages/DashboardHome.vue\", \"code\": \"            const availableHeight = window.innerHeight - tableContainerHeight;\"}]}"
+}

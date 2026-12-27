@@ -1,0 +1,40 @@
+{
+ "key": "karakeep-2442",
+ "kind": "bug",
+ "seconds": 35,
+ "findings": [
+  {
+   "key": "review:02d16c393b17bdb3",
+   "area": "completeness",
+   "serious": false,
+   "title": "Images are shrunk before reading, so small text is missed or made up",
+   "harm": "Owners who turn this on to get better text from screenshots and scanned pages will get gaps or invented words in their search text instead. Unlike Tesseract's confidence check, nothing filters out bad output.",
+   "fix": "Let inferFromImage take a detail option and send detail 'high' (or 'auto') for the OCR call, keeping 'low' for tagging.",
+   "file": "packages/shared/inference.ts",
+   "line": 199,
+   "code": "detail: \"low\",",
+   "proof": "read"
+  },
+  {
+   "key": "review:11051f97b043ccb7",
+   "area": "reliability",
+   "serious": false,
+   "title": "With JSON-only AI settings, saved text is junk or always fails",
+   "harm": "If the owner has set the AI service to answer only in JSON (common for Ollama or other compatible services), Ollama's reply is wrapped in JSON and that wrapper is saved as the image's text. OpenAI may refuse the request because the prompt never mentions JSON, and then no text is saved and Tesseract is not tried.",
+   "fix": "Make the OCR call always ask for plain text (for example, add an output-format override to the inference options), and fall back to readImageText when the LLM call throws.",
+   "file": "apps/workers/workers/assetPreprocessingWorker.ts",
+   "line": 113,
+   "code": "{ schema: null },",
+   "proof": "read"
+  }
+ ],
+ "looked": {
+  "security": "Checked whether image data or the new setting gives any new way in. Only the server owner can turn the setting on, and images go to the AI service the owner already set up, so I found nothing new.",
+  "privacy": "Checked where image contents go. Images already go to the same AI service for tagging, and this new path only runs if the owner opts in, so nothing new leaks.",
+  "data": "Checked how the extracted text is saved. It uses the same save path as before, but some AI settings make the saved text unusable (see findings).",
+  "reliability": "Checked how errors and the AI reply format are handled. If the AI call fails, the text is quietly lost with no fallback, and with JSON-only AI settings the reply comes back wrapped in JSON or the call is refused.",
+  "speed": "Checked the per-image cost. It is one AI call per uploaded image with no new loops over stored data. Slow local models can hit the existing 60-second job limit and be retried, which is a setting, not a growth problem.",
+  "completeness": "Checked whether the AI path really gives the better text the author describes. The image is sent at OpenAI's lowest detail level, which shrinks it to about 512 pixels, so small text in documents can't be read reliably."
+ },
+ "answer": "```json\n{\"looked\": {\"security\": \"Checked whether image data or the new setting gives any new way in. Only the server owner can turn the setting on, and images go to the AI service the owner already set up, so I found nothing new.\", \"privacy\": \"Checked where image contents go. Images already go to the same AI service for tagging, and this new path only runs if the owner opts in, so nothing new leaks.\", \"data\": \"Checked how the extracted text is saved. It uses the same save path as before, but some AI settings make the saved text unusable (see findings).\", \"reliability\": \"Checked how errors and the AI reply format are handled. If the AI call fails, the text is quietly lost with no fallback, and with JSON-only AI settings the reply comes back wrapped in JSON or the call is refused.\", \"speed\": \"Checked the per-image cost. It is one AI call per uploaded image with no new loops over stored data. Slow local models can hit the existing 60-second job limit and be retried, which is a setting, not a growth problem.\", \"completeness\": \"Checked whether the AI path really gives the better text the author describes. The image is sent at OpenAI's lowest detail level, which shrinks it to about 512 pixels, so small text in documents can't be read reliably.\"},\n \"findings\": [\n  {\"area\": \"completeness\", \"serious\": false, \"title\": \"Images are shrunk before reading, so small text is missed or made up\", \"harm\": \"Owners who turn this on to get better text from screenshots and scanned pages will get gaps or invented words in their search text instead. Unlike Tesseract's confidence check, nothing filters out bad output.\", \"fix\": \"Let inferFromImage take a detail option and send detail 'high' (or 'auto') for the OCR call, keeping 'low' for tagging.\", \"file\": \"packages/shared/inference.ts\", \"code\": \"detail: \\\"low\\\",\"},\n  {\"area\": \"reliability\", \"serious\": false, \"title\": \"With JSON-only AI settings, saved text is junk or always fails\", \"harm\": \"If the owner has set the AI service to answer only in JSON (common for Ollama or other compatible services), Ollama's reply is wrapped in JSON and that wrapper is saved as the image's text. OpenAI may refuse the request because the prompt never mentions JSON, and then no text is saved and Tesseract is not tried.\", \"fix\": \"Make the OCR call always ask for plain text (for example, add an output-format override to the inference options), and fall back to readImageText when the LLM call throws.\", \"file\": \"apps/workers/workers/assetPreprocessingWorker.ts\", \"code\": \"    { schema: null },\"}\n ]}\n```"
+}

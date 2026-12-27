@@ -1,0 +1,28 @@
+{
+ "key": "outline-1954",
+ "kind": "bug",
+ "seconds": 29,
+ "findings": [
+  {
+   "key": "review:62183b295a12d8d0",
+   "area": "completeness",
+   "serious": false,
+   "title": "Rejected sign-ins never see the new 'team not authorized' message",
+   "harm": "When someone from a second workspace is turned away, the login page shows a vague authentication message instead of the new explanation. Admins and users can't tell that only one team is allowed on the install.",
+   "fix": "In accountProvisioner, rethrow errors that already carry an id (such as MaximumTeamsError) instead of wrapping every teamCreator error in AuthenticationError, so the 'maximum-teams' notice reaches the login page.",
+   "file": "server/commands/accountProvisioner.js",
+   "line": 62,
+   "code": "throw new AuthenticationError(err.message);",
+   "proof": "read"
+  }
+ ],
+ "looked": {
+  "security": "I checked who can join the single team on a self-hosted install. Only Google workspaces on the allowed-domains list are added to the existing team, they join as ordinary members rather than admins, and everyone else is turned away, so nobody gets in who shouldn't.",
+  "privacy": "No new personal or business information is shown, logged or sent anywhere; the new error message is generic.",
+  "data": "Signing in from an allowed domain adds one sign-in method to the existing team and changes no other saved data; there are no database structure changes.",
+  "reliability": "Two people setting up a brand-new install at the same moment could, in a very narrow window, both create a team. That is rare and harmless enough that I left it out; otherwise every failure ends with a clear rejection.",
+  "speed": "Each sign-in from an unknown workspace adds only a single count of teams, which stays tiny on a self-hosted install.",
+  "completeness": "Blocking extra teams works as described, but the new 'not authorized on this installation' message on the login page can never appear, because the sign-in code replaces this error with a generic one before it reaches the page."
+ },
+ "answer": "```json\n{\"looked\": {\"security\": \"I checked who can join the single team on a self-hosted install. Only Google workspaces on the allowed-domains list are added to the existing team, they join as ordinary members rather than admins, and everyone else is turned away, so nobody gets in who shouldn't.\", \"privacy\": \"No new personal or business information is shown, logged or sent anywhere; the new error message is generic.\", \"data\": \"Signing in from an allowed domain adds one sign-in method to the existing team and changes no other saved data; there are no database structure changes.\", \"reliability\": \"Two people setting up a brand-new install at the same moment could, in a very narrow window, both create a team. That is rare and harmless enough that I left it out; otherwise every failure ends with a clear rejection.\", \"speed\": \"Each sign-in from an unknown workspace adds only a single count of teams, which stays tiny on a self-hosted install.\", \"completeness\": \"Blocking extra teams works as described, but the new 'not authorized on this installation' message on the login page can never appear, because the sign-in code replaces this error with a generic one before it reaches the page.\"},\n \"findings\": [{\"area\": \"completeness\", \"serious\": false, \"title\": \"Rejected sign-ins never see the new 'team not authorized' message\", \"harm\": \"When someone from a second workspace is turned away, the login page shows a vague authentication message instead of the new explanation. Admins and users can't tell that only one team is allowed on the install.\", \"fix\": \"In accountProvisioner, rethrow errors that already carry an id (such as MaximumTeamsError) instead of wrapping every teamCreator error in AuthenticationError, so the 'maximum-teams' notice reaches the login page.\", \"file\": \"server/commands/accountProvisioner.js\", \"code\": \"    throw new AuthenticationError(err.message);\"}]}\n```"
+}

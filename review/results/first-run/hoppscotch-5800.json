@@ -1,0 +1,28 @@
+{
+ "key": "hoppscotch-5800",
+ "kind": "bug",
+ "seconds": 38,
+ "findings": [
+  {
+   "key": "review:ec35ec8a9bbad49e",
+   "area": "reliability",
+   "serious": false,
+   "title": "Scripts running at the same time can break each other",
+   "harm": "Every script run now shares one engine instead of getting its own. The engine can likely pause only one waiting script at a time, so if one script is waiting on a network call or other async step while another starts (for example, requests sent from two tabs at once), either one could fail or give garbled results. The author says they kept fresh engines in tests because sharing one caused crashes there, which suggests the same thing can happen for real users. I couldn't read the sandbox library'",
+   "fix": "Make acquireCage queue callers (a simple promise-chain mutex around runCode) or keep a small pool of cages, and drop or recreate the cached cage when a run throws a QuickJS/asyncify error so one failure doesn't break every later run.",
+   "file": "packages/hoppscotch-js-sandbox/src/utils/cage.ts",
+   "line": 25,
+   "code": "return cachedCage",
+   "proof": "read"
+  }
+ ],
+ "looked": {
+  "security": "Checked whether reusing one script sandbox lets data from one script run reach another; each run still gets its own script environment, so I found no new exposure.",
+  "privacy": "Nothing new is logged, shown or sent; the change only affects memory cleanup and caching.",
+  "data": "Checked that closing the script editor can't lose unsaved script text; the text is saved on every edit, so throwing away the editor's copy on close loses nothing.",
+  "reliability": "Checked the shared sandbox, the rebuilt inspection watchers and the editor cleanup; the only risk is two scripts using the one shared sandbox at the same moment.",
+  "speed": "The shared sandbox, the watcher cleanup and the faster variable lookup all cut work that used to grow with each run; I found nothing new that grows with data size.",
+  "completeness": "All four places that create the experimental sandbox (browser and command-line, before and after the request) now use the shared one, and the inspection and editor cleanups match the description."
+ },
+ "answer": "```json\n{\"looked\": {\"security\": \"Checked whether reusing one script sandbox lets data from one script run reach another; each run still gets its own script environment, so I found no new exposure.\", \"privacy\": \"Nothing new is logged, shown or sent; the change only affects memory cleanup and caching.\", \"data\": \"Checked that closing the script editor can't lose unsaved script text; the text is saved on every edit, so throwing away the editor's copy on close loses nothing.\", \"reliability\": \"Checked the shared sandbox, the rebuilt inspection watchers and the editor cleanup; the only risk is two scripts using the one shared sandbox at the same moment.\", \"speed\": \"The shared sandbox, the watcher cleanup and the faster variable lookup all cut work that used to grow with each run; I found nothing new that grows with data size.\", \"completeness\": \"All four places that create the experimental sandbox (browser and command-line, before and after the request) now use the shared one, and the inspection and editor cleanups match the description.\"},\n \"findings\": [{\"area\": \"reliability\", \"serious\": false, \"title\": \"Scripts running at the same time can break each other\", \"harm\": \"Every script run now shares one engine instead of getting its own. The engine can likely pause only one waiting script at a time, so if one script is waiting on a network call or other async step while another starts (for example, requests sent from two tabs at once), either one could fail or give garbled results. The author says they kept fresh engines in tests because sharing one caused crashes there, which suggests the same thing can happen for real users. I couldn't read the sandbox library's code to confirm this.\", \"fix\": \"Make acquireCage queue callers (a simple promise-chain mutex around runCode) or keep a small pool of cages, and drop or recreate the cached cage when a run throws a QuickJS/asyncify error so one failure doesn't break every later run.\", \"file\": \"packages/hoppscotch-js-sandbox/src/utils/cage.ts\", \"code\": \"  return cachedCage\"}]}\n```"
+}

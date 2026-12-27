@@ -1,0 +1,40 @@
+{
+ "key": "uptime-kuma-3119",
+ "kind": "bug",
+ "seconds": 33,
+ "findings": [
+  {
+   "key": "review:be71cf860428bb11",
+   "area": "data",
+   "serious": false,
+   "title": "Editing a monitor loses its chosen OAuth sign-in method",
+   "harm": "When an admin edits an OAuth monitor, the setting for how credentials are sent ('Authorization Header' or 'Form Data Body') isn't saved from the form. Monitors set to 'Form Data Body' can start failing to sign in and report the site as down after any edit, and the setting can't be changed by editing.",
+   "fix": "In the editMonitor handler, assign `bean.oauth_auth_method = monitor.oauth_auth_method;` instead of `this.oauth_auth_method`, and end these assignments with semicolons, not commas.",
+   "file": "server/server.js",
+   "line": 718,
+   "code": "bean.oauth_auth_method = this.oauth_auth_method,",
+   "proof": "read"
+  },
+  {
+   "key": "review:1d8bbcf3af9fef89",
+   "area": "reliability",
+   "serious": false,
+   "title": "Token is never renewed if the provider omits its expiry",
+   "harm": "Some sign-in providers return a token without saying when it expires. The monitor then keeps reusing the first token forever, and once the provider stops accepting it the monitor reports a healthy site as down until the server restarts.",
+   "fix": "Treat a missing or invalid `expires_at` as already expired (or call `tokenSet.expired()`), so a new token is requested.",
+   "file": "server/model/monitor.js",
+   "line": 387,
+   "code": "if (this.oauthAccessToken === undefined || new Date(this.oauthAccessToken.expires_at * 1000) <= new Date()) {",
+   "proof": "read"
+  }
+ ],
+ "looked": {
+  "security": "Checked who can set and read the new OAuth fields and where the token address is used. Only a logged-in admin can set them, the client secret is only sent in the private monitor details (the same way the basic-auth password is), and the new token address adds no reach that the monitor's own address ",
+  "privacy": "Checked logs and data sent to the browser. Logs record only the monitor name and when the token expires, never the token or the secret.",
+  "data": "Checked the database change and the add, edit and restore paths. The new columns are added safely, but editing a monitor saves the wrong value for the OAuth sign-in method.",
+  "reliability": "Checked the token caching and refresh logic. If the provider doesn't say when a token expires, the monitor never fetches a new one, so it eventually reports the site as down.",
+  "speed": "Checked how often tokens are requested. Each monitor caches its token in memory and only asks for a new one when it expires, so the load doesn't grow with traffic.",
+  "completeness": "Compared what the author describes with the add and edit code. The choice between sending credentials in a header or in the form body is lost whenever a monitor is edited."
+ },
+ "answer": "{\"looked\": {\"security\": \"Checked who can set and read the new OAuth fields and where the token address is used. Only a logged-in admin can set them, the client secret is only sent in the private monitor details (the same way the basic-auth password is), and the new token address adds no reach that the monitor's own address doesn't already have.\", \"privacy\": \"Checked logs and data sent to the browser. Logs record only the monitor name and when the token expires, never the token or the secret.\", \"data\": \"Checked the database change and the add, edit and restore paths. The new columns are added safely, but editing a monitor saves the wrong value for the OAuth sign-in method.\", \"reliability\": \"Checked the token caching and refresh logic. If the provider doesn't say when a token expires, the monitor never fetches a new one, so it eventually reports the site as down.\", \"speed\": \"Checked how often tokens are requested. Each monitor caches its token in memory and only asks for a new one when it expires, so the load doesn't grow with traffic.\", \"completeness\": \"Compared what the author describes with the add and edit code. The choice between sending credentials in a header or in the form body is lost whenever a monitor is edited.\"},\n \"findings\": [\n  {\"area\": \"data\", \"serious\": false, \"title\": \"Editing a monitor loses its chosen OAuth sign-in method\", \"harm\": \"When an admin edits an OAuth monitor, the setting for how credentials are sent ('Authorization Header' or 'Form Data Body') isn't saved from the form. Monitors set to 'Form Data Body' can start failing to sign in and report the site as down after any edit, and the setting can't be changed by editing.\", \"fix\": \"In the editMonitor handler, assign `bean.oauth_auth_method = monitor.oauth_auth_method;` instead of `this.oauth_auth_method`, and end these assignments with semicolons, not commas.\", \"file\": \"server/server.js\", \"code\": \"                bean.oauth_auth_method = this.oauth_auth_method,\"},\n  {\"area\": \"reliability\", \"serious\": false, \"title\": \"Token is never renewed if the provider omits its expiry\", \"harm\": \"Some sign-in providers return a token without saying when it expires. The monitor then keeps reusing the first token forever, and once the provider stops accepting it the monitor reports a healthy site as down until the server restarts.\", \"fix\": \"Treat a missing or invalid `expires_at` as already expired (or call `tokenSet.expired()`), so a new token is requested.\", \"file\": \"server/model/monitor.js\", \"code\": \"                            if (this.oauthAccessToken === undefined || new Date(this.oauthAccessToken.expires_at * 1000) <= new Date()) {\"}\n ]}"
+}

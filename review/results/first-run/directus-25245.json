@@ -1,0 +1,40 @@
+{
+ "key": "directus-25245",
+ "kind": "bug",
+ "seconds": 37,
+ "findings": [
+  {
+   "key": "review:3224e7fd9cf8bf35",
+   "area": "reliability",
+   "serious": true,
+   "title": "Yes/no filters show as ticked and can never be set to yes",
+   "harm": "Anywhere filters are built (access rules, presets, flows, field conditions), an 'equals' or 'not equals' filter on a yes/no field now shows as ticked even when it is empty or 'no', and clicking it always stores 'no'. An admin can save an access rule that does the opposite of what the screen shows. New empty text filters also show the literal word 'null'.",
+   "fix": "Pass `value` through unchanged for the _eq/_neq/_lt/_gt/_lte/_gte and string-operator inputs instead of wrapping it in `String(value)`, which turns null into \"null\" and false into the truthy \"false\".",
+   "file": "app/src/interfaces/_system/system-filter/input-group.vue",
+   "line": 255,
+   "code": ":value=\"String(value)\"",
+   "proof": "read"
+  },
+  {
+   "key": "review:59fa0ad3d4bed21a",
+   "area": "reliability",
+   "serious": false,
+   "title": "Variable mode gets stuck after changing the filter operator",
+   "harm": "If someone turns on variable input for an 'in' filter and then switches the operator to something like 'equals' or 'between', the row stays a variable text box and the toggle button disappears. They can't get the normal input back without deleting the row, and they may save malformed filters such as a 'between' with a single text value.",
+   "fix": "Watch the comparator and re-run determineVariableInput, and reset isVariableInputActive to false whenever the comparator is not one of the variable-input comparators.",
+   "file": "app/src/interfaces/_system/system-filter/input-group.vue",
+   "line": 152,
+   "code": "const isVariableInputActive = ref(false);",
+   "proof": "read"
+  }
+ ],
+ "looked": {
+  "security": "Checked where the new variable box's text goes. It is only saved into a filter definition and the server checks it like any other filter value, so nothing new is exposed. The boolean display bug below can mislead an admin while they set up access rules, but that harm is counted under reliability.",
+  "privacy": "Nothing new is shown, logged or sent anywhere. The change only affects how the filter editor displays and stores values.",
+  "data": "Checked the switch between list and variable modes. Entries are joined into one text value and split back on commas, which is lossy only in edge cases. The real data risk is the boolean regression reported below.",
+  "reliability": "Traced how values reach the input boxes and how the mode state behaves when the operator changes. Found two regressions: yes/no and empty values now display wrongly, and variable mode gets stuck after switching operators.",
+  "speed": "Only a few small computed values for each filter row were added. Nothing grows with the amount of data or traffic.",
+  "completeness": "The toggle is added for the 'in' and 'not in' filters and only appears where the raw editor is allowed, as the author describes. The new rendering of equals and contains values affects every filter editor in the app, not just the places that get the toggle."
+ },
+ "answer": "```json\n{\"looked\": {\"security\": \"Checked where the new variable box's text goes. It is only saved into a filter definition and the server checks it like any other filter value, so nothing new is exposed. The boolean display bug below can mislead an admin while they set up access rules, but that harm is counted under reliability.\", \"privacy\": \"Nothing new is shown, logged or sent anywhere. The change only affects how the filter editor displays and stores values.\", \"data\": \"Checked the switch between list and variable modes. Entries are joined into one text value and split back on commas, which is lossy only in edge cases. The real data risk is the boolean regression reported below.\", \"reliability\": \"Traced how values reach the input boxes and how the mode state behaves when the operator changes. Found two regressions: yes/no and empty values now display wrongly, and variable mode gets stuck after switching operators.\", \"speed\": \"Only a few small computed values for each filter row were added. Nothing grows with the amount of data or traffic.\", \"completeness\": \"The toggle is added for the 'in' and 'not in' filters and only appears where the raw editor is allowed, as the author describes. The new rendering of equals and contains values affects every filter editor in the app, not just the places that get the toggle.\"},\n \"findings\": [\n  {\"area\": \"reliability\", \"serious\": true, \"title\": \"Yes/no filters show as ticked and can never be set to yes\", \"harm\": \"Anywhere filters are built (access rules, presets, flows, field conditions), an 'equals' or 'not equals' filter on a yes/no field now shows as ticked even when it is empty or 'no', and clicking it always stores 'no'. An admin can save an access rule that does the opposite of what the screen shows. New empty text filters also show the literal word 'null'.\", \"fix\": \"Pass `value` through unchanged for the _eq/_neq/_lt/_gt/_lte/_gte and string-operator inputs instead of wrapping it in `String(value)`, which turns null into \\\"null\\\" and false into the truthy \\\"false\\\".\", \"file\": \"app/src/interfaces/_system/system-filter/input-group.vue\", \"code\": \"\\t\\t\\t\\t:value=\\\"String(value)\\\"\"},\n  {\"area\": \"reliability\", \"serious\": false, \"title\": \"Variable mode gets stuck after changing the filter operator\", \"harm\": \"If someone turns on variable input for an 'in' filter and then switches the operator to something like 'equals' or 'between', the row stays a variable text box and the toggle button disappears. They can't get the normal input back without deleting the row, and they may save malformed filters such as a 'between' with a single text value.\", \"fix\": \"Watch the comparator and re-run determineVariableInput, and reset isVariableInputActive to false whenever the comparator is not one of the variable-input comparators.\", \"file\": \"app/src/interfaces/_system/system-filter/input-group.vue\", \"code\": \"\\tconst isVariableInputActive = ref(false);\"}\n ]}\n```"
+}

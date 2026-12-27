@@ -1,0 +1,15 @@
+{
+ "key": "payload-16819",
+ "kind": "bug",
+ "seconds": 59,
+ "findings": [],
+ "looked": {
+  "security": "The new early exit for hidden fields now runs before the field's read-permission check, so a hidden field can carry its value to the browser. That value only comes from the document as the user was already allowed to read it, or from what the browser itself sent, so nothing new is exposed.",
+  "privacy": "Hidden fields only send back data the user's own editing session already has. Nothing new is logged or sent anywhere else.",
+  "data": "Hidden lists, block lists, groups and links now keep their whole saved value in one entry instead of one entry per item. I followed this through saving and through a hidden field becoming visible again, and the saved data stays the same.",
+  "reliability": "Tab visibility conditions are now checked once, through the same path as every other field's condition, including error handling. Tabs that reappear are flagged so the page accepts them, and hidden tabs still stop their contents from being built.",
+  "speed": "The change only removes work: hidden fields and their contents are no longer built or rendered, and tab conditions are no longer checked twice. Nothing new grows with data size or traffic.",
+  "completeness": "Every kind of field goes through the new early exit, and tabs are handled separately on purpose. The old hidden-state lines for layout fields are no longer needed, so the change does what it says."
+ },
+ "answer": "I found nothing in this change that should block the release. I read the changed form-state code along with the code that calls it and the code that merges its results into the editing page.\n\n```json\n{\"looked\": {\"security\": \"The new early exit for hidden fields now runs before the field's read-permission check, so a hidden field can carry its value to the browser. That value only comes from the document as the user was already allowed to read it, or from what the browser itself sent, so nothing new is exposed.\", \"privacy\": \"Hidden fields only send back data the user's own editing session already has. Nothing new is logged or sent anywhere else.\", \"data\": \"Hidden lists, block lists, groups and links now keep their whole saved value in one entry instead of one entry per item. I followed this through saving and through a hidden field becoming visible again, and the saved data stays the same.\", \"reliability\": \"Tab visibility conditions are now checked once, through the same path as every other field's condition, including error handling. Tabs that reappear are flagged so the page accepts them, and hidden tabs still stop their contents from being built.\", \"speed\": \"The change only removes work: hidden fields and their contents are no longer built or rendered, and tab conditions are no longer checked twice. Nothing new grows with data size or traffic.\", \"completeness\": \"Every kind of field goes through the new early exit, and tabs are handled separately on purpose. The old hidden-state lines for layout fields are no longer needed, so the change does what it says.\"},\n \"findings\": []}\n```"
+}

@@ -1,0 +1,191 @@
+[
+ {
+  "method": "GET",
+  "path": "/",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15"
+  },
+  "why": "A new visitor opens the app and sees an empty cart, with no session cookie yet."
+ },
+ {
+  "method": "POST",
+  "path": "/cart",
+  "headers": {
+   "content-type": "application/json",
+   "accept": "application/json",
+   "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15"
+  },
+  "body": {
+   "item": "coffee-beans"
+  },
+  "why": "The visitor adds their first item, and the server responds by setting the connect.sid session cookie."
+ },
+ {
+  "method": "POST",
+  "path": "/cart",
+  "headers": {
+   "content-type": "application/json",
+   "accept": "application/json",
+   "cookie": "connect.sid=<value-from-set-cookie-visitor-1>",
+   "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15"
+  },
+  "body": {
+   "item": "paper-filters"
+  },
+  "why": "The same visitor adds a second item using their session cookie."
+ },
+ {
+  "method": "GET",
+  "path": "/",
+  "headers": {
+   "accept": "application/json",
+   "cookie": "connect.sid=<value-from-set-cookie-visitor-1>",
+   "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15"
+  },
+  "why": "The visitor reloads the page to look at their cart."
+ },
+ {
+  "method": "GET",
+  "path": "/",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+  },
+  "why": "A second visitor arrives and sees an empty cart."
+ },
+ {
+  "method": "POST",
+  "path": "/cart",
+  "headers": {
+   "content-type": "application/json",
+   "accept": "application/json",
+   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+  },
+  "body": {
+   "item": "green-tea"
+  },
+  "why": "The second visitor adds an item, which starts their session."
+ },
+ {
+  "method": "POST",
+  "path": "/cart",
+  "headers": {
+   "content-type": "application/json",
+   "accept": "application/json",
+   "cookie": "connect.sid=<value-from-set-cookie-visitor-2>",
+   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+  },
+  "body": {
+   "item": "teapot"
+  },
+  "why": "The second visitor adds another item."
+ },
+ {
+  "method": "POST",
+  "path": "/cart",
+  "headers": {
+   "content-type": "application/json",
+   "accept": "application/json",
+   "cookie": "connect.sid=<value-from-set-cookie-visitor-1>",
+   "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15"
+  },
+  "body": {
+   "item": "grinder"
+  },
+  "why": "The first visitor comes back and adds a grinder."
+ },
+ {
+  "method": "GET",
+  "path": "/",
+  "headers": {
+   "accept": "application/json",
+   "cookie": "connect.sid=<value-from-set-cookie-visitor-2>",
+   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+  },
+  "why": "The second visitor checks their cart."
+ },
+ {
+  "method": "GET",
+  "path": "/",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "curl/8.7.1"
+  },
+  "why": "A health check or uptime monitor polls the root endpoint."
+ },
+ {
+  "method": "GET",
+  "path": "/",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1"
+  },
+  "why": "A mobile visitor opens the app."
+ },
+ {
+  "method": "POST",
+  "path": "/cart",
+  "headers": {
+   "content-type": "application/json",
+   "accept": "application/json",
+   "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1"
+  },
+  "body": {
+   "item": "mug"
+  },
+  "why": "The mobile visitor adds a mug and receives a session cookie."
+ },
+ {
+  "method": "POST",
+  "path": "/cart",
+  "headers": {
+   "content-type": "application/json",
+   "accept": "application/json",
+   "cookie": "connect.sid=<value-from-set-cookie-visitor-3>",
+   "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1"
+  },
+  "body": {
+   "item": "coffee-beans"
+  },
+  "why": "The mobile visitor adds coffee beans."
+ },
+ {
+  "method": "GET",
+  "path": "/",
+  "headers": {
+   "accept": "application/json",
+   "cookie": "connect.sid=<value-from-set-cookie-visitor-3>",
+   "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1"
+  },
+  "why": "The mobile visitor reviews their cart."
+ },
+ {
+  "method": "POST",
+  "path": "/cart",
+  "headers": {
+   "content-type": "application/json",
+   "accept": "application/json",
+   "cookie": "connect.sid=<value-from-set-cookie-visitor-2>",
+   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+  },
+  "body": {
+   "item": "honey"
+  },
+  "why": "The second visitor adds honey to their cart."
+ },
+ {
+  "method": "POST",
+  "path": "/cart",
+  "headers": {
+   "content-type": "application/json",
+   "accept": "application/json",
+   "cookie": "connect.sid=<value-from-set-cookie-visitor-3>",
+   "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1"
+  },
+  "body": {
+   "item": "paper-filters"
+  },
+  "why": "The mobile visitor adds filters."
+ }
+]

@@ -1,0 +1,183 @@
+[
+ {
+  "method": "GET",
+  "path": "/",
+  "headers": {
+   "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+   "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15",
+   "accept-encoding": "gzip, deflate, br"
+  },
+  "why": "A visitor opens the app's home page."
+ },
+ {
+  "method": "GET",
+  "path": "/favicon.ico",
+  "headers": {
+   "accept": "image/avif,image/webp,image/png,image/*;q=0.8,*/*;q=0.5",
+   "referer": "http://localhost:3000/"
+  },
+  "why": "The browser fetches a favicon on its own after loading the page."
+ },
+ {
+  "method": "GET",
+  "path": "/contacts/new.html",
+  "headers": {
+   "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+   "referer": "http://localhost:3000/"
+  },
+  "why": "The visitor goes to the new-contact page, which is a static file."
+ },
+ {
+  "method": "GET",
+  "path": "/",
+  "headers": {
+   "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+   "if-none-match": "W/\"10-19a0c2b4f80\"",
+   "if-modified-since": "Sat, 26 Dec 2026 10:00:00 GMT",
+   "referer": "http://localhost:3000/contacts/new.html"
+  },
+  "why": "The visitor comes back home, and the browser revalidates its cached copy."
+ },
+ {
+  "method": "GET",
+  "path": "/contacts",
+  "headers": {
+   "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+  },
+  "why": "A bookmarked client-side route gets the index.html fallback."
+ },
+ {
+  "method": "GET",
+  "path": "/contacts/new",
+  "headers": {
+   "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+   "referer": "http://localhost:3000/contacts"
+  },
+  "why": "A visitor follows a link to the new-contact URL without the .html extension."
+ },
+ {
+  "method": "GET",
+  "path": "/index.html",
+  "headers": {
+   "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+  },
+  "why": "Some links and clients ask for the entry file by its explicit name."
+ },
+ {
+  "method": "HEAD",
+  "path": "/",
+  "headers": {
+   "user-agent": "kube-probe/1.30"
+  },
+  "why": "A health check makes sure the server is up."
+ },
+ {
+  "method": "GET",
+  "path": "/",
+  "headers": {
+   "user-agent": "ELB-HealthChecker/2.0",
+   "accept": "*/*"
+  },
+  "why": "A load balancer health check fetches the root."
+ },
+ {
+  "method": "GET",
+  "path": "/robots.txt",
+  "headers": {
+   "user-agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+   "accept": "text/plain,*/*"
+  },
+  "why": "A search crawler checks the crawl rules first."
+ },
+ {
+  "method": "GET",
+  "path": "/",
+  "headers": {
+   "user-agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+   "accept": "text/html,*/*"
+  },
+  "why": "The crawler indexes the home page."
+ },
+ {
+  "method": "GET",
+  "path": "/sitemap.xml",
+  "headers": {
+   "user-agent": "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)",
+   "accept": "application/xml,text/xml,*/*"
+  },
+  "why": "A crawler looks for a sitemap."
+ },
+ {
+  "method": "GET",
+  "path": "/contacts/new.html",
+  "headers": {
+   "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+   "if-none-match": "W/\"11-19a0c2b4f80\"",
+   "referer": "http://localhost:3000/"
+  },
+  "why": "A returning visitor revalidates the new-contact page they have cached."
+ },
+ {
+  "method": "GET",
+  "path": "/apple-touch-icon.png",
+  "headers": {
+   "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1",
+   "accept": "image/*"
+  },
+  "why": "Mobile Safari asks for a home-screen icon on its own."
+ },
+ {
+  "method": "GET",
+  "path": "/",
+  "headers": {
+   "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1",
+   "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+   "accept-language": "en-US,en;q=0.9"
+  },
+  "why": "A visitor on a phone opens the app."
+ },
+ {
+  "method": "GET",
+  "path": "/contacts/42",
+  "headers": {
+   "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+  },
+  "why": "A shared deep link to one contact gets the index.html fallback."
+ },
+ {
+  "method": "GET",
+  "path": "/",
+  "headers": {
+   "user-agent": "Slackbot-LinkExpanding 1.0 (+https://api.slack.com/robots)",
+   "accept": "*/*"
+  },
+  "why": "A chat app fetches the shared link to build a preview."
+ },
+ {
+  "method": "GET",
+  "path": "/contacts/new.html",
+  "headers": {
+   "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+   "cache-control": "no-cache",
+   "pragma": "no-cache"
+  },
+  "why": "A visitor hard-refreshes the new-contact page."
+ },
+ {
+  "method": "GET",
+  "path": "/",
+  "headers": {
+   "user-agent": "curl/8.7.1",
+   "accept": "*/*"
+  },
+  "why": "A developer or uptime script checks the root with curl."
+ },
+ {
+  "method": "HEAD",
+  "path": "/contacts/new.html",
+  "headers": {
+   "user-agent": "UptimeRobot/2.0"
+  },
+  "why": "An uptime monitor checks that the new-contact page is reachable."
+ }
+]

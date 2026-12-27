@@ -1,0 +1,192 @@
+[
+ {
+  "method": "GET",
+  "path": "/",
+  "headers": {
+   "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+   "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+   "accept-language": "en-US,en;q=0.9"
+  },
+  "why": "A visitor opens the product grid home page."
+ },
+ {
+  "method": "GET",
+  "path": "/favicon.ico",
+  "headers": {
+   "accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+   "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+   "referer": "http://localhost:3000/"
+  },
+  "why": "The browser requests a favicon automatically after loading the page."
+ },
+ {
+  "method": "GET",
+  "path": "/products/1",
+  "headers": {
+   "accept": "text/html,application/xhtml+xml,*/*;q=0.8",
+   "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+   "referer": "http://localhost:3000/"
+  },
+  "why": "The visitor views the Mug product card."
+ },
+ {
+  "method": "GET",
+  "path": "/products/2",
+  "headers": {
+   "accept": "text/html,application/xhtml+xml,*/*;q=0.8",
+   "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+   "referer": "http://localhost:3000/"
+  },
+  "why": "The visitor views the Lamp product card."
+ },
+ {
+  "method": "GET",
+  "path": "/?columns=2",
+  "headers": {
+   "accept": "text/html,application/xhtml+xml,*/*;q=0.8",
+   "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1"
+  },
+  "why": "A mobile visitor loads a two-column grid that fits a narrow screen."
+ },
+ {
+  "method": "GET",
+  "path": "/products/3",
+  "headers": {
+   "accept": "text/html,application/xhtml+xml,*/*;q=0.8",
+   "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1",
+   "referer": "http://localhost:3000/?columns=2"
+  },
+  "why": "The mobile visitor taps the Chair product."
+ },
+ {
+  "method": "GET",
+  "path": "/api/products",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "node-fetch/1.0"
+  },
+  "why": "A client program fetches the product catalog as JSON."
+ },
+ {
+  "method": "GET",
+  "path": "/?columns=4",
+  "headers": {
+   "accept": "text/html,application/xhtml+xml,*/*;q=0.8",
+   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0"
+  },
+  "why": "A desktop visitor on a wide screen picks a four-column layout."
+ },
+ {
+  "method": "GET",
+  "path": "/products/4",
+  "headers": {
+   "accept": "text/html,application/xhtml+xml,*/*;q=0.8",
+   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0",
+   "referer": "http://localhost:3000/?columns=4"
+  },
+  "why": "The desktop visitor opens the Desk product."
+ },
+ {
+  "method": "GET",
+  "path": "/api/products",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "curl/8.7.1"
+  },
+  "why": "A developer checks the JSON API from the command line."
+ },
+ {
+  "method": "GET",
+  "path": "/",
+  "headers": {
+   "accept": "text/html,application/xhtml+xml,*/*;q=0.8",
+   "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15",
+   "accept-encoding": "gzip, deflate, br"
+  },
+  "why": "Another visitor arrives on the default three-column home page."
+ },
+ {
+  "method": "GET",
+  "path": "/products/1",
+  "headers": {
+   "accept": "text/html,application/xhtml+xml,*/*;q=0.8",
+   "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15",
+   "referer": "http://localhost:3000/"
+  },
+  "why": "That visitor opens the Mug product."
+ },
+ {
+  "method": "GET",
+  "path": "/robots.txt",
+  "headers": {
+   "accept": "text/plain,*/*",
+   "user-agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
+  },
+  "why": "A search crawler checks robots.txt before crawling."
+ },
+ {
+  "method": "GET",
+  "path": "/",
+  "headers": {
+   "accept": "text/html,*/*",
+   "user-agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
+  },
+  "why": "The crawler indexes the home page."
+ },
+ {
+  "method": "GET",
+  "path": "/products/2",
+  "headers": {
+   "accept": "text/html,*/*",
+   "user-agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
+  },
+  "why": "The crawler follows through to a product page."
+ },
+ {
+  "method": "GET",
+  "path": "/?columns=1",
+  "headers": {
+   "accept": "text/html,application/xhtml+xml,*/*;q=0.8",
+   "user-agent": "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36"
+  },
+  "why": "A small-screen phone visitor uses a single-column list."
+ },
+ {
+  "method": "GET",
+  "path": "/products/3",
+  "headers": {
+   "accept": "text/html,application/xhtml+xml,*/*;q=0.8",
+   "user-agent": "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36",
+   "referer": "http://localhost:3000/?columns=1"
+  },
+  "why": "The phone visitor opens the Chair product."
+ },
+ {
+  "method": "GET",
+  "path": "/api/products",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+   "if-none-match": "W/\"products\""
+  },
+  "why": "A front-end script periodically refreshes the product list."
+ },
+ {
+  "method": "HEAD",
+  "path": "/",
+  "headers": {
+   "user-agent": "UptimeRobot/2.0"
+  },
+  "why": "An uptime monitor checks that the site responds."
+ },
+ {
+  "method": "GET",
+  "path": "/?columns=3",
+  "headers": {
+   "accept": "text/html,application/xhtml+xml,*/*;q=0.8",
+   "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+   "referer": "http://localhost:3000/?columns=4"
+  },
+  "why": "A visitor switches back to the standard three-column grid."
+ }
+]

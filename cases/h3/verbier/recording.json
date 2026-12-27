@@ -1,0 +1,173 @@
+[
+ {
+  "method": "GET",
+  "path": "/hello",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+  },
+  "why": "A browser visitor loads the default greeting."
+ },
+ {
+  "method": "GET",
+  "path": "/hello?name=Alice",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+  },
+  "why": "The visitor asks for a greeting by name."
+ },
+ {
+  "method": "GET",
+  "path": "/hello?name=Bob",
+  "headers": {
+   "accept": "*/*",
+   "user-agent": "curl/8.7.1"
+  },
+  "why": "A developer checks the endpoint with curl."
+ },
+ {
+  "method": "GET",
+  "path": "/stream",
+  "headers": {
+   "accept": "*/*",
+   "user-agent": "curl/8.7.1"
+  },
+  "why": "A developer fetches the streamed Hello World response."
+ },
+ {
+  "method": "GET",
+  "path": "/hello",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "node"
+  },
+  "why": "A Node fetch client calls the greeting API with no name."
+ },
+ {
+  "method": "GET",
+  "path": "/hello?name=Charlie",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "node"
+  },
+  "why": "A Node client asks for a named greeting."
+ },
+ {
+  "method": "GET",
+  "path": "/stream",
+  "headers": {
+   "accept": "text/plain",
+   "user-agent": "node"
+  },
+  "why": "A Node client reads the streaming endpoint."
+ },
+ {
+  "method": "GET",
+  "path": "/hello?name=Dana",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "python-requests/2.32.3",
+   "accept-encoding": "gzip, deflate"
+  },
+  "why": "A Python script requests a greeting."
+ },
+ {
+  "method": "GET",
+  "path": "/hello",
+  "headers": {
+   "user-agent": "kube-probe/1.30"
+  },
+  "why": "A health probe checks that the service is responding."
+ },
+ {
+  "method": "GET",
+  "path": "/hello?name=Eve",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1"
+  },
+  "why": "A mobile visitor requests a named greeting."
+ },
+ {
+  "method": "GET",
+  "path": "/stream",
+  "headers": {
+   "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+   "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+  },
+  "why": "A browser visitor opens the stream page directly."
+ },
+ {
+  "method": "GET",
+  "path": "/hello?name=Fran%C3%A7ois",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0"
+  },
+  "why": "A visitor greets someone whose name has a non-ASCII character."
+ },
+ {
+  "method": "GET",
+  "path": "/hello?name=Grace",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "axios/1.7.9"
+  },
+  "why": "A frontend app built on axios fetches a greeting."
+ },
+ {
+  "method": "GET",
+  "path": "/hello?name=Mary%20Jane",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15"
+  },
+  "why": "A visitor uses a name that contains a space."
+ },
+ {
+  "method": "GET",
+  "path": "/stream",
+  "headers": {
+   "accept": "*/*",
+   "user-agent": "python-requests/2.32.3"
+  },
+  "why": "A Python script reads the stream output."
+ },
+ {
+  "method": "GET",
+  "path": "/hello?name=Heidi",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "node"
+  },
+  "why": "A backend service fetches a greeting for a user."
+ },
+ {
+  "method": "GET",
+  "path": "/hello?name=Ivan",
+  "headers": {
+   "accept": "*/*",
+   "user-agent": "curl/8.7.1"
+  },
+  "why": "Another curl check with a different name."
+ },
+ {
+  "method": "GET",
+  "path": "/stream",
+  "headers": {
+   "accept": "*/*",
+   "user-agent": "node"
+  },
+  "why": "A client polls the stream endpoint again."
+ },
+ {
+  "method": "GET",
+  "path": "/hello?name=Judy",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36"
+  },
+  "why": "An Android visitor requests a named greeting."
+ }
+]

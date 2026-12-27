@@ -1,0 +1,165 @@
+[
+ {
+  "method": "GET",
+  "path": "/costs",
+  "headers": {
+   "accept": "application/json"
+  },
+  "why": "Dashboard first loads the total cost across everything."
+ },
+ {
+  "method": "GET",
+  "path": "/costs?groupBy=service",
+  "headers": {
+   "accept": "application/json"
+  },
+  "why": "Breaks down cost by service for the main chart."
+ },
+ {
+  "method": "GET",
+  "path": "/costs?groupBy=env",
+  "headers": {
+   "accept": "application/json"
+  },
+  "why": "Shows the Prod vs Test cost split."
+ },
+ {
+  "method": "GET",
+  "path": "/costs?groupBy[]=service&groupBy[]=env",
+  "headers": {
+   "accept": "application/json"
+  },
+  "why": "Groups by service and environment together using qs array syntax."
+ },
+ {
+  "method": "GET",
+  "path": "/costs?startDate=2025-02-02",
+  "headers": {
+   "accept": "application/json"
+  },
+  "why": "User narrows the date range to start on Feb 2."
+ },
+ {
+  "method": "GET",
+  "path": "/costs?startDate=2025-02-02&groupBy=service",
+  "headers": {
+   "accept": "application/json"
+  },
+  "why": "Per-service breakdown for the narrowed date range."
+ },
+ {
+  "method": "GET",
+  "path": "/costs?filters[env]=Prod",
+  "headers": {
+   "accept": "application/json"
+  },
+  "why": "Filters to production spend only."
+ },
+ {
+  "method": "GET",
+  "path": "/costs?filters[env]=Prod&groupBy=service",
+  "headers": {
+   "accept": "application/json"
+  },
+  "why": "Production cost broken down by service."
+ },
+ {
+  "method": "GET",
+  "path": "/costs?filters[service]=compute&groupBy=env",
+  "headers": {
+   "accept": "application/json"
+  },
+  "why": "Compute cost split by environment."
+ },
+ {
+  "method": "GET",
+  "path": "/costs?filters[service]=storage",
+  "headers": {
+   "accept": "application/json"
+  },
+  "why": "Total storage spend."
+ },
+ {
+  "method": "GET",
+  "path": "/costs?filters[env][]=Prod&filters[env][]=Test&groupBy=env",
+  "headers": {
+   "accept": "application/json"
+  },
+  "why": "Multi-select environment filter with both values checked."
+ },
+ {
+  "method": "GET",
+  "path": "/costs?groupBy=day",
+  "headers": {
+   "accept": "application/json"
+  },
+  "why": "Daily cost trend for a time-series chart."
+ },
+ {
+  "method": "GET",
+  "path": "/costs?filters[env]=Prod&groupBy=day",
+  "headers": {
+   "accept": "application/json"
+  },
+  "why": "Daily trend of production spend."
+ },
+ {
+  "method": "GET",
+  "path": "/costs?startDate=2025-02-01&filters[service]=compute&groupBy=day",
+  "headers": {
+   "accept": "application/json"
+  },
+  "why": "Daily compute cost starting at the beginning of the month."
+ },
+ {
+  "method": "GET",
+  "path": "/costs?startDate=2025-02-03",
+  "headers": {
+   "accept": "application/json"
+  },
+  "why": "Checks spend for the most recent day."
+ },
+ {
+  "method": "GET",
+  "path": "/costs?filters[env]=Test&groupBy=service",
+  "headers": {
+   "accept": "application/json"
+  },
+  "why": "Test environment cost by service."
+ },
+ {
+  "method": "GET",
+  "path": "/costs?groupBy=service",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "cost-report-cron/1.0"
+  },
+  "why": "A scheduled reporting job pulls the per-service totals."
+ },
+ {
+  "method": "GET",
+  "path": "/costs?groupBy[]=env&groupBy[]=day",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "cost-report-cron/1.0"
+  },
+  "why": "The reporting job pulls the env-by-day breakdown."
+ },
+ {
+  "method": "GET",
+  "path": "/costs?filters[service][]=storage&filters[service][]=compute&groupBy=service",
+  "headers": {
+   "accept": "application/json"
+  },
+  "why": "Multi-select service filter on the dashboard."
+ },
+ {
+  "method": "GET",
+  "path": "/costs",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "curl/8.7.1"
+  },
+  "why": "An operator does a quick curl check of overall cost."
+ }
+]

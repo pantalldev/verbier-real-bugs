@@ -1,0 +1,140 @@
+[
+ {
+  "method": "GET",
+  "path": "/items",
+  "headers": {
+   "accept": "application/json"
+  },
+  "why": "A client loads the item list."
+ },
+ {
+  "method": "GET",
+  "path": "/items/a",
+  "headers": {
+   "accept": "application/json"
+  },
+  "why": "The user opens item a from the list."
+ },
+ {
+  "method": "GET",
+  "path": "/items/b",
+  "headers": {
+   "accept": "application/json"
+  },
+  "why": "The user opens item b."
+ },
+ {
+  "method": "POST",
+  "path": "/items",
+  "headers": {
+   "content-type": "application/json",
+   "accept": "application/json"
+  },
+  "body": {
+   "name": "Notebook"
+  },
+  "why": "The user creates a new item."
+ },
+ {
+  "method": "GET",
+  "path": "/items/c",
+  "headers": {
+   "accept": "application/json"
+  },
+  "why": "The client fetches the newly created item by id."
+ },
+ {
+  "method": "GET",
+  "path": "/items",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "Mozilla/5.0"
+  },
+  "why": "A browser visitor loads the list."
+ },
+ {
+  "method": "GET",
+  "path": "/items/a",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "Mozilla/5.0"
+  },
+  "why": "The browser visitor views item a."
+ },
+ {
+  "method": "POST",
+  "path": "/items",
+  "headers": {
+   "content-type": "application/json",
+   "accept": "application/json"
+  },
+  "body": {
+   "name": "Pen",
+   "quantity": 3
+  },
+  "why": "Another item is added with a quantity."
+ },
+ {
+  "method": "GET",
+  "path": "/items/d",
+  "headers": {
+   "accept": "application/json"
+  },
+  "why": "The client opens the second new item."
+ },
+ {
+  "method": "GET",
+  "path": "/items",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "curl/8.7.1"
+  },
+  "why": "A script polls the item list."
+ },
+ {
+  "method": "GET",
+  "path": "/items/b",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "curl/8.7.1"
+  },
+  "why": "The script fetches one item's details."
+ },
+ {
+  "method": "POST",
+  "path": "/items",
+  "headers": {
+   "content-type": "application/json",
+   "accept": "application/json",
+   "user-agent": "curl/8.7.1"
+  },
+  "body": {
+   "name": "Stapler",
+   "tags": [
+    "office"
+   ]
+  },
+  "why": "The script creates an item with tags."
+ },
+ {
+  "method": "POST",
+  "path": "/items",
+  "headers": {
+   "content-type": "application/json",
+   "accept": "application/json"
+  },
+  "body": {
+   "name": "Desk Lamp",
+   "price": 24.99
+  },
+  "why": "The mobile user adds an item with a price."
+ },
+ {
+  "method": "GET",
+  "path": "/items/e",
+  "headers": {
+   "accept": "application/json"
+  },
+  "why": "The mobile user opens the item they just added."
+ }
+]

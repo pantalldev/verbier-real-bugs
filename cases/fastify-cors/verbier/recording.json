@@ -1,0 +1,160 @@
+[
+ {
+  "method": "GET",
+  "path": "/",
+  "headers": {
+   "user-agent": "kube-probe/1.28"
+  },
+  "why": "Load balancer health check hits the root, which returns ok."
+ },
+ {
+  "method": "GET",
+  "path": "/items",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "curl/8.4.0"
+  },
+  "why": "A developer lists items from the command line with no Origin."
+ },
+ {
+  "method": "GET",
+  "path": "/items",
+  "headers": {
+   "origin": "http://example.com",
+   "accept": "application/json",
+   "cookie": "session=abc123",
+   "referer": "http://example.com/"
+  },
+  "why": "The example.com frontend fetches items with credentials, which its CORS config allows."
+ },
+ {
+  "method": "GET",
+  "path": "/items",
+  "headers": {
+   "origin": "http://sample.com",
+   "accept": "application/json",
+   "referer": "http://sample.com/"
+  },
+  "why": "The sample.com frontend loads the item list."
+ },
+ {
+  "method": "OPTIONS",
+  "path": "/items",
+  "headers": {
+   "origin": "http://sample.com",
+   "access-control-request-method": "POST",
+   "access-control-request-headers": "content-type"
+  },
+  "why": "The browser sends a preflight before sample.com POSTs JSON."
+ },
+ {
+  "method": "POST",
+  "path": "/items",
+  "headers": {
+   "origin": "http://sample.com",
+   "content-type": "application/json",
+   "accept": "application/json"
+  },
+  "body": {
+   "name": "Widget"
+  },
+  "why": "sample.com creates an item after the preflight passes."
+ },
+ {
+  "method": "GET",
+  "path": "/items",
+  "headers": {
+   "origin": "http://sample.com",
+   "accept": "application/json"
+  },
+  "why": "sample.com refreshes the list after creating an item."
+ },
+ {
+  "method": "POST",
+  "path": "/items",
+  "headers": {
+   "content-type": "application/json",
+   "user-agent": "node-fetch/3.3.2"
+  },
+  "body": {
+   "name": "Gadget",
+   "qty": 3
+  },
+  "why": "A backend service creates an item server-to-server, with no CORS."
+ },
+ {
+  "method": "GET",
+  "path": "/items",
+  "headers": {
+   "origin": "http://example.com",
+   "accept": "application/json",
+   "cookie": "session=abc123"
+  },
+  "why": "An example.com user revisits the items page."
+ },
+ {
+  "method": "POST",
+  "path": "/items",
+  "headers": {
+   "origin": "http://sample.com",
+   "content-type": "application/json"
+  },
+  "body": {
+   "name": "Gizmo",
+   "tags": [
+    "new"
+   ]
+  },
+  "why": "That visitor submits a new item."
+ },
+ {
+  "method": "GET",
+  "path": "/items",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "python-requests/2.31.0"
+  },
+  "why": "A sync script polls the item list."
+ },
+ {
+  "method": "GET",
+  "path": "/",
+  "headers": {
+   "accept": "text/html",
+   "user-agent": "Mozilla/5.0"
+  },
+  "why": "Someone opens the API root in a browser."
+ },
+ {
+  "method": "GET",
+  "path": "/items",
+  "headers": {
+   "origin": "http://example.com",
+   "accept": "application/json",
+   "cookie": "session=def456"
+  },
+  "why": "Another signed-in example.com user loads items."
+ },
+ {
+  "method": "POST",
+  "path": "/items",
+  "headers": {
+   "content-type": "application/json",
+   "user-agent": "python-requests/2.31.0"
+  },
+  "body": {
+   "name": "Imported item",
+   "source": "sync"
+  },
+  "why": "The sync script pushes a new record."
+ },
+ {
+  "method": "GET",
+  "path": "/items",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "node-fetch/3.3.2"
+  },
+  "why": "The backend service checks the items it created."
+ }
+]

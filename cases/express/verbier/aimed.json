@@ -1,0 +1,23 @@
+[
+  {"method":"GET","path":"/users/abc","headers":{"accept":"application/json"},"why":"Looks up a user whose id is a word, not a number."},
+  {"method":"GET","path":"/users/hello%20world","headers":{"accept":"application/json"},"why":"A user id with an encoded space should come back decoded."},
+  {"method":"GET","path":"/users/%E0%A4%A","headers":{"accept":"application/json"},"why":"A broken encoded user id should give a 'bad request' error and go through the app's error logger."},
+  {"method":"GET","path":"/users/%2F","headers":{"accept":"application/json"},"why":"A user id that is an encoded slash."},
+  {"method":"GET","path":"/users/1.json","headers":{"accept":"application/json"},"why":"A user id with a dot and file extension in it."},
+  {"method":"GET","path":"/users/1/","headers":{"accept":"application/json"},"why":"A user link with a slash at the end."},
+  {"method":"GET","path":"/USERS/1","headers":{"accept":"application/json"},"why":"A user link typed in capital letters."},
+  {"method":"GET","path":"/users/1?id=2&a[b]=c","headers":{"accept":"application/json"},"why":"A user link with extra query text, including bracket-style values."},
+  {"method":"GET","path":"/users/","headers":{"accept":"application/json"},"why":"The users link with no id at all."},
+  {"method":"GET","path":"/users/1/extra","headers":{"accept":"application/json"},"why":"A user link with an extra part after the id."},
+  {"method":"HEAD","path":"/users/1","headers":{"accept":"application/json"},"why":"Asks only for the headers of a user lookup."},
+  {"method":"OPTIONS","path":"/users/1","why":"Asks which methods the user link supports."},
+  {"method":"POST","path":"/users/1","headers":{"content-type":"application/json"},"body":{"name":"x"},"why":"Tries to save to a user link that only allows reading."},
+  {"method":"GET","path":"/users/1","headers":{"accept":"application/json","if-none-match":"*"},"why":"A user lookup from a client that says it already has some cached copy."},
+  {"method":"GET","path":"/about?title=Hacked","headers":{"accept":"text/html"},"why":"The about page with a query value that should not change the title."},
+  {"method":"HEAD","path":"/about","headers":{"accept":"text/html"},"why":"Asks only for the headers of the about page."},
+  {"method":"OPTIONS","path":"/","why":"Asks which methods the home page supports."},
+  {"method":"GET","path":"/does-not-exist","headers":{"accept":"text/html"},"why":"A page that does not exist should give the usual not-found reply."},
+  {"method":"POST","path":"/","headers":{"content-type":"application/x-www-form-urlencoded"},"body":"a=1","why":"A form sent to the home page, which only allows reading."},
+  {"method":"HEAD","path":"/status","headers":{"user-agent":"curl/8.7.1"},"why":"A health check that asks only for headers; the status page renders after it has already replied."},
+  {"method":"GET","path":"/","headers":{"accept":"text/html"},"why":"Checks the home page still loads after repeated health checks."}
+]

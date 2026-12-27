@@ -1,0 +1,49 @@
+name: Test
+on:
+  push: { branches: [main], paths: ['cases/**', 'cases.json', 'Dockerfile', '.github/workflows/test.yml'] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: { cases: "${{ steps.read.outputs.cases }}" }
+    steps:
+      - uses: actions/checkout@v7
+      - id: read
+        run: echo "cases=$(jq -c . cases.json)" >> "$GITHUB_OUTPUT"
+  test:
+    needs: list
+    name: ${{ matrix.case.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix: { case: "${{ fromJSON(needs.list.outputs.cases) }}" }
+    env: { CASE: "${{ matrix.case.name }}", BEFORE: "${{ matrix.case.before }}", AFTER: "${{ matrix.case.after }}" }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with: { repository: pantalldev/verbier, ref: 4f5bb91cf5c93b61716b61d82282a6b70835e590, path: tools/verbier }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - name: Build both versions
+        run: for v in "$BEFORE" "$AFTER"; do docker build -q --build-arg CASE="$CASE" --build-arg VERSION="$v" -t "app:$v" . & done; wait; docker image inspect "app:$BEFORE" "app:$AFTER" > /dev/null
+      - name: Trigger the bug directly in each
+        run: |
+          for v in "$BEFORE" "$AFTER"; do
+            id=$(docker run -d -p 127.0.0.1:0:3000 "app:$v"); base="http://$(docker port "$id" 3000 | head -1)"
+            curl -s --retry 20 --retry-all-errors --retry-delay 1 -o /dev/null "$base$(jq -r .health cases/$CASE/verbier.json)"
+            echo "$CASE $v: $(cases/$CASE/confirm.sh "$base")"; docker rm -f "$id" > /dev/null
+          done
+      # Exit code 1 means Verbier would block the release, which is a valid result here.
+      - name: The older release compared with itself
+        run: cd tools/verbier && npm run -s images -- --live "app:$BEFORE" --next "app:$BEFORE" --aimed "../../cases/$CASE/verbier/aimed.json" --against "$BEFORE" --json "$RUNNER_TEMP/itself.json"
+      - name: Ordinary requests
+        if: always()
+        run: cd tools/verbier && { npm run -s images -- --live "app:$BEFORE" --next "app:$AFTER" --against "$BEFORE" --json "$RUNNER_TEMP/ordinary.json" || test -s "$RUNNER_TEMP/ordinary.json"; }
+      - name: With the requests written for this change
+        if: always()
+        run: cd tools/verbier && { npm run -s images -- --live "app:$BEFORE" --next "app:$AFTER" --aimed "../../cases/$CASE/verbier/aimed.json" --against "$BEFORE" --json "$RUNNER_TEMP/aimed.json" || test -s "$RUNNER_TEMP/aimed.json"; }
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: "${{ matrix.case.name }}", path: "${{ runner.temp }}/*.json", if-no-files-found: ignore }

@@ -1,0 +1,174 @@
+[
+ {
+  "method": "GET",
+  "path": "/accounts",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+  },
+  "why": "A visitor opens the account list."
+ },
+ {
+  "method": "GET",
+  "path": "/accounts/a",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+  },
+  "why": "The visitor clicks the first account in the list."
+ },
+ {
+  "method": "GET",
+  "path": "/accounts/b",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+  },
+  "why": "The visitor checks the second account."
+ },
+ {
+  "method": "GET",
+  "path": "/users/42",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+  },
+  "why": "The visitor loads a user profile."
+ },
+ {
+  "method": "GET",
+  "path": "/users/42/accounts",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+  },
+  "why": "The visitor lists the accounts that belong to that user."
+ },
+ {
+  "method": "GET",
+  "path": "/accounts",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "axios/1.7.9"
+  },
+  "why": "A backend client fetches the account list."
+ },
+ {
+  "method": "GET",
+  "path": "/users/7",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "axios/1.7.9"
+  },
+  "why": "The backend client looks up a user."
+ },
+ {
+  "method": "GET",
+  "path": "/users/7/accounts",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "axios/1.7.9"
+  },
+  "why": "The backend client fetches that user's accounts."
+ },
+ {
+  "method": "GET",
+  "path": "/accounts/a",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "axios/1.7.9"
+  },
+  "why": "The backend client gets details for an account it found."
+ },
+ {
+  "method": "GET",
+  "path": "/users/alice",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1"
+  },
+  "why": "A mobile visitor opens a user by username."
+ },
+ {
+  "method": "GET",
+  "path": "/users/alice/accounts",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1"
+  },
+  "why": "The mobile visitor views alice's accounts."
+ },
+ {
+  "method": "GET",
+  "path": "/accounts/a",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1"
+  },
+  "why": "The mobile visitor taps one of alice's accounts."
+ },
+ {
+  "method": "GET",
+  "path": "/accounts",
+  "headers": {
+   "accept": "*/*",
+   "user-agent": "curl/8.7.1"
+  },
+  "why": "A developer checks the account list with curl."
+ },
+ {
+  "method": "GET",
+  "path": "/accounts/b",
+  "headers": {
+   "accept": "*/*",
+   "user-agent": "curl/8.7.1"
+  },
+  "why": "The developer looks at one account."
+ },
+ {
+  "method": "GET",
+  "path": "/users/1",
+  "headers": {
+   "accept": "*/*",
+   "user-agent": "curl/8.7.1"
+  },
+  "why": "The developer fetches the first user."
+ },
+ {
+  "method": "GET",
+  "path": "/users/1/accounts",
+  "headers": {
+   "accept": "*/*",
+   "user-agent": "curl/8.7.1"
+  },
+  "why": "The developer fetches the first user's accounts."
+ },
+ {
+  "method": "GET",
+  "path": "/accounts",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+   "if-none-match": "W/\"2c-abc123\""
+  },
+  "why": "The browser reloads the account list."
+ },
+ {
+  "method": "GET",
+  "path": "/users/99/accounts",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "axios/1.7.9"
+  },
+  "why": "The backend client syncs accounts for another user."
+ },
+ {
+  "method": "GET",
+  "path": "/accounts/a",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0"
+  },
+  "why": "A Firefox visitor opens an account they had bookmarked."
+ }
+]

@@ -1,0 +1,164 @@
+[
+ {
+  "method": "GET",
+  "path": "/",
+  "headers": {
+   "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+   "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+   "accept-language": "en-US,en;q=0.9"
+  },
+  "why": "A visitor's browser loads the home page."
+ },
+ {
+  "method": "GET",
+  "path": "/favicon.ico",
+  "headers": {
+   "accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+   "referer": "http://localhost:3000/"
+  },
+  "why": "The browser automatically asks for a favicon after loading the page."
+ },
+ {
+  "method": "GET",
+  "path": "/status",
+  "headers": {
+   "user-agent": "kube-probe/1.29",
+   "accept": "*/*"
+  },
+  "why": "A health probe checks that the service is up."
+ },
+ {
+  "method": "GET",
+  "path": "/about",
+  "headers": {
+   "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+   "referer": "http://localhost:3000/",
+   "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+  },
+  "why": "The visitor goes on to the About page."
+ },
+ {
+  "method": "GET",
+  "path": "/users/1",
+  "headers": {
+   "accept": "application/json"
+  },
+  "why": "A client app fetches a user record by id."
+ },
+ {
+  "method": "GET",
+  "path": "/",
+  "headers": {
+   "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+   "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1"
+  },
+  "why": "A mobile visitor opens the home page."
+ },
+ {
+  "method": "GET",
+  "path": "/status",
+  "headers": {
+   "user-agent": "UptimeRobot/2.0",
+   "accept": "*/*"
+  },
+  "why": "An external uptime monitor pings the status endpoint."
+ },
+ {
+  "method": "GET",
+  "path": "/users/42",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "axios/1.7.7"
+  },
+  "why": "A backend client looks up another user."
+ },
+ {
+  "method": "GET",
+  "path": "/about",
+  "headers": {
+   "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0"
+  },
+  "why": "A Firefox visitor goes straight to the About page."
+ },
+ {
+  "method": "GET",
+  "path": "/robots.txt",
+  "headers": {
+   "user-agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
+  },
+  "why": "A search crawler checks the crawl rules."
+ },
+ {
+  "method": "GET",
+  "path": "/",
+  "headers": {
+   "user-agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+   "accept": "text/html"
+  },
+  "why": "The crawler indexes the home page."
+ },
+ {
+  "method": "GET",
+  "path": "/about",
+  "headers": {
+   "user-agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+   "accept": "text/html"
+  },
+  "why": "The crawler indexes the About page."
+ },
+ {
+  "method": "GET",
+  "path": "/users/7",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+  },
+  "why": "A front-end script loads a user's data."
+ },
+ {
+  "method": "HEAD",
+  "path": "/",
+  "headers": {
+   "user-agent": "curl/8.7.1"
+  },
+  "why": "An operator checks with curl that the site responds."
+ },
+ {
+  "method": "GET",
+  "path": "/users/1",
+  "headers": {
+   "accept": "application/json",
+   "if-none-match": "W/\"8-abc123\""
+  },
+  "why": "A client asks for user 1 again and sends its cached ETag."
+ },
+ {
+  "method": "GET",
+  "path": "/",
+  "headers": {
+   "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+   "referer": "http://localhost:3000/about"
+  },
+  "why": "A visitor goes back from About to the home page."
+ },
+ {
+  "method": "GET",
+  "path": "/users/1001",
+  "headers": {
+   "accept": "application/json",
+   "user-agent": "python-requests/2.32.3"
+  },
+  "why": "A script fetches a user by a larger numeric id."
+ },
+ {
+  "method": "GET",
+  "path": "/about",
+  "headers": {
+   "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+   "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1",
+   "referer": "http://localhost:3000/"
+  },
+  "why": "The mobile visitor opens the About page."
+ }
+]

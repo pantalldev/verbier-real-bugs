@@ -59,6 +59,12 @@ These rules were published after the new instructions were fixed, and before any
 - Both versions of the review read every change once: the first version (`9e0d3d0`) and the new one.
 - The first run of each counts.
 
+### Result: stopped early
+
+The second set was stopped to save Claude usage. The new version reviewed only 2 of the 20 changes, so **it has no score**. Those two answers are saved in `results/second-set/new-version/`.
+
+The first version reviewed all 20, and **found 2 of 10 bugs** (Joplin, rated serious, and Novu, rated minor). It came close on 3 (Excalidraw, Jellyfin and Misskey) and missed 4 (Trigger.dev, Insomnia, PostHog and Logto). Its answer on Rocket.Chat couldn't be read, which counts as a miss. It raised no serious finding on the 10 ordinary changes. Its answers are in `results/second-set/first-version/`.
+
 ## What this can't show
 
 Claude may have seen some of these projects, and even the fixes, while it was trained. Newest first makes that less likely, and doesn't rule it out. Ten bugs are also few: the true rate could be quite different from the one measured.

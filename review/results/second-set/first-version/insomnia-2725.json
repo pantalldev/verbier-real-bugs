@@ -1,0 +1,30 @@
+{
+ "key": "insomnia-2725",
+ "kind": "bug",
+ "seconds": 22,
+ "findings": [
+  {
+   "key": "review:5c198e00a7a4b6e3",
+   "area": "completeness",
+   "serious": false,
+   "title": "Links in many XML responses still open with broken addresses",
+   "harm": "Many XML responses don't begin with an XML declaration line. For those (for example ones labeled \"application/xml; charset=utf-8\" or \"text/xml\"), clicking a link with several query parameters still opens a wrong address containing \"&amp;\". The fix the author describes therefore only works for some XML responses.",
+   "fix": "In the link click handler, decode when the content type includes 'xml' (e.g. `mode.includes('xml')` after removing parameters) instead of requiring an exact match with 'application/xml'.",
+   "file": "packages/insomnia-app/app/ui/components/viewers/response-viewer.tsx",
+   "line": 235,
+   "code": "if (mode === 'application/xml') {",
+   "proof": "read"
+  }
+ ],
+ "looked": {
+  "security": "Checked the link-opening path. Decoded links still go through the existing check that only opens web (http/https) addresses, so there's no new way to launch other programs or files.",
+  "privacy": "Nothing new is logged or sent anywhere. Links only open when the user clicks them, same as before.",
+  "data": "This only changes how a response is displayed and how clicked links open. Nothing is saved or changed.",
+  "reliability": "The method is wired up correctly when the link is clicked. Text-decoding failures still fall back to plain text as before. The old if/else chain was split into separate checks with the same branches and order.",
+  "speed": "The response body is now decoded twice per screen update and once more on every link click. That's a small fixed extra cost per action, not something that grows with more users.",
+  "completeness": "The fix only applies when the response text starts with an XML declaration line. XML responses identified only by their content type don't get the fix."
+ },
+ "answers": [
+  "{\"looked\": {\"security\": \"Checked the link-opening path. Decoded links still go through the existing check that only opens web (http/https) addresses, so there's no new way to launch other programs or files.\", \"privacy\": \"Nothing new is logged or sent anywhere. Links only open when the user clicks them, same as before.\", \"data\": \"This only changes how a response is displayed and how clicked links open. Nothing is saved or changed.\", \"reliability\": \"The method is wired up correctly when the link is clicked. Text-decoding failures still fall back to plain text as before. The old if/else chain was split into separate checks with the same branches and order.\", \"speed\": \"The response body is now decoded twice per screen update and once more on every link click. That's a small fixed extra cost per action, not something that grows with more users.\", \"completeness\": \"The fix only applies when the response text starts with an XML declaration line. XML responses identified only by their content type don't get the fix.\"}, \"findings\": [{\"area\": \"completeness\", \"serious\": false, \"title\": \"Links in many XML responses still open with broken addresses\", \"harm\": \"Many XML responses don't begin with an XML declaration line. For those (for example ones labeled \\\"application/xml; charset=utf-8\\\" or \\\"text/xml\\\"), clicking a link with several query parameters still opens a wrong address containing \\\"&amp;\\\". The fix the author describes therefore only works for some XML responses.\", \"fix\": \"In the link click handler, decode when the content type includes 'xml' (e.g. `mode.includes('xml')` after removing parameters) instead of requiring an exact match with 'application/xml'.\", \"file\": \"packages/insomnia-app/app/ui/components/viewers/response-viewer.tsx\", \"code\": \"    if (mode === 'application/xml') {\"}]}"
+ ]
+}

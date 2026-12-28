@@ -1,0 +1,30 @@
+{
+ "key": "misskey-8534",
+ "kind": "bug",
+ "seconds": 32,
+ "findings": [
+  {
+   "key": "review:d1c8e0ec91b3d890",
+   "area": "reliability",
+   "serious": true,
+   "title": "People can no longer react to private or followers-only posts",
+   "harm": "Every reaction to a direct-message-style post is now refused, even from the author or the people it was sent to. Reactions to followers-only posts from real followers will be wrongly refused or fail with a server error. This affects local users in the app and reactions coming from other servers.",
+   "fix": "Pass the user's ID instead of the user object: `Notes.isVisibleForMe(note, user.id)` in reaction/create.ts and `Notes.isVisibleForMe(renote, actor.id)` in announce/note.ts. The type error went unnoticed because the build ignores tsc failures, so also add an endpoint error for the new error ID.",
+   "file": "packages/backend/src/services/note/reaction/create.ts",
+   "line": 31,
+   "code": "if (!await Notes.isVisibleForMe(note, user)) {",
+   "proof": "read"
+  }
+ ],
+ "looked": {
+  "security": "I checked the new visibility checks for renotes and reactions. They pass a whole user record where the check expects only the user's ID, so they reject people who are allowed and do not compare users correctly. The undo-renote owner check is correct.",
+  "privacy": "No new personal data is shown, logged or sent; the change only adds rejections.",
+  "data": "The undo-renote check now limits matches to the actor's own renotes, so it can no longer touch someone else's renote. There are no database changes.",
+  "reliability": "Because the user record is passed instead of the ID, the check gives wrong answers. Valid reactions to private and followers-only posts now fail with an unexpected server error instead of a clear message.",
+  "speed": "At most one extra follow lookup is added per reaction or incoming renote, which is negligible.",
+  "completeness": "The intended checks are in place, but because of the wrong argument they don't do what the description says. They block legitimate users instead of correctly separating allowed from disallowed ones."
+ },
+ "answers": [
+  "```json\n{\"looked\": {\"security\": \"I checked the new visibility checks for renotes and reactions. They pass a whole user record where the check expects only the user's ID, so they reject people who are allowed and do not compare users correctly. The undo-renote owner check is correct.\", \"privacy\": \"No new personal data is shown, logged or sent; the change only adds rejections.\", \"data\": \"The undo-renote check now limits matches to the actor's own renotes, so it can no longer touch someone else's renote. There are no database changes.\", \"reliability\": \"Because the user record is passed instead of the ID, the check gives wrong answers. Valid reactions to private and followers-only posts now fail with an unexpected server error instead of a clear message.\", \"speed\": \"At most one extra follow lookup is added per reaction or incoming renote, which is negligible.\", \"completeness\": \"The intended checks are in place, but because of the wrong argument they don't do what the description says. They block legitimate users instead of correctly separating allowed from disallowed ones.\"},\n \"findings\": [{\"area\": \"reliability\", \"serious\": true, \"title\": \"People can no longer react to private or followers-only posts\", \"harm\": \"Every reaction to a direct-message-style post is now refused, even from the author or the people it was sent to. Reactions to followers-only posts from real followers will be wrongly refused or fail with a server error. This affects local users in the app and reactions coming from other servers.\", \"fix\": \"Pass the user's ID instead of the user object: `Notes.isVisibleForMe(note, user.id)` in reaction/create.ts and `Notes.isVisibleForMe(renote, actor.id)` in announce/note.ts. The type error went unnoticed because the build ignores tsc failures, so also add an endpoint error for the new error ID.\", \"file\": \"packages/backend/src/services/note/reaction/create.ts\", \"code\": \"\\tif (!await Notes.isVisibleForMe(note, user)) {\"}]}\n```"
+ ]
+}

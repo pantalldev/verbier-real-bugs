@@ -1,0 +1,17 @@
+{
+ "key": "trigger.dev-4551",
+ "kind": "bug",
+ "seconds": 47,
+ "findings": [],
+ "looked": {
+  "security": "The change only moves files between build steps inside the image. It adds no new inputs, commands built from user values, secrets or packages, and nothing new is exposed.",
+  "privacy": "No new logging, output or data sent anywhere. The final image holds the same files as before, just split into two layers.",
+  "data": "Final contents of the app folder match the old single copy: dependencies come from the build step and code from the same step with dependencies removed. Nothing is lost or overwritten, and there is no database involved.",
+  "reliability": "Checked that the new permission-fix and delete step runs as the same user who created every file in the dependency folder. Setup commands can't switch users, the added mkdir keeps an empty dependency folder from breaking the copy, and the cleanup only touches a throwaway step, so the final image's p",
+  "speed": "Dependencies and code are no longer stored twice, and builds already pin file timestamps, so unchanged dependencies can produce an identical, reusable layer. The extra cleanup step is a one-time cost per build and doesn't grow with traffic.",
+  "completeness": "Both image templates (Node and Bun) are changed the same way, and they are the only places the final image copies the app folder. The change does what the author describes."
+ },
+ "answers": [
+  "{\"looked\": {\"security\": \"The change only moves files between build steps inside the image. It adds no new inputs, commands built from user values, secrets or packages, and nothing new is exposed.\", \"privacy\": \"No new logging, output or data sent anywhere. The final image holds the same files as before, just split into two layers.\", \"data\": \"Final contents of the app folder match the old single copy: dependencies come from the build step and code from the same step with dependencies removed. Nothing is lost or overwritten, and there is no database involved.\", \"reliability\": \"Checked that the new permission-fix and delete step runs as the same user who created every file in the dependency folder. Setup commands can't switch users, the added mkdir keeps an empty dependency folder from breaking the copy, and the cleanup only touches a throwaway step, so the final image's permissions don't change.\", \"speed\": \"Dependencies and code are no longer stored twice, and builds already pin file timestamps, so unchanged dependencies can produce an identical, reusable layer. The extra cleanup step is a one-time cost per build and doesn't grow with traffic.\", \"completeness\": \"Both image templates (Node and Bun) are changed the same way, and they are the only places the final image copies the app folder. The change does what the author describes.\"}, \"findings\": []}"
+ ]
+}

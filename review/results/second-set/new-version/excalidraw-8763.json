@@ -1,0 +1,32 @@
+{
+ "key": "excalidraw-8763",
+ "kind": "bug",
+ "seconds": 59,
+ "findings": [
+  {
+   "key": "review:b076994d544ebb90",
+   "area": "speed",
+   "serious": false,
+   "title": "Dragging shapes now redraws the screen twice per movement",
+   "harm": "Every time someone drags shapes, each tiny mouse movement now makes the app redraw the screen at least twice instead of once. Large drawings and slower devices will feel more sluggish, which is the opposite of what the change promises.",
+   "fix": "Call setState({ snapLines }) only when the new snap lines differ from this.state.snapLines (for example, skip it when both are empty or have the same contents), and drop the flushSync so the update joins the frame's single batched render.",
+   "file": "packages/excalidraw/components/App.tsx",
+   "line": 8098,
+   "code": "this.setState({ snapLines });",
+   "proof": "read"
+  }
+ ],
+ "looked": {
+  "security": "This only changes when the drawing screen redraws while you drag shapes. It handles no new input, adds no packages and contains no secrets, so I found nothing.",
+  "privacy": "No information is logged, shown or sent anywhere new. Nothing found.",
+  "data": "Moving shapes still works the same way. The redraw happens before the shapes move, but the screen is corrected in the same step and nothing is saved in between, so no drawing data is lost or damaged.",
+  "reliability": "The drag code runs from a normal browser event once per screen frame, not during a screen update, so forcing an immediate redraw there doesn't crash or warn. The new check that skips the frame highlight when nothing changed is correct.",
+  "speed": "Because of the new snap-line change, every frame of every drag now redraws the screen at least twice instead of once. This is a slowdown, the opposite of the stated goal.",
+  "completeness": "The frame highlight change does what the description says. The snap-line change has no 'only if different' check, so it doesn't reduce updates: it adds a forced extra one."
+ },
+ "answers": [
+  "{\"looked\": {\"security\": \"This only changes when the drawing screen redraws while you drag shapes. It handles no new input, adds no packages and contains no secrets, so I found nothing.\", \"privacy\": \"No information is logged, shown or sent anywhere new. Nothing found.\", \"data\": \"Moving shapes still works the same way. The redraw happens before the shapes move, but the screen is corrected in the same step and nothing is saved in between, so no drawing data is lost or damaged.\", \"reliability\": \"The drag code runs from a normal browser event once per screen frame, not during a screen update, so forcing an immediate redraw there doesn't crash or warn. The new check that skips the frame highlight when nothing changed is correct.\", \"speed\": \"Because of the new snap-line change, every frame of every drag now redraws the screen at least twice instead of once. This is a slowdown, the opposite of the stated goal.\", \"completeness\": \"The frame highlight change does what the description says. The snap-line change has no 'only if different' check, so it doesn't reduce updates: it adds a forced extra one.\"}, \"findings\": [{\"area\": \"speed\", \"serious\": false, \"title\": \"Dragging shapes now redraws the screen twice per movement\", \"harm\": \"Every time someone drags shapes, each tiny mouse movement now makes the app redraw the screen at least twice instead of once. Large drawings and slower devices will feel more sluggish, which is the opposite of what the change promises.\", \"fix\": \"Call setState({ snapLines }) only when the new snap lines differ from this.state.snapLines (for example, skip it when both are empty or have the same contents), and drop the flushSync so the update joins the frame's single batched render.\", \"file\": \"packages/excalidraw/components/App.tsx\", \"code\": \"            this.setState({ snapLines });\"}]}",
+  "```json\n{\"looked\": {\"security\": \"This change only touches how the drawing screen updates while you drag shapes. It handles no input from outside, no sign-in and no network, so I found nothing.\", \"privacy\": \"No personal or stored data is read, logged or sent by these lines, so I found nothing.\", \"data\": \"Neither value is saved to disk or exported. The frame highlight is still cleared when the mouse is released, and the check that decides whether a shape lands in a frame still reads the same value, so I found nothing.\", \"reliability\": \"The drag handler is driven by the browser's mouse events, not by React's own update cycle, so the forced updates run safely. Skipping the update when the highlighted frame hasn't changed works correctly when the frame is null or missing.\", \"speed\": \"Every drag step used to produce one combined screen update. The new forced update for the alignment guides now adds a second full update on every drag step.\", \"completeness\": \"When the highlighted frame changes or is cleared, the screen still updates as before. I found no ordinary situation where the highlight or guides stop showing.\"},\n \"findings\": [{\"area\": \"speed\", \"serious\": false, \"title\": \"Dragging shapes now redraws the whole editor twice per mouse move\", \"harm\": \"Each small mouse movement while dragging shapes now makes the editor do twice the redrawing work it did before. On large drawings or slower computers, dragging may feel laggier or more jerky.\", \"fix\": \"Don't wrap the snapLines update in flushSync. Merge snapLines into the later setState with selectedElementsAreBeingDragged, so the drag step stays one batched render, and only set it when the lines actually changed.\", \"file\": \"packages/excalidraw/components/App.tsx\", \"code\": \"            this.setState({ snapLines });\"}]}\n```",
+  "{\"checked\": [{\"n\": 1, \"holds\": true, \"serious\": false, \"why\": \"The drag handler (line 7749) already runs once per animation frame inside a batched-update wrapper, so before the change all the state updates in one drag step were combined into a single redraw; the new `flushSync` around `setState({ snapLines })` (line 8097), whose value is a fresh array every step, forces an extra redraw before the later `setState` calls at 8113/8124 trigger a second one, so it really does redraw twice per step, but that only makes dragging somewhat slower and breaks nothing.\"}]}"
+ ]
+}

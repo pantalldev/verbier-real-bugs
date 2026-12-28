@@ -1,0 +1,17 @@
+{
+ "key": "logto-8500",
+ "kind": "ordinary",
+ "seconds": 24,
+ "findings": [],
+ "looked": {
+  "security": "Checked that the new section only calls the existing admin-only grant endpoints. The server checks that each grant belongs to the user in the address, so the change adds no new way to reach data.",
+  "privacy": "The panel shows app names, app IDs and when access was first granted, only to console admins who can already see this user's details and sessions. Nothing is logged or sent anywhere else.",
+  "data": "Revoking deletes each of the app's grants one request at a time. Each grant sits in a separate sign-in session, so the parallel requests don't overwrite each other's session changes. Nothing changes in the database structure.",
+  "reliability": "Failed revokes aren't silently lost: the console's request helper shows an error popup for each failed request, and the list reloads afterward, so an app whose access wasn't fully removed stays visible.",
+  "speed": "It loads the list with one request per page view and sends one delete request per grant of the chosen app, which stays small.",
+  "completeness": "It matches the description: grants are grouped by app, the earliest grant time is shown, revoke removes all of an app's grants and then refreshes the list. Like the server routes, it only appears when development features are turned on."
+ },
+ "answers": [
+  "{\"looked\": {\"security\": \"Checked that the new section only calls the existing admin-only grant endpoints. The server checks that each grant belongs to the user in the address, so the change adds no new way to reach data.\", \"privacy\": \"The panel shows app names, app IDs and when access was first granted, only to console admins who can already see this user's details and sessions. Nothing is logged or sent anywhere else.\", \"data\": \"Revoking deletes each of the app's grants one request at a time. Each grant sits in a separate sign-in session, so the parallel requests don't overwrite each other's session changes. Nothing changes in the database structure.\", \"reliability\": \"Failed revokes aren't silently lost: the console's request helper shows an error popup for each failed request, and the list reloads afterward, so an app whose access wasn't fully removed stays visible.\", \"speed\": \"It loads the list with one request per page view and sends one delete request per grant of the chosen app, which stays small.\", \"completeness\": \"It matches the description: grants are grouped by app, the earliest grant time is shown, revoke removes all of an app's grants and then refreshes the list. Like the server routes, it only appears when development features are turned on.\"}, \"findings\": []}"
+ ]
+}

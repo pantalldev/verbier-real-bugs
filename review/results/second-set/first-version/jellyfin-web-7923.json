@@ -1,0 +1,17 @@
+{
+ "key": "jellyfin-web-7923",
+ "kind": "ordinary",
+ "seconds": 24,
+ "findings": [],
+ "looked": {
+  "security": "The change only reads the scheduled task list, which this admin-only dashboard page already has access to. It adds no new input paths, secrets or packages, so nothing is exposed.",
+  "privacy": "The warning shows only scheduled task names to the administrator who is already on this page. Nothing new is logged or sent anywhere.",
+  "data": "The backup still runs only through the same create call, and only after the admin confirms. Cancelling just closes the dialog, so nothing is saved twice or left half done.",
+  "reliability": "The loading behaviour and live task updates (instant updates plus a slower fallback check) work the same way as on the other dashboard pages that already use them. If loading the task list fails, the page still works and simply shows no warning.",
+  "speed": "While the page is open it subscribes to live task updates, the same way the Tasks, Libraries and Live TV pages already do. That work does not grow with library size or number of visitors.",
+  "completeness": "The warning appears for any running scheduled task, not only scans, which matches the text the change adds. It covers the only place in the web app where a backup can be started."
+ },
+ "answers": [
+  "{\"looked\": {\"security\": \"The change only reads the scheduled task list, which this admin-only dashboard page already has access to. It adds no new input paths, secrets or packages, so nothing is exposed.\", \"privacy\": \"The warning shows only scheduled task names to the administrator who is already on this page. Nothing new is logged or sent anywhere.\", \"data\": \"The backup still runs only through the same create call, and only after the admin confirms. Cancelling just closes the dialog, so nothing is saved twice or left half done.\", \"reliability\": \"The loading behaviour and live task updates (instant updates plus a slower fallback check) work the same way as on the other dashboard pages that already use them. If loading the task list fails, the page still works and simply shows no warning.\", \"speed\": \"While the page is open it subscribes to live task updates, the same way the Tasks, Libraries and Live TV pages already do. That work does not grow with library size or number of visitors.\", \"completeness\": \"The warning appears for any running scheduled task, not only scans, which matches the text the change adds. It covers the only place in the web app where a backup can be started.\"}, \"findings\": []}"
+ ]
+}

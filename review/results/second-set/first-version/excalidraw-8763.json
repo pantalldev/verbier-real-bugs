@@ -1,0 +1,30 @@
+{
+ "key": "excalidraw-8763",
+ "kind": "bug",
+ "seconds": 29,
+ "findings": [
+  {
+   "key": "review:b076994d544ebb90",
+   "area": "speed",
+   "serious": false,
+   "title": "Dragging shapes now redraws the whole app twice per mouse move",
+   "harm": "While someone drags shapes, the app now does an extra full screen refresh on every mouse movement, even when there are no alignment guides to show. On large drawings or slow devices, dragging can feel slower or choppier than before, which is the opposite of what the change says it does.",
+   "fix": "Skip the forced synchronous update unless the snap lines actually changed (for example, both empty or the same content), or drop the flushSync and let it batch with the setState that follows, as before.",
+   "file": "packages/excalidraw/components/App.tsx",
+   "line": 8098,
+   "code": "this.setState({ snapLines });",
+   "proof": "read"
+  }
+ ],
+ "looked": {
+  "security": "The change only affects how the screen refreshes while you drag shapes in the browser. No input, access check, secret or new package is involved, so nothing to report.",
+  "privacy": "No information is logged, shown or sent anywhere new; nothing found.",
+  "data": "The drag still moves the shapes the same way. Only the timing of two screen-refresh steps changes, so nothing saved can be lost or overwritten.",
+  "reliability": "Forcing an immediate screen refresh inside this already-throttled drag handler is allowed by React and is used elsewhere in the file. The only side effect is that the alignment guides can show for the new spot one frame before the shapes get there, which is cosmetic.",
+  "speed": "On every mouse movement during a drag, the alignment-guide update now forces its own full screen refresh, even though the guides list is always new and often empty, and even when snapping is off. That adds a second refresh per movement on top of the one that follows.",
+  "completeness": "The highlighted-frame update now only refreshes when something actually changed, as claimed. The alignment-guide update got no such check, so the 'optimize snapLines' part of the claim is not delivered."
+ },
+ "answers": [
+  "```json\n{\"looked\": {\"security\": \"The change only affects how the screen refreshes while you drag shapes in the browser. No input, access check, secret or new package is involved, so nothing to report.\", \"privacy\": \"No information is logged, shown or sent anywhere new; nothing found.\", \"data\": \"The drag still moves the shapes the same way. Only the timing of two screen-refresh steps changes, so nothing saved can be lost or overwritten.\", \"reliability\": \"Forcing an immediate screen refresh inside this already-throttled drag handler is allowed by React and is used elsewhere in the file. The only side effect is that the alignment guides can show for the new spot one frame before the shapes get there, which is cosmetic.\", \"speed\": \"On every mouse movement during a drag, the alignment-guide update now forces its own full screen refresh, even though the guides list is always new and often empty, and even when snapping is off. That adds a second refresh per movement on top of the one that follows.\", \"completeness\": \"The highlighted-frame update now only refreshes when something actually changed, as claimed. The alignment-guide update got no such check, so the 'optimize snapLines' part of the claim is not delivered.\"},\n \"findings\": [{\"area\": \"speed\", \"serious\": false, \"title\": \"Dragging shapes now redraws the whole app twice per mouse move\", \"harm\": \"While someone drags shapes, the app now does an extra full screen refresh on every mouse movement, even when there are no alignment guides to show. On large drawings or slow devices, dragging can feel slower or choppier than before, which is the opposite of what the change says it does.\", \"fix\": \"Skip the forced synchronous update unless the snap lines actually changed (for example, both empty or the same content), or drop the flushSync and let it batch with the setState that follows, as before.\", \"file\": \"packages/excalidraw/components/App.tsx\", \"code\": \"            this.setState({ snapLines });\"}]}\n```"
+ ]
+}

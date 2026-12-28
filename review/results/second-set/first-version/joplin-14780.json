@@ -1,0 +1,30 @@
+{
+ "key": "joplin-14780",
+ "kind": "ordinary",
+ "seconds": 32,
+ "findings": [
+  {
+   "key": "review:f8e8ecb8b971175f",
+   "area": "reliability",
+   "serious": false,
+   "title": "Note list can crash if a saved column isn't recognised",
+   "harm": "If the locally saved column list holds a column this version doesn't know, the header crashes instead of showing the column's raw name. That can happen after going back from a newer or pre-release version that added a column. The note list header, and possibly the main window, would stop rendering for that user until the setting is reset.",
+   "fix": "Keep the fallback in getColumnTitle (e.g. `const fn = titles[name]; return fn ? fn() : name;`), or drop unknown column names in validateColumns.",
+   "file": "packages/app-desktop/gui/NoteListHeader/utils/getColumnTitle.ts",
+   "line": 20,
+   "code": "return titles[name]();",
+   "proof": "read"
+  }
+ ],
+ "looked": {
+  "security": "This only changes header labels and icons. No user input reaches a page, query, command or file path, and no packages were added.",
+  "privacy": "Nothing new is shown, logged or sent. The labels are fixed, translated column names.",
+  "data": "The change doesn't write any settings or notes. It only reads the saved column list to draw the header.",
+  "reliability": "The title lookup used to fall back to the raw column name for unknown columns. It now crashes instead, and the saved column list is never checked for unknown names.",
+  "speed": "The work per header column is constant, so nothing grows with the number of notes.",
+  "completeness": "Both columns get icons, tooltips and screen-reader labels, and the right-click menu shows full names. The checkbox column is labelled 'Checkbox completion', not 'Progress' as described, and the getColumnTitle.test.ts the description mentions doesn't exist. Neither causes harm."
+ },
+ "answers": [
+  "{\"looked\": {\"security\": \"This only changes header labels and icons. No user input reaches a page, query, command or file path, and no packages were added.\", \"privacy\": \"Nothing new is shown, logged or sent. The labels are fixed, translated column names.\", \"data\": \"The change doesn't write any settings or notes. It only reads the saved column list to draw the header.\", \"reliability\": \"The title lookup used to fall back to the raw column name for unknown columns. It now crashes instead, and the saved column list is never checked for unknown names.\", \"speed\": \"The work per header column is constant, so nothing grows with the number of notes.\", \"completeness\": \"Both columns get icons, tooltips and screen-reader labels, and the right-click menu shows full names. The checkbox column is labelled 'Checkbox completion', not 'Progress' as described, and the getColumnTitle.test.ts the description mentions doesn't exist. Neither causes harm.\"}, \"findings\": [{\"area\": \"reliability\", \"serious\": false, \"title\": \"Note list can crash if a saved column isn't recognised\", \"harm\": \"If the locally saved column list holds a column this version doesn't know, the header crashes instead of showing the column's raw name. That can happen after going back from a newer or pre-release version that added a column. The note list header, and possibly the main window, would stop rendering for that user until the setting is reset.\", \"fix\": \"Keep the fallback in getColumnTitle (e.g. `const fn = titles[name]; return fn ? fn() : name;`), or drop unknown column names in validateColumns.\", \"file\": \"packages/app-desktop/gui/NoteListHeader/utils/getColumnTitle.ts\", \"code\": \"\\treturn titles[name]();\"}]}"
+ ]
+}

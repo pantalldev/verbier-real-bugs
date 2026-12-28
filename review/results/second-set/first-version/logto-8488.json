@@ -1,0 +1,17 @@
+{
+ "key": "logto-8488",
+ "kind": "bug",
+ "seconds": 20,
+ "findings": [],
+ "looked": {
+  "security": "I checked who can use the new delete action. It is behind the existing admin login and only appears when dev features are on. The grant's owner is checked against the user in the address, and the user and grant IDs go into the database only as safe query values. No problems found.",
+  "privacy": "The delete action sends back nothing (an empty success reply or an error code), and nothing new is logged. No problems found.",
+  "data": "I checked the revoke steps: they remove every type of token tied to the grant, then remove only the matching sign-in entry from the user's session. Other apps' entries in the same session are kept. This matches what the sign-in library does when a user signs out of one app. No problems found.",
+  "reliability": "I checked the error handling. Expected errors pass through, and unexpected ones become the new error codes. An expired grant is still found because the lookup doesn't drop expired records. If the token cleanup fails, the session step doesn't run, which is the safe order. No problems found.",
+  "speed": "Finding the session uses one query, limited to the user's active sessions and stopping at the first match. This is the same kind of lookup the app already does for sessions. No problems found.",
+  "completeness": "The delete action, the owner check, the success reply for already-expired grants, the full token cleanup and the session cleanup are all present. The existing revoke-by-session action now also clears the two extra token types. No problems found."
+ },
+ "answers": [
+  "```json\n{\"looked\": {\"security\": \"I checked who can use the new delete action. It is behind the existing admin login and only appears when dev features are on. The grant's owner is checked against the user in the address, and the user and grant IDs go into the database only as safe query values. No problems found.\", \"privacy\": \"The delete action sends back nothing (an empty success reply or an error code), and nothing new is logged. No problems found.\", \"data\": \"I checked the revoke steps: they remove every type of token tied to the grant, then remove only the matching sign-in entry from the user's session. Other apps' entries in the same session are kept. This matches what the sign-in library does when a user signs out of one app. No problems found.\", \"reliability\": \"I checked the error handling. Expected errors pass through, and unexpected ones become the new error codes. An expired grant is still found because the lookup doesn't drop expired records. If the token cleanup fails, the session step doesn't run, which is the safe order. No problems found.\", \"speed\": \"Finding the session uses one query, limited to the user's active sessions and stopping at the first match. This is the same kind of lookup the app already does for sessions. No problems found.\", \"completeness\": \"The delete action, the owner check, the success reply for already-expired grants, the full token cleanup and the session cleanup are all present. The existing revoke-by-session action now also clears the two extra token types. No problems found.\"},\n \"findings\": []}\n```"
+ ]
+}

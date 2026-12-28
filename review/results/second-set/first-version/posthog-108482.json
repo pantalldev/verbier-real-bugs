@@ -1,0 +1,30 @@
+{
+ "key": "posthog-108482",
+ "kind": "bug",
+ "seconds": 29,
+ "findings": [
+  {
+   "key": "review:b3a9927ab80b3ae9",
+   "area": "completeness",
+   "serious": false,
+   "title": "Attention tile can overstate how many problems are syncs",
+   "harm": "On a project with webhook tables, the 'Needs attention' tile can say something like '8 of them syncs' when the list below shows only 3 sync problems. A reader deciding what to fix gets a count that doesn't match the list.",
+   "fix": "Apply the same `sync_type !== 'webhook'` filter in `failingSyncCount`, or derive it from `issuesBySeverity`, so the tile's note and the list count the same rows.",
+   "file": "products/warehouse_sources/frontend/scenes/PipelineOverviewScene/pipelineOverviewSceneLogic.ts",
+   "line": 283,
+   "code": "(healthIssues?.results ?? []).filter((issue) => issue.type === 'external_data_sync').length,",
+   "proof": "read"
+  }
+ ],
+ "looked": {
+  "security": "The new `kind` value is checked against a fixed list and passed to the database as a bound value. The existing permission filters on sources, schemas and views are untouched. No new exposure.",
+  "privacy": "The only new field is a table's sync method (for example 'webhook'), returned to people who can already see that table's health. Nothing new is logged or sent elsewhere.",
+  "data": "Everything changed is read-only: reports, listings and page display. No saved data or database structure is touched.",
+  "reliability": "The order of the database query's inputs matches the order they are used, so the filter works. The chart now waits for the destination list before it loads, and changing the time window still reloads it. No hidden errors or repeated work found.",
+  "speed": "The chart now makes one request per destination instead of one overall. Destinations are few, so this stays small. The run filter cuts the amount of data fetched.",
+  "completeness": "All five described fixes are present. One gap: webhook tables leave the 'Needs attention' list but are still counted in the tile's 'N of them syncs' note, so the two can disagree."
+ },
+ "answers": [
+  "```json\n{\"looked\": {\"security\": \"The new `kind` value is checked against a fixed list and passed to the database as a bound value. The existing permission filters on sources, schemas and views are untouched. No new exposure.\", \"privacy\": \"The only new field is a table's sync method (for example 'webhook'), returned to people who can already see that table's health. Nothing new is logged or sent elsewhere.\", \"data\": \"Everything changed is read-only: reports, listings and page display. No saved data or database structure is touched.\", \"reliability\": \"The order of the database query's inputs matches the order they are used, so the filter works. The chart now waits for the destination list before it loads, and changing the time window still reloads it. No hidden errors or repeated work found.\", \"speed\": \"The chart now makes one request per destination instead of one overall. Destinations are few, so this stays small. The run filter cuts the amount of data fetched.\", \"completeness\": \"All five described fixes are present. One gap: webhook tables leave the 'Needs attention' list but are still counted in the tile's 'N of them syncs' note, so the two can disagree.\"},\n \"findings\": [{\"area\": \"completeness\", \"serious\": false, \"title\": \"Attention tile can overstate how many problems are syncs\", \"harm\": \"On a project with webhook tables, the 'Needs attention' tile can say something like '8 of them syncs' when the list below shows only 3 sync problems. A reader deciding what to fix gets a count that doesn't match the list.\", \"fix\": \"Apply the same `sync_type !== 'webhook'` filter in `failingSyncCount`, or derive it from `issuesBySeverity`, so the tile's note and the list count the same rows.\", \"file\": \"products/warehouse_sources/frontend/scenes/PipelineOverviewScene/pipelineOverviewSceneLogic.ts\", \"code\": \"                (healthIssues?.results ?? []).filter((issue) => issue.type === 'external_data_sync').length,\"}]}\n```"
+ ]
+}

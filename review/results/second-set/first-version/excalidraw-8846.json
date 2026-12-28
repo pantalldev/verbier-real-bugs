@@ -1,0 +1,17 @@
+{
+ "key": "excalidraw-8846",
+ "kind": "ordinary",
+ "seconds": 12,
+ "findings": [],
+ "looked": {
+  "security": "The change only swaps fixed link addresses and adds one fixed page tag. No user input is involved, and the new links still open safely in a separate tab.",
+  "privacy": "Nothing new is shown, logged or sent. The links just point to the company's own blog at its new address.",
+  "data": "No saved drawings, settings or stored data are read or written by this change.",
+  "reliability": "Static links and a static page tag cannot fail at runtime. Shared drawing and collaboration links keep their details after the '#' in the address, so the new tag does not break them.",
+  "speed": "A single fixed tag in the page header adds no work that grows with visitors or data.",
+  "completeness": "I searched the whole project and no old blog address is left. The new page tag matches the site address the page already advertises for link previews."
+ },
+ "answers": [
+  "{\"looked\": {\"security\": \"The change only swaps fixed link addresses and adds one fixed page tag. No user input is involved, and the new links still open safely in a separate tab.\", \"privacy\": \"Nothing new is shown, logged or sent. The links just point to the company's own blog at its new address.\", \"data\": \"No saved drawings, settings or stored data are read or written by this change.\", \"reliability\": \"Static links and a static page tag cannot fail at runtime. Shared drawing and collaboration links keep their details after the '#' in the address, so the new tag does not break them.\", \"speed\": \"A single fixed tag in the page header adds no work that grows with visitors or data.\", \"completeness\": \"I searched the whole project and no old blog address is left. The new page tag matches the site address the page already advertises for link previews.\"}, \"findings\": []}"
+ ]
+}

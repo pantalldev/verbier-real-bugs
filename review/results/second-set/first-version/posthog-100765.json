@@ -1,0 +1,17 @@
+{
+ "key": "posthog-100765",
+ "kind": "ordinary",
+ "seconds": 50,
+ "findings": [],
+ "looked": {
+  "security": "The change only renames result columns using names the endpoint already declares; it adds no new user input to queries, no new access paths and no new packages, so I found no issue.",
+  "privacy": "No new data is shown, logged or sent anywhere; the same values come back under the declared names, so I found no issue.",
+  "data": "Only the read-time query is changed; nothing writes to or migrates stored data, and the materialized tables are untouched, so I found no issue.",
+  "reliability": "I checked that the query engine resolves the column inside sum() before the same-named label takes effect, and that the filters and paging added later only use non-total columns, so a total's name never clashes; the new required field is set at the one place these columns are created, and the frozen",
+  "speed": "Adding a label to each re-totaled column adds no work as data or traffic grows, so I found no issue.",
+  "completeness": "Both callers (the real read and the materialization preview) share this one function, so both get the fix; insight endpoints and reads without re-totaling already returned the declared names, so I found no issue."
+ },
+ "answers": [
+  "I found no problems in this change that I'd hold the release for.\n\n```json\n{\"looked\": {\"security\": \"The change only renames result columns using names the endpoint already declares; it adds no new user input to queries, no new access paths and no new packages, so I found no issue.\", \"privacy\": \"No new data is shown, logged or sent anywhere; the same values come back under the declared names, so I found no issue.\", \"data\": \"Only the read-time query is changed; nothing writes to or migrates stored data, and the materialized tables are untouched, so I found no issue.\", \"reliability\": \"I checked that the query engine resolves the column inside sum() before the same-named label takes effect, and that the filters and paging added later only use non-total columns, so a total's name never clashes; the new required field is set at the one place these columns are created, and the frozen helper is imported, so I found no issue.\", \"speed\": \"Adding a label to each re-totaled column adds no work as data or traffic grows, so I found no issue.\", \"completeness\": \"Both callers (the real read and the materialization preview) share this one function, so both get the fix; insight endpoints and reads without re-totaling already returned the declared names, so I found no issue.\"}, \"findings\": []}\n```"
+ ]
+}

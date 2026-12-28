@@ -1,0 +1,31 @@
+{
+ "key": "trigger.dev-4551",
+ "kind": "bug",
+ "seconds": 86,
+ "findings": [
+  {
+   "key": "review:8d42bbca296746a7",
+   "area": "speed",
+   "serious": false,
+   "title": "Every deploy copies the whole dependency folder just to delete it",
+   "harm": "Each deploy's build now writes out a full extra copy of the project's dependencies and then throws it away. For projects with large dependencies, builds get slower and use more builder disk, which eats into some of the time this change is meant to save.",
+   "fix": "Drop the recursive chmod (rm only needs write and execute permission on parent directories), or limit it to directories, e.g. `find node_modules -type d ! -perm -u=rwx -exec chmod u+rwx {} + ; rm -rf node_modules`, so file contents aren't copied up.",
+   "file": "packages/cli-v3/src/deploy/buildImage.ts",
+   "line": 789,
+   "code": "RUN chmod -R u+rwX node_modules && rm -rf node_modules",
+   "proof": "read"
+  }
+ ],
+ "looked": {
+  "security": "The change only rearranges how deploy images are assembled. It adds no new inputs, packages or secrets, and the build-time secret key still stays in the indexing step and never reaches the shipped image.",
+  "privacy": "The shipped image contains the same files as before, just split into two layers, so nothing new is exposed or sent anywhere.",
+  "data": "No stored data or database is involved. I checked that the code layer is laid down on top of the dependency layer without either one replacing files from the other, since the code layer has its top-level dependency folder removed.",
+  "reliability": "I checked projects with no dependencies (covered by the new empty-folder step), build commands that prune dependencies, and file ownership: every dependency file is owned by the build user, so the permission change and delete can't fail on ownership. I found no new way for builds to break.",
+  "speed": "The new cleanup step changes permissions on every dependency file before deleting them. In the container's layered filesystem that makes the builder copy the entire dependency tree, and because it runs after the code is copied in, it repeats on every deploy.",
+  "completeness": "Both the Node and Bun image templates get the same split, and no other generated deploy image needs it. Unchanged dependencies should give the same dependency layer as long as the builder has its cache, which is what the author's 'typically' allows for."
+ },
+ "answers": [
+  "I found no problems this change introduces. I read both versions of the generated image recipe (for Node and for Bun) and the code that builds and calls them, and every path I followed gives the same final image contents as before.\n\n{\"looked\": {\"security\": \"The final image still gets the same files with the same owner, and no new build settings or secrets reach the final image; the new step's permission change only affects a temporary build step that is thrown away.\", \"privacy\": \"No customer data, logs or secrets are handled differently; only how build files are grouped into layers changes.\", \"data\": \"The final image still holds the same dependencies, including files a setup step adds to them (such as Prisma's generated database client), plus the same task code and index file; it only adds an empty dependencies folder when a project has no dependencies.\", \"reliability\": \"I checked projects with no dependencies (the new empty-folder step keeps the dependency copy from failing), setup steps that remove or change dependencies (they run before that step), files whose permissions block deletion, and shortcuts inside the dependencies folder; none breaks the build.\", \"speed\": \"The dependency layer is the same size as before, and the new step that deletes the dependencies from the code copy runs off to the side, alongside the indexing step, so it adds little build time.\", \"completeness\": \"Both places that generate the recipe were changed the same way, and the single caller passes the same inputs as before.\"}, \"findings\": []}",
+  "```json\n{\"looked\": {\"security\": \"The change only rearranges how deploy images are assembled. It adds no new inputs, packages or secrets, and the build-time secret key still stays in the indexing step and never reaches the shipped image.\", \"privacy\": \"The shipped image contains the same files as before, just split into two layers, so nothing new is exposed or sent anywhere.\", \"data\": \"No stored data or database is involved. I checked that the code layer is laid down on top of the dependency layer without either one replacing files from the other, since the code layer has its top-level dependency folder removed.\", \"reliability\": \"I checked projects with no dependencies (covered by the new empty-folder step), build commands that prune dependencies, and file ownership: every dependency file is owned by the build user, so the permission change and delete can't fail on ownership. I found no new way for builds to break.\", \"speed\": \"The new cleanup step changes permissions on every dependency file before deleting them. In the container's layered filesystem that makes the builder copy the entire dependency tree, and because it runs after the code is copied in, it repeats on every deploy.\", \"completeness\": \"Both the Node and Bun image templates get the same split, and no other generated deploy image needs it. Unchanged dependencies should give the same dependency layer as long as the builder has its cache, which is what the author's 'typically' allows for.\"},\n \"findings\": [{\"area\": \"speed\", \"serious\": false, \"title\": \"Every deploy copies the whole dependency folder just to delete it\", \"harm\": \"Each deploy's build now writes out a full extra copy of the project's dependencies and then throws it away. For projects with large dependencies, builds get slower and use more builder disk, which eats into some of the time this change is meant to save.\", \"fix\": \"Drop the recursive chmod (rm only needs write and execute permission on parent directories), or limit it to directories, e.g. `find node_modules -type d ! -perm -u=rwx -exec chmod u+rwx {} + ; rm -rf node_modules`, so file contents aren't copied up.\", \"file\": \"packages/cli-v3/src/deploy/buildImage.ts\", \"code\": \"RUN chmod -R u+rwX node_modules && rm -rf node_modules\"}]}\n```"
+ ]
+}

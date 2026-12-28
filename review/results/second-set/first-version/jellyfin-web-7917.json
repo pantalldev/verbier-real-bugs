@@ -1,0 +1,42 @@
+{
+ "key": "jellyfin-web-7917",
+ "kind": "bug",
+ "seconds": 54,
+ "findings": [
+  {
+   "key": "review:6910124002fa6351",
+   "area": "completeness",
+   "serious": false,
+   "title": "Gamepad navigation still doesn't work after this fix",
+   "harm": "People who use a game controller to move around the app on a computer or TV still find that the d-pad and stick do nothing. The change also removes the arrow-key entries that made the controller work before the recent regression.",
+   "fix": "Give gamepadtokey's fake events a matching code (or have getKeyName fall back to event.key), or put entries 37–40 back in KeyNames so keyCode-only events still map to the arrow keys.",
+   "file": "src/scripts/keyboardNavigation.js",
+   "line": 103,
+   "code": "const key = KeyNames[event.keyCode] || event.code || '';",
+   "proof": "read"
+  },
+  {
+   "key": "review:08d70b66fe9d2f0c",
+   "area": "reliability",
+   "serious": false,
+   "title": "Controller input crashes on very old browsers",
+   "harm": "On old browsers that use the fallback path, the new read-only key and code fields get attached to every browser event. When the gamepad helper tries to set the key on its own events, it gets an error, so controller buttons stop working there.",
+   "fix": "In the fallback branch, define the code/key getters with setters (or only on real keyboard events) instead of on the shared Event prototype, or have gamepadtokey use Object.defineProperty for key.",
+   "file": "src/lib/legacy/keyboardEvent.js",
+   "line": 147,
+   "code": "Object.defineProperty(KeyboardEvent.prototype, 'key', {",
+   "proof": "read"
+  }
+ ],
+ "looked": {
+  "security": "Only key-name lookups changed, in code that runs in the browser; no input reaches a server, file or page, and no packages or secrets were added.",
+  "privacy": "Nothing new is logged or sent anywhere; the change only works out which key was pressed.",
+  "data": "Nothing is saved or deleted by this code, so stored data can't be lost.",
+  "reliability": "Checked the new key and code fill-ins on the very old browsers that take the fallback path. There they get attached to every kind of browser event, which breaks code that writes to those fields.",
+  "speed": "The lookup tables are built once at startup and each lookup takes the same tiny amount of time, so nothing grows with use.",
+  "completeness": "Checked everything that calls the key-name function, including the gamepad helper. Gamepad presses send fake events that have no 'code' value, and the arrow entries they used to rely on were removed, so gamepad navigation still doesn't work."
+ },
+ "answers": [
+  "I've traced how the keyboard and gamepad code use this change, and I'm writing up two findings.\n\n```json\n{\"looked\": {\"security\": \"Only key-name lookups changed, in code that runs in the browser; no input reaches a server, file or page, and no packages or secrets were added.\", \"privacy\": \"Nothing new is logged or sent anywhere; the change only works out which key was pressed.\", \"data\": \"Nothing is saved or deleted by this code, so stored data can't be lost.\", \"reliability\": \"Checked the new key and code fill-ins on the very old browsers that take the fallback path. There they get attached to every kind of browser event, which breaks code that writes to those fields.\", \"speed\": \"The lookup tables are built once at startup and each lookup takes the same tiny amount of time, so nothing grows with use.\", \"completeness\": \"Checked everything that calls the key-name function, including the gamepad helper. Gamepad presses send fake events that have no 'code' value, and the arrow entries they used to rely on were removed, so gamepad navigation still doesn't work.\"},\n \"findings\": [\n  {\"area\": \"completeness\", \"serious\": false, \"title\": \"Gamepad navigation still doesn't work after this fix\", \"harm\": \"People who use a game controller to move around the app on a computer or TV still find that the d-pad and stick do nothing. The change also removes the arrow-key entries that made the controller work before the recent regression.\", \"fix\": \"Give gamepadtokey's fake events a matching code (or have getKeyName fall back to event.key), or put entries 37–40 back in KeyNames so keyCode-only events still map to the arrow keys.\", \"file\": \"src/scripts/keyboardNavigation.js\", \"code\": \"    const key = KeyNames[event.keyCode] || event.code || '';\"},\n  {\"area\": \"reliability\", \"serious\": false, \"title\": \"Controller input crashes on very old browsers\", \"harm\": \"On old browsers that use the fallback path, the new read-only key and code fields get attached to every browser event. When the gamepad helper tries to set the key on its own events, it gets an error, so controller buttons stop working there.\", \"fix\": \"In the fallback branch, define the code/key getters with setters (or only on real keyboard events) instead of on the shared Event prototype, or have gamepadtokey use Object.defineProperty for key.\", \"file\": \"src/lib/legacy/keyboardEvent.js\", \"code\": \"        Object.defineProperty(KeyboardEvent.prototype, 'key', {\"}\n ]}\n```"
+ ]
+}

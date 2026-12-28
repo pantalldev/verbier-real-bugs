@@ -1,0 +1,17 @@
+{
+ "key": "Rocket.Chat-44213",
+ "kind": "ordinary",
+ "seconds": 10,
+ "findings": [],
+ "looked": {
+  "security": "I checked whether a non-text type or name could still reach the room lookup. The new check rejects anything that isn't a non-empty piece of text before any database query or permission step, so the query-injection path is closed and nothing new is opened.",
+  "privacy": "No new information is shown, logged or sent; requests that are now rejected get the same generic 'Invalid room' error the method already used.",
+  "data": "The method only reads data and the change adds no writes or database changes, so nothing can be lost or corrupted.",
+  "reliability": "Both app screens that call this method pass the room type and name from the page address, which are always text, so normal room opening is unaffected.",
+  "speed": "The change adds two constant-time type checks and no extra work as data or visitors grow.",
+  "completeness": "The check covers both the type and the name, runs before the anonymous-access check and both lookup routes, and matches the author's description."
+ },
+ "answers": [
+  "```json\n{\"looked\": {\"security\": \"I checked whether a non-text type or name could still reach the room lookup. The new check rejects anything that isn't a non-empty piece of text before any database query or permission step, so the query-injection path is closed and nothing new is opened.\", \"privacy\": \"No new information is shown, logged or sent; requests that are now rejected get the same generic 'Invalid room' error the method already used.\", \"data\": \"The method only reads data and the change adds no writes or database changes, so nothing can be lost or corrupted.\", \"reliability\": \"Both app screens that call this method pass the room type and name from the page address, which are always text, so normal room opening is unaffected.\", \"speed\": \"The change adds two constant-time type checks and no extra work as data or visitors grow.\", \"completeness\": \"The check covers both the type and the name, runs before the anonymous-access check and both lookup routes, and matches the author's description.\"},\n \"findings\": []}\n```"
+ ]
+}

@@ -17,7 +17,7 @@ Ten bugs that shipped in real releases of Node web libraries, and whether [Verbi
 | [express-session 1.16.0](https://github.com/expressjs/session/issues/648) | A visitor's second visit fails | Missed | Missed | |
 | [fastify-cors 9.0.0](https://github.com/fastify/fastify-cors/issues/291) | A caching header is missing | Missed | Missed | |
 
-**The code review is measured separately.** Claude's reading of each change [found 4 of 9 other bugs](review/), with no serious false alarm on 9 ordinary changes.
+**The code review is measured separately.** Claude's reading of each change [found 4 of 9 other bugs](review/), with no serious false alarm on 9 ordinary changes. On a second set, that same version found 2 of 10. The review has been changed since, and the new version has no score.
 
 ## Why four were missed
 

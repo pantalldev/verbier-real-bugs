@@ -1,0 +1,30 @@
+{
+ "key": "novu-13347",
+ "kind": "bug",
+ "seconds": 43,
+ "findings": [
+  {
+   "key": "review:764476702179c8fa",
+   "area": "reliability",
+   "serious": false,
+   "title": "Delivery webhooks can be lost when a worker restarts",
+   "harm": "Customers who track message sent, failed or delivered events through webhooks can silently miss events that were in flight during a deploy, scale-down or crash. Before this change the job waited for them. If the webhook service is slow, unsent events also pile up in memory without limit, which makes such crashes and losses more likely.",
+   "fix": "Send outbound webhooks through a bounded, durable dispatcher (a queue, or at least a shared concurrency cap plus waiting for pending sends on shutdown) instead of fire-and-forget promises.",
+   "file": "apps/worker/src/app/workflow/usecases/send-message/send-message.base.ts",
+   "line": 246,
+   "code": "dispatch().catch((error) => {",
+   "proof": "read"
+  }
+ ],
+ "looked": {
+  "security": "No new inputs, queries, secrets or packages; the webhook now uses the environment record already loaded for the job, which another channel already did, so no one gains new access.",
+  "privacy": "Webhook contents and recipients are unchanged; the error log only records the error, not the message contents.",
+  "data": "No saved records change; the parent-job walk now stops at the root but still collects the same steps, and running the two reads side by side doesn't change what gets saved.",
+  "reliability": "Webhooks are no longer awaited, so ones still in flight when a worker shuts down are lost; moving the translation loading inside the existing error handling only changes behaviour if it throws, and it already catches its own errors.",
+  "speed": "Fewer database reads per step overall, but background webhook sends have no shared limit and can pile up in memory if the webhook service slows down.",
+  "completeness": "All channels the author lists (SMS, email, push, chat, in-app) were changed consistently; translations are still loaded wherever the worker builds the template itself."
+ },
+ "answers": [
+  "I found one problem worth raising. It isn't serious enough to block the release. Nothing else in the six areas stood out.\n\n**What goes wrong:** The worker no longer waits for \"message sent / failed / delivered\" webhooks before it marks a step done. Those webhooks are now kept only in the worker's memory, with no limit on how many can pile up.\n- **Who it hurts:** Customers who rely on these webhooks to track delivery. Any webhook still in flight when a worker restarts (every deploy, scale-down or crash) is dropped and never retried.\n- **When it gets worse:** If the webhook service (Svix) slows down, unsent webhooks pile up in memory without limit. That makes crashes more likely, and each crash drops more of them.\n- **Fix:** Send these webhooks through a bounded, durable dispatcher (a queue, or at least a shared concurrency cap plus a drain on shutdown) instead of fire-and-forget promises.\n\nThe author mentions the shutdown loss, and another review tool already flagged the pile-up. I'm still listing it because before this change those webhooks were never lost this way. I couldn't write an HTTP test for it, since it needs a worker restart and a slow outside service.\n\n```json\n{\"looked\": {\"security\": \"No new inputs, queries, secrets or packages; the webhook now uses the environment record already loaded for the job, which another channel already did, so no one gains new access.\", \"privacy\": \"Webhook contents and recipients are unchanged; the error log only records the error, not the message contents.\", \"data\": \"No saved records change; the parent-job walk now stops at the root but still collects the same steps, and running the two reads side by side doesn't change what gets saved.\", \"reliability\": \"Webhooks are no longer awaited, so ones still in flight when a worker shuts down are lost; moving the translation loading inside the existing error handling only changes behaviour if it throws, and it already catches its own errors.\", \"speed\": \"Fewer database reads per step overall, but background webhook sends have no shared limit and can pile up in memory if the webhook service slows down.\", \"completeness\": \"All channels the author lists (SMS, email, push, chat, in-app) were changed consistently; translations are still loaded wherever the worker builds the template itself.\"},\n \"findings\": [{\"area\": \"reliability\", \"serious\": false, \"title\": \"Delivery webhooks can be lost when a worker restarts\", \"harm\": \"Customers who track message sent, failed or delivered events through webhooks can silently miss events that were in flight during a deploy, scale-down or crash. Before this change the job waited for them. If the webhook service is slow, unsent events also pile up in memory without limit, which makes such crashes and losses more likely.\", \"fix\": \"Send outbound webhooks through a bounded, durable dispatcher (a queue, or at least a shared concurrency cap plus waiting for pending sends on shutdown) instead of fire-and-forget promises.\", \"file\": \"apps/worker/src/app/workflow/usecases/send-message/send-message.base.ts\", \"code\": \"  dispatch().catch((error) => {\"}]}\n```"
+ ]
+}

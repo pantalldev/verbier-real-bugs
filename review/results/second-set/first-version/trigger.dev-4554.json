@@ -1,0 +1,17 @@
+{
+ "key": "trigger.dev-4554",
+ "kind": "ordinary",
+ "seconds": 12,
+ "findings": [],
+ "looked": {
+  "security": "Checked whether adding the index changes who can reach or delete alerts. It only adds an index, so access rules are unchanged.",
+  "privacy": "Checked whether any alert or channel information is newly shown, logged or sent. Nothing is.",
+  "data": "Checked the migration for anything destructive or irreversible. It only adds an index, and it is built without locking the table, so no saved data is changed and the index can simply be dropped later.",
+  "reliability": "Checked whether the non-locking index build can fail inside the deploy step. The file holds a single statement, the repo already has 66 migrations built the same way, and the 'only if it doesn't exist' guard makes re-running safe.",
+  "speed": "Checked what the index costs. Each new alert row adds one small extra index write. In return, deleting a channel no longer reads the whole alert table, which matches what the author describes.",
+  "completeness": "Checked that the database schema file and the migration name the same table, column and index. They match, and the other unindexed links are already listed by the author as lower-priority follow-up work."
+ },
+ "answers": [
+  "```json\n{\"looked\": {\"security\": \"Checked whether adding the index changes who can reach or delete alerts. It only adds an index, so access rules are unchanged.\", \"privacy\": \"Checked whether any alert or channel information is newly shown, logged or sent. Nothing is.\", \"data\": \"Checked the migration for anything destructive or irreversible. It only adds an index, and it is built without locking the table, so no saved data is changed and the index can simply be dropped later.\", \"reliability\": \"Checked whether the non-locking index build can fail inside the deploy step. The file holds a single statement, the repo already has 66 migrations built the same way, and the 'only if it doesn't exist' guard makes re-running safe.\", \"speed\": \"Checked what the index costs. Each new alert row adds one small extra index write. In return, deleting a channel no longer reads the whole alert table, which matches what the author describes.\", \"completeness\": \"Checked that the database schema file and the migration name the same table, column and index. They match, and the other unindexed links are already listed by the author as lower-priority follow-up work.\"},\n \"findings\": []}\n```"
+ ]
+}

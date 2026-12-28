@@ -1,0 +1,30 @@
+{
+ "key": "novu-13352",
+ "kind": "ordinary",
+ "seconds": 33,
+ "findings": [
+  {
+   "key": "review:4d61d8087ebe147f",
+   "area": "security",
+   "serious": false,
+   "title": "One caller can flood or use up the whole team's feedback quota",
+   "harm": "Clerk accepts only 100 reports per hour for the whole instance. Any free Novu account, or anyone whose credential was revoked but who still holds a session id, can send junk reports in a loop. That fills the dashboard with noise and blocks real agent feedback for the hour.",
+   "fix": "Wrap the tool handler with a per-session (or per-organization) limit, such as a small counter kept in the Durable Object's storage. Also re-check the session's credential against Novu before forwarding, or at least require that the stored token still matches the one checked at session start.",
+   "file": "apps/mcp-server/src/server/feedback.ts",
+   "line": 21,
+   "code": "server.registerTool(...submitFeedbackTool({ secretKey: key, server: FEEDBACK_SERVER_INFO }));",
+   "proof": "read"
+  }
+ ],
+ "looked": {
+  "security": "I followed the path from the worker to the tool. A caller's Novu credential is checked against the Novu API only at session start. Later calls in a session need just the session id plus any bearer value. Every other tool still fails on a bad credential when it calls Novu, but submit_feedback never c",
+  "privacy": "Reports carry whatever the agent writes about its task, and they go to Clerk without asking the user. The docs now disclose this, and no user or client identity is attached, so I found nothing undisclosed.",
+  "data": "Nothing in Novu's data is read or written. The tool sends one request to Clerk and keeps nothing locally.",
+  "reliability": "The tool is skipped when the secret is missing or blank. Clerk errors, including rate limits, come back as error results without crashing the session, and Novu's other tools are unaffected.",
+  "speed": "It runs one outbound request per call and isn't on any hot path. Registering it at session start costs nothing measurable.",
+  "completeness": "The tool is registered only on the hosted server, not in the Copilot tools build. The docs and the environment-parameter exceptions are updated in both places, and the type declarations cover every environment."
+ },
+ "answers": [
+  "{\"looked\": {\"security\": \"I followed the path from the worker to the tool. A caller's Novu credential is checked against the Novu API only at session start. Later calls in a session need just the session id plus any bearer value. Every other tool still fails on a bad credential when it calls Novu, but submit_feedback never calls Novu, so a revoked or made-up credential can keep using it on an existing session. The new Clerk key is read from a Worker secret and is sent only to Clerk.\", \"privacy\": \"Reports carry whatever the agent writes about its task, and they go to Clerk without asking the user. The docs now disclose this, and no user or client identity is attached, so I found nothing undisclosed.\", \"data\": \"Nothing in Novu's data is read or written. The tool sends one request to Clerk and keeps nothing locally.\", \"reliability\": \"The tool is skipped when the secret is missing or blank. Clerk errors, including rate limits, come back as error results without crashing the session, and Novu's other tools are unaffected.\", \"speed\": \"It runs one outbound request per call and isn't on any hot path. Registering it at session start costs nothing measurable.\", \"completeness\": \"The tool is registered only on the hosted server, not in the Copilot tools build. The docs and the environment-parameter exceptions are updated in both places, and the type declarations cover every environment.\"},\n \"findings\": [{\"area\": \"security\", \"serious\": false, \"title\": \"One caller can flood or use up the whole team's feedback quota\", \"harm\": \"Clerk accepts only 100 reports per hour for the whole instance. Any free Novu account, or anyone whose credential was revoked but who still holds a session id, can send junk reports in a loop. That fills the dashboard with noise and blocks real agent feedback for the hour.\", \"fix\": \"Wrap the tool handler with a per-session (or per-organization) limit, such as a small counter kept in the Durable Object's storage. Also re-check the session's credential against Novu before forwarding, or at least require that the stored token still matches the one checked at session start.\", \"file\": \"apps/mcp-server/src/server/feedback.ts\", \"code\": \"\\tserver.registerTool(...submitFeedbackTool({ secretKey: key, server: FEEDBACK_SERVER_INFO }));\"}]}"
+ ]
+}

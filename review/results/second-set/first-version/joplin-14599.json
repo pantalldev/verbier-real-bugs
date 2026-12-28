@@ -1,0 +1,42 @@
+{
+ "key": "joplin-14599",
+ "kind": "bug",
+ "seconds": 41,
+ "findings": [
+  {
+   "key": "review:3c3b2d9628a04759",
+   "area": "data",
+   "serious": true,
+   "title": "Tags with capital accented or non-Latin letters get duplicated on reuse",
+   "harm": "Users who tag notes with names like 'Ökonomie', 'École' or 'Работа' get a new copy of the tag each time they apply it, instead of the existing tag being reused. Their tag list fills with identical-looking tags, and notes end up split across them. Renaming a tag to one of these existing names is also no longer blocked.",
+   "fix": "In loadByTitle, query first with the trimmed original title (as the old code did, relying on COLLATE NOCASE), then fall back to the trimmed NFC form; don't lowercase the title in JavaScript before the query, because SQLite's NOCASE only folds ASCII letters, so 'ökonomie' will never match a stored 'Ökonomie'.",
+   "file": "packages/lib/models/Tag.ts",
+   "line": 181,
+   "code": "const tag = await this.modelSelectOne(`SELECT * FROM ${this.tableName()} WHERE title = ? COLLATE NOCASE ORDER BY created_time ASC`, [lowercaseTitle]);",
+   "proof": "read"
+  },
+  {
+   "key": "review:af16a88361a50648",
+   "area": "completeness",
+   "serious": false,
+   "title": "Older tags saved with split accents still get duplicated",
+   "harm": "If an older tag was saved with its accents stored as separate marks, typing the same name normally still creates a second, identical-looking tag. Fixing exactly this kind of legacy duplicate is part of what the change claims to do.",
+   "fix": "When neither lookup matches, also look for stored titles whose NFC form equals the input (e.g. by checking only tags that contain non-ASCII characters), or normalize existing tag titles once.",
+   "file": "packages/lib/models/Tag.ts",
+   "line": 184,
+   "code": "if (normalizedLowercaseTitle !== lowercaseTitle) {",
+   "proof": "read"
+  }
+ ],
+ "looked": {
+  "security": "The tag title only ever reaches the database as a bound parameter and the change adds no new packages, so I found nothing here.",
+  "privacy": "Nothing new is logged, shown or sent anywhere, so I found nothing here.",
+  "data": "The new tag lookup no longer finds an existing tag whose name has a capital non-English letter, so the app creates duplicate tags instead of reusing the one it has.",
+  "reliability": "Imports, the clipper/API, the mobile editor and the desktop picker all use the changed lookup, so the duplicate-tag problem reaches every one of them; I saw no other crashes or hidden errors.",
+  "speed": "The lookup runs at most two simple queries per tag, and the picker work only grows with the number of tags, so nothing slows down noticeably.",
+  "completeness": "The change fixes accent-encoding duplicates in one direction only and adds a new kind of duplicate for names like 'Ökonomie' or 'Работа', which is the opposite of what the author describes."
+ },
+ "answers": [
+  "{\"looked\": {\"security\": \"The tag title only ever reaches the database as a bound parameter and the change adds no new packages, so I found nothing here.\", \"privacy\": \"Nothing new is logged, shown or sent anywhere, so I found nothing here.\", \"data\": \"The new tag lookup no longer finds an existing tag whose name has a capital non-English letter, so the app creates duplicate tags instead of reusing the one it has.\", \"reliability\": \"Imports, the clipper/API, the mobile editor and the desktop picker all use the changed lookup, so the duplicate-tag problem reaches every one of them; I saw no other crashes or hidden errors.\", \"speed\": \"The lookup runs at most two simple queries per tag, and the picker work only grows with the number of tags, so nothing slows down noticeably.\", \"completeness\": \"The change fixes accent-encoding duplicates in one direction only and adds a new kind of duplicate for names like 'Ökonomie' or 'Работа', which is the opposite of what the author describes.\"}, \"findings\": [{\"area\": \"data\", \"serious\": true, \"title\": \"Tags with capital accented or non-Latin letters get duplicated on reuse\", \"harm\": \"Users who tag notes with names like 'Ökonomie', 'École' or 'Работа' get a new copy of the tag each time they apply it, instead of the existing tag being reused. Their tag list fills with identical-looking tags, and notes end up split across them. Renaming a tag to one of these existing names is also no longer blocked.\", \"fix\": \"In loadByTitle, query first with the trimmed original title (as the old code did, relying on COLLATE NOCASE), then fall back to the trimmed NFC form; don't lowercase the title in JavaScript before the query, because SQLite's NOCASE only folds ASCII letters, so 'ökonomie' will never match a stored 'Ökonomie'.\", \"file\": \"packages/lib/models/Tag.ts\", \"code\": \"const tag = await this.modelSelectOne(`SELECT * FROM ${this.tableName()} WHERE title = ? COLLATE NOCASE ORDER BY created_time ASC`, [lowercaseTitle]);\"}, {\"area\": \"completeness\", \"serious\": false, \"title\": \"Older tags saved with split accents still get duplicated\", \"harm\": \"If an older tag was saved with its accents stored as separate marks, typing the same name normally still creates a second, identical-looking tag. Fixing exactly this kind of legacy duplicate is part of what the change claims to do.\", \"fix\": \"When neither lookup matches, also look for stored titles whose NFC form equals the input (e.g. by checking only tags that contain non-ASCII characters), or normalize existing tag titles once.\", \"file\": \"packages/lib/models/Tag.ts\", \"code\": \"if (normalizedLowercaseTitle !== lowercaseTitle) {\"}]}"
+ ]
+}

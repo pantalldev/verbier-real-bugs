@@ -1,0 +1,17 @@
+{
+ "key": "insomnia-3953",
+ "kind": "ordinary",
+ "seconds": 15,
+ "findings": [],
+ "looked": {
+  "security": "The only new packages are ramda, ramda-adjunct and the ramda type definitions, which are widely used utility libraries. The change only reorders a list on screen, so no input reaches a query, command, file path or page.",
+  "privacy": "No new data is shown, logged or sent; projects appear in the same places as before, just in a new order.",
+  "data": "The sort works on a copy of the list and saves nothing, so stored projects are not touched.",
+  "reliability": "The sort runs inside a cached lookup and only reruns when projects change. The duplicate-workspace, import and sync screens read the same list and do not depend on its order.",
+  "speed": "Sorting runs only when the project list changes, and project counts are small, so cost is negligible.",
+  "completeness": "Every screen that lists projects reads them from one shared lookup, now sorted (the remote-only list included), so the default-first, local, then remote order with names sorted inside each group applies app-wide. The dropdown divider change was struck out by the author and is correctly left unchange"
+ },
+ "answers": [
+  "{\"looked\": {\"security\": \"The only new packages are ramda, ramda-adjunct and the ramda type definitions, which are widely used utility libraries. The change only reorders a list on screen, so no input reaches a query, command, file path or page.\", \"privacy\": \"No new data is shown, logged or sent; projects appear in the same places as before, just in a new order.\", \"data\": \"The sort works on a copy of the list and saves nothing, so stored projects are not touched.\", \"reliability\": \"The sort runs inside a cached lookup and only reruns when projects change. The duplicate-workspace, import and sync screens read the same list and do not depend on its order.\", \"speed\": \"Sorting runs only when the project list changes, and project counts are small, so cost is negligible.\", \"completeness\": \"Every screen that lists projects reads them from one shared lookup, now sorted (the remote-only list included), so the default-first, local, then remote order with names sorted inside each group applies app-wide. The dropdown divider change was struck out by the author and is correctly left unchanged.\"}, \"findings\": []}"
+ ]
+}

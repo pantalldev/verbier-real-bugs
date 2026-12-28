@@ -1,0 +1,30 @@
+{
+ "key": "misskey-8634",
+ "kind": "ordinary",
+ "seconds": 20,
+ "findings": [
+  {
+   "key": "review:40e9ec020e14c952",
+   "area": "completeness",
+   "serious": false,
+   "title": "Page images get stretched, and the loading placeholder never appears",
+   "harm": "Small images on pages are now stretched to full width and look blurry. While an image loads, the promised blurry preview doesn't appear because its box has no height, so the blurhash part of the change doesn't actually work.",
+   "fix": "Make the style rule reach the nested image (for example with `:deep(img)`), or give the component a size based on the image's dimensions so the placeholder has height before the image loads.",
+   "file": "packages/client/src/components/page/page.image.vue",
+   "line": 24,
+   "code": "> img {",
+   "proof": "read"
+  }
+ ],
+ "looked": {
+  "security": "The change only alters how a page's attached image is displayed. The image address, caption and placeholder data come from the server as before, and Vue escapes the caption, so I found nothing that could be injected.",
+  "privacy": "The image caption, which was already sent to page viewers, is now shown as the image's alt text and hover tooltip. No new data is exposed.",
+  "data": "The change only affects display and never writes or deletes anything.",
+  "reliability": "The image is still looked up once from the page's attached files. A missing placeholder value is handled safely, so I saw no new way for it to fail.",
+  "speed": "It does the same single lookup per image block plus one small placeholder drawing, so cost does not grow with data or visitors.",
+  "completeness": "Alt text is delivered. But the existing size rule targets an image that is now nested inside the new component, so sizing changed, and the blurry placeholder sits in a box with no height until the image loads, so it never shows."
+ },
+ "answers": [
+  "```json\n{\"looked\": {\"security\": \"The change only alters how a page's attached image is displayed. The image address, caption and placeholder data come from the server as before, and Vue escapes the caption, so I found nothing that could be injected.\", \"privacy\": \"The image caption, which was already sent to page viewers, is now shown as the image's alt text and hover tooltip. No new data is exposed.\", \"data\": \"The change only affects display and never writes or deletes anything.\", \"reliability\": \"The image is still looked up once from the page's attached files. A missing placeholder value is handled safely, so I saw no new way for it to fail.\", \"speed\": \"It does the same single lookup per image block plus one small placeholder drawing, so cost does not grow with data or visitors.\", \"completeness\": \"Alt text is delivered. But the existing size rule targets an image that is now nested inside the new component, so sizing changed, and the blurry placeholder sits in a box with no height until the image loads, so it never shows.\"},\n \"findings\": [{\"area\": \"completeness\", \"serious\": false, \"title\": \"Page images get stretched, and the loading placeholder never appears\", \"harm\": \"Small images on pages are now stretched to full width and look blurry. While an image loads, the promised blurry preview doesn't appear because its box has no height, so the blurhash part of the change doesn't actually work.\", \"fix\": \"Make the style rule reach the nested image (for example with `:deep(img)`), or give the component a size based on the image's dimensions so the placeholder has height before the image loads.\", \"file\": \"packages/client/src/components/page/page.image.vue\", \"code\": \"\\t> img {\"}]}\n```"
+ ]
+}
